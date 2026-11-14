@@ -8,11 +8,13 @@ export const STUDIO_INFO = {
   subtitle: "Photography, design, and digital experiences that help your brand shine.",
   establishedYear: 2024,
   location: {
-    city: "Coimbatore",
+    city: "Coimbatore & Tirupur",
+    operatingLocations: ["Coimbatore", "Tirupur"],
+    serviceArea: "Handling both Coimbatore & Tirupur locations",
     state: "Tamil Nadu",
     country: "India",
-    address: "Door No :102, Chinasamy naidu road new Siddhapudhur near Aaiyapan kovil temple, 641044",
-    googleMapsUrl: "https://maps.google.com/?q=Door+No+102+Chinasamy+naidu+road+new+Siddhapudhur+near+Aaiyapan+kovil+temple+641044",
+    address: "Door No :102, Chinasamy naidu road, new Siddhapudhur near Aaiyapan kovil temple, Coimbatore - 641044 (Available in Coimbatore & Tirupur)",
+    googleMapsUrl: "https://maps.google.com/?q=Door+No+102+Chinasamy+naidu+road+new+Siddhapudhur+near+Aaiyapan+kovil+temple+Coimbatore+641044",
   },
   contact: {
     email: "sreeshinestudio@gmail.com",
@@ -80,7 +82,7 @@ export const STUDIO_INFO = {
     },
     {
       question: "Do you handle both physical studio shoots and on-location production?",
-      answer: "Yes. Our studio handles controlled product, tabletop, and editorial fashion photography in-house, while our production crew is fully equipped for on-location architectural, lifestyle, and event productions."
+      answer: "Yes. Our studio handles controlled product, tabletop, and editorial fashion photography in-house, while our production crew is fully equipped for on-location architectural, lifestyle, and event productions across both Coimbatore and Tirupur."
     },
     {
       question: "Can Sree Shine Studio manage end-to-end brand launches?",

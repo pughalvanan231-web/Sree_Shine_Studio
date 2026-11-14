@@ -69,7 +69,7 @@ export default function ContactPage() {
         <section className="py-12 sm:py-20 border-t border-white/10">
           <div className="site-container">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-              
+
               {/* Minimal Editorial Form */}
               <div className="lg:col-span-7">
                 {submitted ? (
@@ -176,15 +176,21 @@ export default function ContactPage() {
 
                 <div className="space-y-6 text-sm text-[#ECE5D8]">
                   <div>
-                    <span className="text-[11px] uppercase tracking-wider text-[#6B7280] font-semibold block">Location</span>
+                    <span className="text-[11px] uppercase tracking-wider text-[#6B7280] font-semibold block">Locations We Handle</span>
+                    <p className="mt-1 font-heading text-lg font-semibold text-[#C8A25D]">
+                      Coimbatore &amp; Tirupur
+                    </p>
                     <a
                       href={STUDIO_INFO.location.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 block text-[#9CA3AF] leading-relaxed hover:text-[#C8A25D] transition-colors"
+                      className="mt-1 block text-[#9CA3AF] leading-relaxed hover:text-[#C8A25D] transition-colors text-xs sm:text-sm"
                     >
                       {STUDIO_INFO.location.address}
                     </a>
+                    <span className="text-xs text-[#9CA3AF] mt-1.5 block">
+                      Available for studio shoots, commercial projects, and client visits across both Coimbatore and Tirupur.
+                    </span>
                   </div>
 
                   <div>

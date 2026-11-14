@@ -55,7 +55,7 @@ export default function AnimatedHero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
+
           {/* Left Column: Headline, Copy & CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -111,8 +111,8 @@ export default function AnimatedHero() {
                 <span className="text-xs text-[#848994]">Tailored craft</span>
               </div>
               <div>
-                <span className="block font-heading text-2xl font-semibold text-[#0B2B38]">Bengaluru</span>
-                <span className="text-xs text-[#848994]">Creative studio</span>
+                <span className="block font-heading text-lg sm:text-xl font-semibold text-[#0B2B38]">Coimbatore &amp; Tirupur</span>
+                <span className="text-xs text-[#848994]">Handling both locations</span>
               </div>
             </div>
           </motion.div>

@@ -40,7 +40,7 @@ export default function AboutPage() {
                 Who we are.
               </h1>
               <p className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed">
-                Sree Shine Studio is an independent creative studio based in Bengaluru and Coimbatore. We partner with forward-thinking brands to craft memorable visual identities, photography, and digital products.
+                Sree Shine Studio is an independent creative studio based in Coimbatore and Tirupur. We partner with forward-thinking brands to craft memorable visual identities, photography, and digital products.
               </p>
             </div>
           </div>

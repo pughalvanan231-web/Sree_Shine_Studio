@@ -6,7 +6,7 @@ export default function FlolapoContactBoxes() {
     <section className="py-16 sm:py-20 bg-[#0a0a0a] text-[#ECE5D8] border-t border-white/10">
       <div className="site-container">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left">
-          
+
           {/* Box 1: Email */}
           <div className="p-6 rounded-2xl bg-[#121212] border border-white/10 hover:border-[#C8A25D]/40 transition-colors flex flex-col justify-between space-y-4">
             <div className="w-10 h-10 rounded-xl bg-[#C8A25D]/10 text-[#C8A25D] flex items-center justify-center mx-auto md:mx-0 border border-[#C8A25D]/20">
@@ -29,12 +29,15 @@ export default function FlolapoContactBoxes() {
               <Compass className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[11px] uppercase tracking-wider text-[#6B7280] block mb-1">Studio Address</span>
+              <span className="text-[11px] uppercase tracking-wider text-[#6B7280] block mb-1">Locations We Handle</span>
+              <span className="font-heading text-sm sm:text-base font-semibold text-[#C8A25D] block mb-1">
+                Coimbatore &amp; Tirupur
+              </span>
               <a
                 href={STUDIO_INFO.location.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-heading text-xs sm:text-sm font-medium text-[#ECE5D8] leading-relaxed hover:text-[#C8A25D] transition-colors block"
+                className="font-heading text-xs text-[#9CA3AF] leading-relaxed hover:text-[#C8A25D] transition-colors block"
               >
                 {STUDIO_INFO.location.address}
               </a>
