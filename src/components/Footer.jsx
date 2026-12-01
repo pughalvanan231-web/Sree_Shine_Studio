@@ -155,7 +155,7 @@ export default function Footer() {
               LinkedIn
             </a>
             <a
-              href="https://www.instagram.com/sree_shine_studio?utm_source=qr"
+              href="https://www.instagram.com/sunshine_it_services?lqvp=aW1uYWl0dndmZ2lk"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white transition-colors"

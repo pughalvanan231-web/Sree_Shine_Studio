@@ -46,7 +46,7 @@ export default function EventsFooter() {
               LinkedIn
             </a>
             <a
-              href="https://www.instagram.com/sree_shine_studio?utm_source=qr"
+              href="https://www.instagram.com/sunshine_events_a2z?avpt=MXdiZ3RoajVraDEyOQ=="
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#ECE5D8] hover:text-[#C8A25D] transition-colors"

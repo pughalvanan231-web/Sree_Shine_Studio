@@ -59,8 +59,8 @@ export const COMPANY_PROFILE = {
       "Door No: 102, Chinasamy Naidu Road, New Siddhapudur, Coimbatore - 641044, Tamil Nadu [VERIFY ADDRESS]",
     phone: "+91 95247 80695",
     secondaryPhone: "[PLACEHOLDER: Secondary Office Line]",
-    email: "info@sunshinecorporate.in [PLACEHOLDER]",
-    eventsEmail: "events@sunshinecorporate.in [PLACEHOLDER]",
+    email: "sunshineeventscbe1@gmail.com",
+    eventsEmail: "sunshineeventscbe1@gmail.com",
     website: "www.sunshinecorporate.in [PLACEHOLDER]",
     hours: "Monday – Saturday: 9:30 AM – 6:30 PM IST [PLACEHOLDER]",
   },
@@ -68,8 +68,8 @@ export const COMPANY_PROFILE = {
   socials: [
     {
       name: "Instagram",
-      url: "https://www.instagram.com/sree_shine_studio?utm_source=qr",
-      handle: "@sun_shine_studio",
+      url: "https://www.instagram.com/sunshine_it_services?lqvp=aW1uYWl0dndmZ2lk",
+      handle: "@sunshine_it_services",
     },
     {
       name: "LinkedIn",

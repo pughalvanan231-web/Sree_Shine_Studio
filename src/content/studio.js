@@ -17,14 +17,14 @@ export const STUDIO_INFO = {
     googleMapsUrl: "https://maps.google.com/?q=Door+No+102+Chinasamy+naidu+road+new+Siddhapudhur+near+Aaiyapan+kovil+temple+Coimbatore+641044",
   },
   contact: {
-    email: "sunshinestudio@gmail.com",
+    email: "sunshineeventscbe1@gmail.com",
     phone: "+919524780695",
     formattedPhone: "+919524780695",
     whatsapp: "+919524780695",
     hours: "Monday – Friday: 9:30 AM – 6:30 PM IST",
   },
   socials: [
-    { name: "Instagram", url: "https://www.instagram.com/sree_shine_studio?utm_source=qr", handle: "@sun_shine_studio" },
+    { name: "Instagram", url: "https://www.instagram.com/sunshine_events_a2z?avpt=MXdiZ3RoajVraDEyOQ==", handle: "@sunshine_events_a2z" },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/sree-shine-studio-276570438?utm_source=share_via&utm_content=profile&utm_medium=member_ios", handle: "sun-shine-studio" },
     { name: "Behance", url: "https://www.behance.net/gokuldesigner1", handle: "gokuldesigner1" }
   ],
