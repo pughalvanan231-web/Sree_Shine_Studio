@@ -1,149 +1,124 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
-  /* Corporate Navy & Light Surface Palette */
-  --color-navy-900: #090D16;
-  --color-navy-800: #0F172A;
-  --color-navy-700: #1E293B;
-  --color-navy-border: #334155;
-
-  --color-surface-light: #F8FAFC;
-  --color-surface-white: #FFFFFF;
-  --color-border-light: #E2E8F0;
-
-  --color-corp-blue: #2563EB;
-  --color-corp-blue-light: #60A5FA;
-  --color-corp-amber: #F59E0B;
-  --color-corp-amber-dark: #D97706;
+  --font-sans: "Plus Jakarta Sans", "Poppins", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Syne", "Six Caps", sans-serif;
+  --font-heading: "Syne", "Plus Jakarta Sans", sans-serif;
+  --font-condensed: "Six Caps", sans-serif;
+  --font-sixcaps: "Six Caps", sans-serif;
+  
+  --color-dark-bg: #0a0a0a;
+  --color-dark-surface: #121212;
+  --color-dark-card: #151515;
+  --color-dark-border: rgba(255, 255, 255, 0.08);
+  
+  --color-warm-ivory: #FAF7F2;
+  --color-warm-ivory-dark: #ECE5D8;
+  
+  /* Peacock & Brand Palette */
+  --color-peacock-teal: #0B2B38;
+  --color-peacock-blue: #0E5E8A;
+  --color-emerald-plumage: #0F6B56;
+  
+  /* Antique Gold System */
+  --color-antique-gold: #C8A25D;
+  --color-antique-gold-light: #DFB873;
+  --color-antique-gold-dark: #A67C1E;
 }
 
 :root {
-  --bg-dark: #0F172A;
-  --bg-darker: #090D16;
-  --bg-card-dark: #1E293B;
-  --bg-light: #F8FAFC;
-  --white: #FFFFFF;
-  --text-dark: #0F172A;
-  --text-muted: #475569;
-  --text-light-muted: #94A3B8;
-  --blue: #2563EB;
-  --blue-light: #60A5FA;
-  --amber: #F59E0B;
-  --amber-dark: #D97706;
-  --border-light: #E2E8F0;
-  --border-dark: #334155;
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #121212;
+  --bg-card: #151515;
+  --text-primary: #ECE5D8;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  --accent-gold: #C8A25D;
+  --accent-gold-hover: #DFB873;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(200, 162, 93, 0.4);
 }
 
 @layer base {
   *, *::before, *::after {
+    border-color: var(--border-subtle);
     box-sizing: border-box;
   }
-
+  
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-light);
-    color: var(--text-dark);
-    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
   }
 
   body {
-    background-color: var(--bg-light);
-    color: var(--text-dark);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     font-family: var(--font-sans);
-    line-height: 1.6;
+    letter-spacing: -0.01em;
     min-height: 100vh;
     overflow-x: clip;
+    cursor: default;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
+    color: var(--text-primary);
     letter-spacing: -0.02em;
   }
 
   button, a {
     cursor: pointer;
   }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #262626;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C8A25D;
+  }
 }
 
-/* Global Content Container */
+/* Global Content Container for Perfect Alignment */
 .site-container {
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 1.25rem; /* 20px on mobile */
 }
 
 @media (min-width: 640px) {
   .site-container {
-    padding-inline: 1.5rem;
+    padding-inline: 1.75rem; /* 28px on tablet */
   }
 }
 
-/* Corporate Card & Badge Primitives */
-.corp-card-light {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 1rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+@media (min-width: 1024px) {
+  .site-container {
+    padding-inline: 2rem; /* 32px on desktop */
+  }
 }
 
-.corp-card-light:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
-  border-color: #CBD5E1;
+/* Readable Paragraph Maximum Widths */
+.prose-readable {
+  max-width: 620px;
 }
 
-.corp-card-dark {
-  background-color: #1E293B;
-  border: 1px solid #334155;
-  border-radius: 1rem;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+.prose-hero {
+  max-width: 560px;
 }
 
-.corp-card-dark:hover {
-  transform: translateY(-3px);
-  border-color: #60A5FA;
-}
-
-.corp-tag-blue {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #2563EB;
-}
-
-.corp-tag-blue-light {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #60A5FA;
-}
-
-.corp-tag-amber {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #D97706;
-}
-
-.corp-tag-amber-light {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #F59E0B;
-}
-
+/* Hide scrollbars for clean horizontal pills */
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
@@ -152,6 +127,7 @@
   scrollbar-width: none;
 }
 
+/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -162,3 +138,4 @@
     transition-duration: 0.01ms !important;
   }
 }
+

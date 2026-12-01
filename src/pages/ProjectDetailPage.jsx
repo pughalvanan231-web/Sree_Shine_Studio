@@ -46,7 +46,7 @@ export default function ProjectDetailPage() {
     <>
       <SeoMeta
         title={`${project.title} - ${project.category}`}
-        description={`${project.shortDescription} by Sun Shine Studio.`}
+        description={`${project.shortDescription} by Sree Shine Studio.`}
       />
 
       {/* Breadcrumbs */}

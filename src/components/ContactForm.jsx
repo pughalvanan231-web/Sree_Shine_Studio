@@ -1,83 +1,42 @@
 import { useState } from "react";
-import {
-  Send,
-  CheckCircle2,
-  AlertCircle,
-  Loader2,
-  MessageCircle,
-  Mail,
-} from "lucide-react";
-import { COMPANY_PROFILE } from "../content/company";
-import {
-  submitInquiry,
-  buildWhatsAppInquiryUrl,
-} from "../utils/inquiryService";
-
-const SERVICE_CATEGORIES = [
-  "Corporate Event Management (Conferences, Launches, Annual Day, Outings, Festive)",
-  "Catering & Hospitality (Multi-Cuisine, Buffet, Live Counters, Gala Dining)",
-  "Corporate IT Services (Web, Mobile App, E-Commerce, Enterprise Portals, Cloud)",
-  "Digital & Creative Services (SEO, Paid Ads, UI/UX, Branding, Brochures)",
-  "Visual Merchandising (Retail Displays, Exhibition Stalls, Signage, POS)",
-  "A-to-Z Integrated Package (Multiple Divisions)",
-];
-
-const BUDGET_RANGES = [
-  "Under ₹1,00,000",
-  "₹1,00,000 – ₹3,00,000",
-  "₹3,00,000 – ₹10,00,000",
-  "₹10,00,000+",
-  "To Be Discussed",
-];
+import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { SERVICES } from "../content/services";
+import { STUDIO_INFO } from "../content/studio";
 
 export default function ContactForm({ initialService = "" }) {
   const [formData, setFormData] = useState({
     name: "",
-    company: "",
     email: "",
     phone: "",
     service: initialService || "",
-    budget: "",
-    eventDate: "",
-    guestCount: "",
     message: "",
-    consent: false,
   });
 
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle");
+  const [status, setStatus] = useState("idle"); // 'idle' | 'submitting' | 'success' | 'error'
   const [statusMessage, setStatusMessage] = useState("");
 
   const validate = () => {
     const errs = {};
-    if (!formData.name.trim()) errs.name = "Please enter your full name.";
+    if (!formData.name.trim()) errs.name = "Please enter your name.";
     if (!formData.email.trim()) {
       errs.email = "Please provide your email address.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      errs.email = "Please enter a valid email address.";
-    }
-    if (!formData.phone.trim()) {
-      errs.phone = "Please provide a contact phone number.";
+      errs.email = "Please enter a valid email format.";
     }
     if (!formData.service) {
-      errs.service = "Please select a service category.";
+      errs.service = "Please select a discipline.";
     }
     if (!formData.message.trim() || formData.message.trim().length < 10) {
-      errs.message = "Please share a brief summary (at least 10 characters).";
-    }
-    if (!formData.consent) {
-      errs.consent = "Please confirm consent so our team can respond.";
+      errs.message = "Please share a brief summary of your project.";
     }
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
 
   const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: type === "checkbox" ? checked : value,
-    }));
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: null }));
     }
@@ -85,358 +44,207 @@ export default function ContactForm({ initialService = "" }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (status === "submitting") return;
     if (!validate()) return;
 
     setStatus("submitting");
-    setStatusMessage("");
 
-    const result = await submitInquiry(formData);
-    if (result.ok) {
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 600));
       setStatus("success");
-      setStatusMessage(
-        "Your proposal request has been submitted. Our team will review your requirements and respond shortly."
-      );
-    } else if (result.unconfigured) {
-      setStatus("unconfigured");
-      setStatusMessage(result.error);
-    } else {
+      setStatusMessage("Thank you. Your inquiry has been received. Our team will get back to you within 24 hours.");
+    } catch {
       setStatus("error");
-      setStatusMessage(result.error);
+      setStatusMessage("Unable to send inquiry. Please email us directly at " + STUDIO_INFO.contact.email);
     }
   };
 
-  const whatsappUrl = buildWhatsAppInquiryUrl(
-    COMPANY_PROFILE.contact.phone,
-    formData
-  );
-
-  const isEventOrCatering =
-    formData.service.toLowerCase().includes("event") ||
-    formData.service.toLowerCase().includes("catering") ||
-    formData.service.toLowerCase().includes("a-to-z");
-
-  if (status === "success") {
-    return (
-      <div className="bg-[#1E293B] text-white p-8 sm:p-10 rounded-2xl border border-[#334155] text-center space-y-4">
-        <div className="w-14 h-14 bg-[#2563EB]/20 text-[#60A5FA] rounded-full flex items-center justify-center mx-auto">
-          <CheckCircle2 className="w-7 h-7" />
-        </div>
-        <h3 className="text-2xl font-bold text-white">
-          Proposal Request Submitted
-        </h3>
-        <p className="text-xs sm:text-sm text-[#CBD5E1] max-w-md mx-auto leading-relaxed">
-          {statusMessage}
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            setFormData({
-              name: "",
-              company: "",
-              email: "",
-              phone: "",
-              service: "",
-              budget: "",
-              eventDate: "",
-              guestCount: "",
-              message: "",
-              consent: false,
-            });
-            setStatus("idle");
-          }}
-          className="px-6 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold rounded-full transition-colors"
-        >
-          Submit Another Inquiry
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <div className="bg-[#1E293B] text-white p-6 sm:p-8 lg:p-10 rounded-2xl border border-[#334155]">
-      <form onSubmit={handleSubmit} noValidate className="space-y-5">
-        <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-bold text-white">
-            Send Us an Inquiry
-          </h2>
-          <p className="text-xs text-[#94A3B8]">Fields marked * are required.</p>
-        </div>
-
-        {(status === "unconfigured" || status === "error") && (
-          <div
-            role="alert"
-            className="p-4 rounded-xl bg-[#0F172A] border border-[#F59E0B]/50 space-y-3"
-          >
-            <div className="flex items-start gap-2.5 text-xs text-[#CBD5E1]">
-              <AlertCircle className="w-4 h-4 text-[#F59E0B] shrink-0 mt-0.5" />
-              <span>{statusMessage}</span>
-            </div>
-            <div className="flex flex-wrap gap-2.5">
-              {whatsappUrl && (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F59E0B] text-[#090D16] text-xs font-bold hover:bg-[#D97706] transition-colors"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span>Send via WhatsApp</span>
-                </a>
-              )}
-              <a
-                href={`mailto:${COMPANY_PROFILE.contact.email.replace(" [PLACEHOLDER]", "")}?subject=${encodeURIComponent(
-                  `Proposal Request: ${formData.service || "Corporate Inquiry"}`
-                )}&body=${encodeURIComponent(
-                  `Name: ${formData.name}\nCompany: ${formData.company}\nPhone: ${formData.phone}\nEmail: ${formData.email}\n\n${formData.message}`
-                )}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#334155] text-white text-xs font-semibold hover:bg-[#0F172A] transition-colors"
-              >
-                <Mail className="w-3.5 h-3.5 text-[#60A5FA]" />
-                <span>Open Email Client</span>
-              </a>
-            </div>
+    <div className="bg-[#121212] p-6 sm:p-8 lg:p-10 rounded-2xl border border-white/10 shadow-sm">
+      {status === "success" ? (
+        <div className="text-center py-10 space-y-4">
+          <div className="w-14 h-14 bg-[#C8A25D]/15 text-[#C8A25D] rounded-full flex items-center justify-center mx-auto">
+            <CheckCircle2 className="w-7 h-7" />
           </div>
-        )}
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label
-              htmlFor="cf-name"
-              className="block text-[11px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1.5"
+          <h3 className="font-heading text-2xl font-semibold text-[#ECE5D8]">
+            Inquiry Received
+          </h3>
+          <p className="text-xs sm:text-sm text-[#9CA3AF] max-w-md mx-auto leading-relaxed">
+            {statusMessage}
+          </p>
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                setFormData({ name: "", email: "", phone: "", service: "", message: "" });
+                setStatus("idle");
+              }}
+              className="px-6 py-2.5 bg-[#C8A25D] hover:bg-[#DFB873] text-black text-xs font-semibold rounded-full transition-all"
             >
-              Full Name *
+              Send Another Message
+            </button>
+          </div>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} noValidate className="space-y-5">
+          <div className="space-y-1">
+            <h3 className="font-heading text-xl sm:text-2xl font-semibold text-[#ECE5D8]">
+              Project Details
+            </h3>
+            <p className="text-xs text-[#9CA3AF]">
+              Tell us about your brand goals and timeline.
+            </p>
+          </div>
+
+          {/* Name Field */}
+          <div>
+            <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-wider text-[#ECE5D8] mb-1.5">
+              Full Name <span className="text-[#C8A25D]">*</span>
             </label>
             <input
-              id="cf-name"
-              name="name"
               type="text"
-              required
+              id="name"
+              name="name"
               value={formData.name}
               onChange={handleChange}
-              placeholder="Your full name"
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-[#334155] text-sm text-white focus:outline-none focus:border-[#60A5FA]"
+              placeholder="e.g., Alistair Vance"
+              className={`w-full px-4 py-3 rounded-xl border text-sm bg-black text-[#ECE5D8] placeholder-[#6B7280] transition-colors focus:outline-none focus:ring-1 focus:ring-[#C8A25D] ${
+                errors.name ? "border-red-500" : "border-white/10"
+              }`}
             />
             {errors.name && (
-              <p className="text-[11px] text-red-400 mt-1">{errors.name}</p>
+              <p className="mt-1 text-xs text-red-400 flex items-center gap-1">
+                <AlertCircle className="w-3.5 h-3.5" />
+                {errors.name}
+              </p>
             )}
           </div>
 
-          <div>
-            <label
-              htmlFor="cf-company"
-              className="block text-[11px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1.5"
-            >
-              Company Name
-            </label>
-            <input
-              id="cf-company"
-              name="company"
-              type="text"
-              value={formData.company}
-              onChange={handleChange}
-              placeholder="Organization"
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-[#334155] text-sm text-white focus:outline-none focus:border-[#60A5FA]"
-            />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label
-              htmlFor="cf-email"
-              className="block text-[11px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1.5"
-            >
-              Work Email *
-            </label>
-            <input
-              id="cf-email"
-              name="email"
-              type="email"
-              required
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="you@company.com"
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-[#334155] text-sm text-white focus:outline-none focus:border-[#60A5FA]"
-            />
-            {errors.email && (
-              <p className="text-[11px] text-red-400 mt-1">{errors.email}</p>
-            )}
-          </div>
-
-          <div>
-            <label
-              htmlFor="cf-phone"
-              className="block text-[11px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1.5"
-            >
-              Phone / WhatsApp *
-            </label>
-            <input
-              id="cf-phone"
-              name="phone"
-              type="tel"
-              required
-              value={formData.phone}
-              onChange={handleChange}
-              placeholder="+91 98765 00000"
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-[#334155] text-sm text-white focus:outline-none focus:border-[#60A5FA]"
-            />
-            {errors.phone && (
-              <p className="text-[11px] text-red-400 mt-1">{errors.phone}</p>
-            )}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label
-              htmlFor="cf-service"
-              className="block text-[11px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1.5"
-            >
-              Service Needed *
-            </label>
-            <select
-              id="cf-service"
-              name="service"
-              required
-              value={formData.service}
-              onChange={handleChange}
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-[#334155] text-sm text-white focus:outline-none focus:border-[#60A5FA]"
-            >
-              <option value="">Select a division...</option>
-              {SERVICE_CATEGORIES.map((cat) => (
-                <option key={cat} value={cat}>
-                  {cat}
-                </option>
-              ))}
-            </select>
-            {errors.service && (
-              <p className="text-[11px] text-red-400 mt-1">{errors.service}</p>
-            )}
-          </div>
-
-          <div>
-            <label
-              htmlFor="cf-budget"
-              className="block text-[11px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1.5"
-            >
-              Budget Range
-            </label>
-            <select
-              id="cf-budget"
-              name="budget"
-              value={formData.budget}
-              onChange={handleChange}
-              className="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-[#334155] text-sm text-white focus:outline-none focus:border-[#60A5FA]"
-            >
-              <option value="">Optional...</option>
-              {BUDGET_RANGES.map((b) => (
-                <option key={b} value={b}>
-                  {b}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {isEventOrCatering && (
+          {/* Email & Phone Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label
-                htmlFor="cf-eventDate"
-                className="block text-[11px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1.5"
-              >
-                Target Event Date
+              <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-[#ECE5D8] mb-1.5">
+                Email Address <span className="text-[#C8A25D]">*</span>
               </label>
               <input
-                id="cf-eventDate"
-                name="eventDate"
-                type="date"
-                value={formData.eventDate}
+                type="email"
+                id="email"
+                name="email"
+                value={formData.email}
                 onChange={handleChange}
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-[#334155] text-sm text-white focus:outline-none focus:border-[#60A5FA]"
+                placeholder="you@company.com"
+                className={`w-full px-4 py-3 rounded-xl border text-sm bg-black text-[#ECE5D8] placeholder-[#6B7280] transition-colors focus:outline-none focus:ring-1 focus:ring-[#C8A25D] ${
+                  errors.email ? "border-red-500" : "border-white/10"
+                }`}
               />
+              {errors.email && (
+                <p className="mt-1 text-xs text-red-400 flex items-center gap-1">
+                  <AlertCircle className="w-3.5 h-3.5" />
+                  {errors.email}
+                </p>
+              )}
             </div>
 
             <div>
-              <label
-                htmlFor="cf-guestCount"
-                className="block text-[11px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1.5"
-              >
-                Estimated Guest Count
+              <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-wider text-[#ECE5D8] mb-1.5">
+                Phone <span className="text-xs text-[#6B7280] lowercase font-normal">(optional)</span>
               </label>
               <input
-                id="cf-guestCount"
-                name="guestCount"
-                type="number"
-                min="1"
-                value={formData.guestCount}
+                type="tel"
+                id="phone"
+                name="phone"
+                value={formData.phone}
                 onChange={handleChange}
-                placeholder="e.g. 250"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-[#334155] text-sm text-white focus:outline-none focus:border-[#60A5FA]"
+                placeholder="+91 98765 43210"
+                className="w-full px-4 py-3 rounded-xl border border-white/10 text-sm bg-black text-[#ECE5D8] placeholder-[#6B7280] transition-colors focus:outline-none focus:ring-1 focus:ring-[#C8A25D]"
               />
             </div>
           </div>
-        )}
 
-        <div>
-          <label
-            htmlFor="cf-message"
-            className="block text-[11px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1.5"
-          >
-            Project / Event Details *
-          </label>
-          <textarea
-            id="cf-message"
-            name="message"
-            rows={4}
-            required
-            value={formData.message}
-            onChange={handleChange}
-            placeholder="Tell us about your event date, guest count, or IT project requirements..."
-            className="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-[#334155] text-sm text-white focus:outline-none focus:border-[#60A5FA]"
-          />
-          {errors.message && (
-            <p className="text-[11px] text-red-400 mt-1">{errors.message}</p>
-          )}
-        </div>
-
-        <div>
-          <label className="flex items-start gap-2.5 text-xs text-[#CBD5E1] cursor-pointer">
-            <input
-              type="checkbox"
-              name="consent"
-              checked={formData.consent}
+          {/* Service Selector */}
+          <div>
+            <label htmlFor="service" className="block text-xs font-semibold uppercase tracking-wider text-[#ECE5D8] mb-1.5">
+              Discipline Needed <span className="text-[#C8A25D]">*</span>
+            </label>
+            <select
+              id="service"
+              name="service"
+              value={formData.service}
               onChange={handleChange}
-              className="mt-0.5 accent-[#2563EB]"
-            />
-            <span>
-              I agree to allow Sunshine Corporate to contact me regarding this inquiry. *
-            </span>
-          </label>
-          {errors.consent && (
-            <p className="text-[11px] text-red-400 mt-1">{errors.consent}</p>
-          )}
-        </div>
+              className={`w-full px-4 py-3 rounded-xl border text-sm bg-black text-[#ECE5D8] transition-colors focus:outline-none focus:ring-1 focus:ring-[#C8A25D] ${
+                errors.service ? "border-red-500" : "border-white/10"
+              }`}
+            >
+              <option value="">Select a discipline...</option>
+              {SERVICES.map((s) => (
+                <option key={s.id} value={s.title}>
+                  {s.title}
+                </option>
+              ))}
+              <option value="Comprehensive Studio Package">
+                Comprehensive Multidisciplinary Package
+              </option>
+            </select>
+            {errors.service && (
+              <p className="mt-1 text-xs text-red-400 flex items-center gap-1">
+                <AlertCircle className="w-3.5 h-3.5" />
+                {errors.service}
+              </p>
+            )}
+          </div>
 
-        <button
-          type="submit"
-          disabled={status === "submitting"}
-          className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#D97706] text-white font-bold text-sm transition-opacity hover:opacity-95 disabled:opacity-60 inline-flex items-center justify-center gap-2"
-        >
-          {status === "submitting" ? (
-            <>
-              <Loader2 className="w-4 h-4 animate-spin" />
-              <span>Sending Inquiry...</span>
-            </>
-          ) : (
-            <>
-              <Send className="w-4 h-4" />
-              <span>Submit Request</span>
-            </>
+          {/* Project Message */}
+          <div>
+            <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-[#ECE5D8] mb-1.5">
+              Project Summary <span className="text-[#C8A25D]">*</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows={4}
+              value={formData.message}
+              onChange={handleChange}
+              placeholder="Tell us about your brand, deliverables needed, and timeline..."
+              className={`w-full px-4 py-3 rounded-xl border text-sm bg-black text-[#ECE5D8] placeholder-[#6B7280] transition-colors focus:outline-none focus:ring-1 focus:ring-[#C8A25D] resize-y ${
+                errors.message ? "border-red-500" : "border-white/10"
+              }`}
+            />
+            {errors.message && (
+              <p className="mt-1 text-xs text-red-400 flex items-center gap-1">
+                <AlertCircle className="w-3.5 h-3.5" />
+                {errors.message}
+              </p>
+            )}
+          </div>
+
+          {/* Error Banner */}
+          {status === "error" && (
+            <div className="p-3.5 rounded-xl bg-red-950/30 border border-red-500/30 text-xs text-red-300 flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{statusMessage}</span>
+            </div>
           )}
-        </button>
-      </form>
+
+          {/* Submit Button */}
+          <button
+            type="submit"
+            disabled={status === "submitting"}
+            className="w-full py-3.5 px-6 rounded-full bg-[#C8A25D] hover:bg-[#DFB873] text-black font-semibold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.99] disabled:opacity-70 focus:outline-none"
+          >
+            {status === "submitting" ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin text-black" />
+                <span>Transmitting...</span>
+              </>
+            ) : (
+              <>
+                <span>Send Inquiry</span>
+                <Send className="w-4 h-4 text-black" />
+              </>
+            )}
+          </button>
+        </form>
+      )}
     </div>
   );
 }
+

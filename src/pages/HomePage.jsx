@@ -1,37 +1,34 @@
 import SeoMeta from "../components/SeoMeta";
-import HomeHero from "../components/home/HomeHero";
-import BusinessIntroSection from "../components/home/BusinessIntroSection";
-import AtoZValueSection from "../components/home/AtoZValueSection";
-import CorporateEventsSection from "../components/home/CorporateEventsSection";
-import CateringSection from "../components/home/CateringSection";
-import ItDigitalSection from "../components/home/ItDigitalSection";
-import DigitalCreativeSection from "../components/home/DigitalCreativeSection";
-import VisualMerchandisingSection from "../components/home/VisualMerchandisingSection";
-import WhyShineSection from "../components/home/WhyShineSection";
-import HomeProcessSection from "../components/home/HomeProcessSection";
-import OurWorkPreviewSection from "../components/home/OurWorkPreviewSection";
-import ClosingCtaSection from "../components/home/ClosingCtaSection";
+import FlolapoHero from "../components/FlolapoHero";
+import FlolapoShowcaseGallery from "../components/FlolapoShowcaseGallery";
+import FlolapoManifesto from "../components/FlolapoManifesto";
+import CustomerReviews from "../components/CustomerReviews";
+import FlolapoMovingGallery from "../components/FlolapoMovingGallery";
+import FlolapoContactBoxes from "../components/FlolapoContactBoxes";
 
 export default function HomePage() {
   return (
     <>
       <SeoMeta
-        title="Sunshine Corporate | IT Services & Event Management"
-        description="Empowering Brands Through Smart Technology & Iconic Events. Your single-window partner for corporate events, catering & hospitality, IT development, digital marketing, and visual merchandising."
-        canonicalPath="/home"
+        title="Sree Shine Studio | Creative Studio & Agency"
+        description="We are a creative agency specialized in strategy, branding design, commercial photography, and development. Where creativity comes to life."
       />
-      <HomeHero />
-      <BusinessIntroSection />
-      <AtoZValueSection />
-      <CorporateEventsSection />
-      <CateringSection />
-      <ItDigitalSection />
-      <DigitalCreativeSection />
-      <VisualMerchandisingSection />
-      <WhyShineSection />
-      <HomeProcessSection />
-      <OurWorkPreviewSection />
-      <ClosingCtaSection />
+      <FlolapoHero />
+
+      {/* 2. Overlapping Staggered Showcase Gallery */}
+      <FlolapoShowcaseGallery />
+
+      {/* 3. Agency Manifesto & Reach Out CTA */}
+      <FlolapoManifesto />
+
+      {/* 4. Customer Feedback & Client Reviews */}
+      <CustomerReviews />
+
+      {/* 5. 2-Row Infinite Moving Gallery Marquee Wall */}
+      <FlolapoMovingGallery />
+
+      {/* 6. 3-Column Minimalist Studio Contact Bar */}
+      <FlolapoContactBoxes />
     </>
   );
 }

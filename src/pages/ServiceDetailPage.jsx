@@ -29,7 +29,7 @@ export default function ServiceDetailPage() {
     <>
       <SeoMeta
         title={`${service.title}`}
-        description={`${service.summary} Delivered by Sun Shine Studio.`}
+        description={`${service.summary} Delivered by Sree Shine Studio.`}
       />
 
       {/* Breadcrumbs */}
