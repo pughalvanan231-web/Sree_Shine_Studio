@@ -1,5 +1,5 @@
 /**
- * Sree Shine Studio - Work Categories Data
+ * Sun Shine Studio - Work Categories Data
  * Structured content for all 6 editorial category routes:
  * 1. social-media
  * 2. digital-marketing

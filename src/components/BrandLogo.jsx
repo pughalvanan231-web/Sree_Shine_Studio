@@ -25,7 +25,7 @@ export default function BrandLogo({
       {!imageError ? (
         <img
           src={LogoImage}
-          alt="Sree Shine Studio"
+          alt="Sun Shine Studio"
           className={`${currentSizeClass} w-auto object-contain`}
           onError={() => setImageError(true)}
           loading="eager"
@@ -34,7 +34,7 @@ export default function BrandLogo({
         <div className="flex items-center gap-2">
           <span className="text-[#C8A25D] text-lg font-bold">✦</span>
           <span className="font-heading text-sm sm:text-base tracking-[0.25em] text-[#ECE5D8] uppercase font-bold">
-            SREE SHINE <span className="text-[#C8A25D] font-light">STUDIO</span>
+            SUN SHINE <span className="text-[#C8A25D] font-light">STUDIO</span>
           </span>
         </div>
       )}
@@ -46,7 +46,7 @@ export default function BrandLogo({
       <Link
         to={linkTo}
         className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A25D] rounded-md transition-opacity duration-200 hover:opacity-90"
-        aria-label="Sree Shine Studio — Return to Home"
+        aria-label="Sun Shine Studio — Return to Home"
       >
         {content}
       </Link>

@@ -1,5 +1,5 @@
 /**
- * Sree Shine Studio - Services Data
+ * Sun Shine Studio - Services Data
  * Configurable list of creative capabilities
  */
 
@@ -174,19 +174,18 @@ export const SERVICES = [
   {
     id: "digital",
     slug: "website-app-development",
-    title: "Website and App Development",
-    shortTitle: "Web & App Design",
+    title: "Web, Mobile App & E-Commerce Development",
+    shortTitle: "Web, App & E-Commerce",
     icon: "Code2",
-    tagline: "Fast, bespoke digital experiences combining editorial typography with buttery-smooth interactions.",
-    summary: "Bespoke digital platforms, e-commerce storefronts, and web applications built with modern frontend frameworks, responsive finesse, and SEO excellence.",
+    tagline: "Fast, mobile-responsive corporate websites, Android & iOS apps, and complete e-commerce storefronts.",
+    summary: "Corporate web development, user-friendly mobile apps, online storefronts with secure payment gateways, and reliable cloud maintenance & SSL support.",
     heroImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=85&w=1800&auto=format&fit=crop",
     coverImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=85&w=1200&auto=format&fit=crop",
     whatYouReceive: [
-      "Custom responsive design (Figma UI/UX prototypes)",
-      "Modern React / Next.js high-performance web development",
-      "Tailwind CSS custom styling with fluid micro-interactions",
-      "Search Engine Optimization (SEO) & structured schema markup",
-      "Accessible (WCAG 2.1 AA) semantic code architecture"
+      "Corporate Web Development: fast, mobile-responsive, SEO-ready websites & portals",
+      "Mobile App Development: Android & iOS apps for customer engagement and operations",
+      "E-Commerce Solutions: product catalogs, secure payment gateways & order tracking",
+      "Maintenance & Cloud Support: reliable hosting, SSL security & speed optimization"
     ],
     deliverables: [
       "Figma UI/UX Component System",
@@ -241,33 +240,34 @@ export const SERVICES = [
   {
     id: "events",
     slug: "event-creative-production",
-    title: "Event Creative and Production",
-    shortTitle: "Event Production",
+    title: "Corporate Event Management & Production",
+    shortTitle: "Corporate Events",
     icon: "Calendar",
-    tagline: "Memorable brand experiences, private launches, and artistic pop-ups curated down to the last detail.",
-    summary: "Holistic creative direction for brand milestones—covering stage scenography, ambient lighting, sensory touchpoints, and on-site media production.",
+    tagline: "From high-stakes boardroom summits to vibrant festive celebrations, we craft experiences that inspire teams and impress stakeholders.",
+    summary: "Turnkey execution for Conferences, Seminars & Dealer Meets, Product Launches, Annual Day & Award Nights, Team Building & Corporate Outings, and Office Festive Celebrations (Diwali, Pongal, Christmas, Women's Day).",
     heroImage: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=85&w=1800&auto=format&fit=crop",
     coverImage: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=85&w=1200&auto=format&fit=crop",
     whatYouReceive: [
-      "Event visual identity, invitation suites, and digital RSVPs",
-      "Stage set design, backdrop scenography, and ambient lighting plans",
-      "Interactive brand activations, photo moments & guest gifting design",
-      "Real-time photography and highlight reel video production"
+      "Conferences & Seminars: venue/stage production, HD LED walls, live streaming & QR badge check-ins",
+      "Product Launches: dramatic reveal concepts, 3D teasers, press/VIP hosting & cocktail/gala dining",
+      "Annual Day & Award Nights: red carpet & theme decor, engraved trophies, entertainment & gala feasts",
+      "Team Building & Festive Celebrations: resort outings, Diwali, Pongal, Christmas, New Year & Ayudha Pooja",
+      "A-to-Z Food & Catering Hospitality: multi-cuisine menus, live counters & traditional banana-leaf virundhu"
     ],
     deliverables: [
-      "Event Theme & Spatial Scenography",
-      "Invitation Suite & Signage Design",
-      "Interactive Photo & Brand Activations",
-      "Event Media & Recap Production"
+      "Conferences, Seminars & Dealer Meets",
+      "Product Launches & Brand Activations",
+      "Annual Day & Award Nights",
+      "Team Building & Festive Celebrations"
     ],
     faqs: [
       {
-        question: "What types of events does Sree Shine Studio produce?",
-        answer: "We focus on brand launches, boutique press previews, gallery showcases, design pop-ups, and corporate anniversary summits."
+        question: "What types of corporate events do you organize?",
+        answer: "We handle conferences, seminars & dealer meets, product launches, annual day & award nights, team building & corporate outings, and in-office festive celebrations."
       },
       {
-        question: "Can you coordinate on-site media documentation?",
-        answer: "Yes, our photography and cinematography crew captures key milestones, attendee interactions, and atmosphere in real time."
+        question: "Do you provide tech-enabled event solutions?",
+        answer: "Yes, we build custom registration portals, QR check-in systems, live interactive screens, and provide real-time photography and highlight video production."
       }
     ]
   }

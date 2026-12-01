@@ -339,7 +339,7 @@ export default function FlolapoShowcaseGallery() {
                     {/* Bottom Metadata & Action Bar */}
                     <div className="relative z-20 flex items-center justify-between w-full pt-4 sm:pt-5 border-t border-white/10 text-[11px] sm:text-xs text-white/70">
                       <span className="uppercase tracking-widest font-mono text-white/50">
-                        Sree Shine Studio · Multidiscipline
+                        Sun Shine Studio · Multidiscipline
                       </span>
 
                       <div className="inline-flex items-center gap-1 text-[11px] sm:text-xs uppercase tracking-widest text-[#DFB873] font-semibold group-hover:text-white transition-colors">

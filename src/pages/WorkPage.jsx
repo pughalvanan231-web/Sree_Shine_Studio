@@ -1,50 +1,51 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
-import ProjectCard from "../components/ProjectCard";
-import DetailModal from "../components/DetailModal";
+import { ArrowRight } from "lucide-react";
 import SeoMeta from "../components/SeoMeta";
+import ResponsiveImage from "../components/ResponsiveImage";
 import { PROJECTS, CATEGORIES } from "../content/projects";
 import { cn } from "../utils/cn";
 
 export default function WorkPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [selectedProject, setSelectedProject] = useState(null);
 
-  const filteredProjects = selectedCategory === "all"
-    ? PROJECTS
-    : PROJECTS.filter((p) => p.categorySlug === selectedCategory);
+  const filteredProjects =
+    selectedCategory === "all"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.categorySlug === selectedCategory);
 
   return (
     <>
       <SeoMeta
-        title="Selected Work"
-        description="A curated showcase of commercial photography, visual identity, web experiences, and spatial environments by Sree Shine Studio."
+        title="Our Work & Concept Showcases"
+        description="Explore demonstration concepts across Corporate Events, Product Launches, Catering & Hospitality, Web & Mobile, Digital & Branding, and Visual Merchandising."
+        canonicalPath="/work"
       />
 
-      <div className="bg-[#0a0a0a] text-[#ECE5D8] min-h-screen">
-        {/* Simple Page Header */}
-        <section className="pt-32 sm:pt-40 pb-12 sm:pb-16 border-b border-white/10">
-          <div className="site-container">
-            <div className="max-w-2xl space-y-3">
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-[#C8A25D] font-semibold block">
-                Work
-              </span>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold font-heading uppercase tracking-tight text-[#ECE5D8] leading-tight">
-                Selected Work.
-              </h1>
-              <p className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed">
-                A collection of our favorite projects across photography, branding, and digital design.
-              </p>
-            </div>
+      <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
+        {/* Navy Header */}
+        <section className="pt-32 sm:pt-40 pb-12 sm:pb-16 bg-[#0F172A] text-white">
+          <div className="site-container max-w-3xl space-y-3">
+            <span className="corp-tag-amber-light">
+              Our Work &amp; Concept Showcases
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+              Selected Capabilities &amp; Concept Studies
+            </h1>
+            <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
+              Clearly labeled demonstration concepts illustrating our integrated execution across corporate events, catering, web &amp; mobile engineering, branding, and visual merchandising.
+            </p>
           </div>
         </section>
 
         {/* Gallery Section */}
         <section className="py-14 sm:py-20">
           <div className="site-container">
-            {/* Category Filter Pills */}
-            <div className="flex items-center gap-2 sm:gap-2.5 mb-10 overflow-x-auto pb-2 scrollbar-none">
+            <div
+              className="flex items-center gap-2 sm:gap-2.5 mb-10 overflow-x-auto pb-2 scrollbar-none"
+              role="tablist"
+              aria-label="Filter work by category"
+            >
               {CATEGORIES.map((cat) => {
                 const isActive = selectedCategory === cat.id;
                 return (
@@ -53,10 +54,10 @@ export default function WorkPage() {
                     type="button"
                     onClick={() => setSelectedCategory(cat.id)}
                     className={cn(
-                      "px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer",
+                      "px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-colors shrink-0",
                       isActive
-                        ? "bg-[#C8A25D] text-black font-semibold shadow-sm"
-                        : "bg-[#121212] text-[#9CA3AF] hover:text-[#ECE5D8] border border-white/10"
+                        ? "bg-[#2563EB] text-white"
+                        : "bg-white text-[#475569] hover:text-[#0F172A] border border-[#E2E8F0]"
                     )}
                     aria-pressed={isActive}
                   >
@@ -66,54 +67,64 @@ export default function WorkPage() {
               })}
             </div>
 
-            {/* Clean Responsive 3-Column Portfolio Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredProjects.map((project) => (
-                <ProjectCard
+                <Link
                   key={project.id}
-                  project={project}
-                  onSelect={(p) => setSelectedProject(p)}
-                />
+                  to={`/work/${project.slug}`}
+                  className="group corp-card-light overflow-hidden flex flex-col"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-[#E2E8F0]">
+                    <ResponsiveImage
+                      src={project.thumbnail}
+                      alt={project.title}
+                      className="group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+
+                  <div className="p-6 flex-1 flex flex-col justify-between space-y-3">
+                    <div className="space-y-1.5">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] block">
+                        {project.category}
+                      </span>
+                      <h2 className="text-lg font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                        {project.title}
+                      </h2>
+                      <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                        {project.shortDescription}
+                      </p>
+                    </div>
+                    <span className="text-[11px] font-medium text-[#64748B] pt-3 border-t border-[#E2E8F0] block">
+                      {project.client}
+                    </span>
+                  </div>
+                </Link>
               ))}
             </div>
-
-            {filteredProjects.length === 0 && (
-              <div className="text-center py-20 text-[#6B7280] text-sm">
-                No projects found in this category.
-              </div>
-            )}
           </div>
         </section>
 
-        {/* Minimal Bottom CTA */}
-        <section className="py-16 sm:py-20 border-t border-white/10 bg-[#0d0d0d]">
+        {/* Bottom CTA */}
+        <section className="py-16 bg-[#0F172A] text-white">
           <div className="site-container text-center max-w-xl mx-auto space-y-5">
-            <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#ECE5D8]">
-              Have a project in mind?
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+              Have a Project or Event in Mind?
             </h2>
-            <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
-              We’d love to collaborate on your next campaign, brand identity, or digital experience.
+            <p className="text-xs sm:text-sm text-[#CBD5E1]">
+              Share your requirements and our team will prepare a tailored proposal.
             </p>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap justify-center gap-3">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#C8A25D] hover:bg-[#DFB873] text-black font-semibold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all duration-200 shadow-md"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#F59E0B] hover:bg-[#D97706] text-[#090D16] font-bold text-xs uppercase tracking-wider rounded-full transition-colors"
               >
-                <span>Start a Project</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <span>Get a Quote</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
         </section>
       </div>
-
-      {/* Smooth Project Detail Popup Modal */}
-      <DetailModal
-        isOpen={Boolean(selectedProject)}
-        onClose={() => setSelectedProject(null)}
-        item={selectedProject}
-        type="project"
-      />
     </>
   );
 }

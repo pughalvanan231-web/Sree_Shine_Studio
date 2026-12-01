@@ -31,7 +31,7 @@ const REVIEWS = [
     timeAgo: "6 months ago",
     stars: 5,
     quote:
-      "Exceptional spatial booth design and digital presence. Sree Shine Studio knows how to elevate prestige across every customer touchpoint.",
+      "Exceptional spatial booth design and digital presence. Sun Shine Studio knows how to elevate prestige across every customer touchpoint.",
   },
   {
     id: 4,
@@ -71,7 +71,7 @@ export default function CustomerReviews() {
           <div className="flex items-center gap-2">
             <span className="text-[#C8A25D] text-lg font-bold">✦</span>
             <span className="font-heading text-sm sm:text-base tracking-[0.35em] text-[#ECE5D8] uppercase font-bold">
-              SREE SHINE
+              SUN SHINE
             </span>
           </div>
           <span className="text-[10px] uppercase tracking-[0.5em] text-[#C8A25D]">
@@ -161,7 +161,7 @@ export default function CustomerReviews() {
           {/* Studio URL footer */}
           <div className="mt-4">
             <span className="text-[11px] uppercase tracking-[0.25em] text-[#8C6144] font-mono">
-              www.sreeshinestudio.com
+              www.sunshinestudio.com
             </span>
           </div>
         </div>

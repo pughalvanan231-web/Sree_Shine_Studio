@@ -1,18 +1,19 @@
 /**
- * Sree Shine Studio - Portfolio Projects Data
+ * Sun Shine Studio - Portfolio Projects Data
  * Clearly labeled sample projects demonstrating studio capabilities
  */
 import BridalScentImg from "../assets/images/Bridal Scent.jpg";
 import PremiumCreativeAgencyImg from "../assets/images/Premium Creative Agency Website Mockup _ Modern UI Presentation by Omnix Studio.jpg";
 
 export const CATEGORIES = [
-  { id: "all", label: "All Projects" },
-  { id: "photography", label: "Photography" },
-  { id: "branding", label: "Branding & Identity" },
-  { id: "fashion", label: "Fashion & Textile" },
-  { id: "digital", label: "Digital & Web" },
-  { id: "exhibition", label: "Exhibition & Space" },
-  { id: "events", label: "Events & Production" }
+  { id: "all", label: "All Capabilities" },
+  { id: "events", label: "Corporate Events" },
+  { id: "launches", label: "Product Launches" },
+  { id: "celebrations", label: "Corporate Celebrations" },
+  { id: "catering", label: "Catering & Hospitality" },
+  { id: "digital", label: "Web & Mobile" },
+  { id: "branding", label: "Digital & Branding" },
+  { id: "exhibition", label: "Visual Merchandising" },
 ];
 
 export const PROJECTS = [
@@ -248,6 +249,103 @@ export const PROJECTS = [
         url: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=1400&auto=format&fit=crop",
         alt: "Stage lighting and ambient chandeliers",
         caption: "Warm golden glow illuminating the central ballroom stage."
+      }
+    ]
+  },
+  {
+    id: "apex-launch-reveal",
+    slug: "enterprise-product-launch-concept",
+    title: "Enterprise Product Reveal",
+    category: "Product Launches",
+    categorySlug: "launches",
+    featured: true,
+    year: "Concept",
+    client: "Sample Concept Showcase · Product Launch",
+    tagline: "Synchronized stage lighting, 3D launch media, and VIP press reception.",
+    shortDescription: "Illustrative product launch production combining LED motion visuals and hospitality.",
+    heroImage: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=80",
+    thumbnail: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=80",
+    brief: "Demonstrate an integrated product launch combining pre-event digital buzz, stage reveal mechanics, and VIP dining.",
+    approach: "Unified 3D LED backdrop animations with timed stage lighting and red-carpet media hosting.",
+    deliverables: [
+      "Stage Reveal Choreography & Lighting",
+      "3D Teaser & Launch Motion Graphics",
+      "VIP Lounge & Cocktail Hospitality"
+    ],
+    outcome: "Illustrative concept demonstrating single-window launch execution.",
+    gallery: [
+      {
+        url: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80",
+        alt: "Illuminated stage production for a product reveal",
+        caption: "Synchronized stage reveal lighting."
+      },
+      {
+        url: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1200&q=80",
+        alt: "Live event lighting beams",
+        caption: "Atmospheric lighting cues for keynote reveal."
+      }
+    ]
+  },
+  {
+    id: "festive-celebration-concept",
+    slug: "office-festive-celebration-concept",
+    title: "Corporate Festive & Team Gala",
+    category: "Corporate Celebrations",
+    categorySlug: "celebrations",
+    featured: false,
+    year: "Concept",
+    client: "Sample Concept Showcase · Corporate Celebrations",
+    tagline: "In-office thematic decor, cultural engagement, and traditional festive dining.",
+    shortDescription: "Illustrative workplace celebration and annual recognition setup.",
+    heroImage: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1400&q=80",
+    thumbnail: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1000&q=80",
+    brief: "Create an uplifting in-office celebration for Diwali, Pongal, or Annual Day milestones.",
+    approach: "Combined after-hours workplace decor installation with interactive employee games and festive catering.",
+    deliverables: [
+      "Thematic Office & Bay Decorations",
+      "MC-Led Engagement & Cultural Programs",
+      "Traditional Festive Sweets & Dining"
+    ],
+    outcome: "Illustrative concept for high-engagement workplace celebrations.",
+    gallery: [
+      {
+        url: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80",
+        alt: "Warm festive celebration lights",
+        caption: "Warm celebratory ambiance."
+      }
+    ]
+  },
+  {
+    id: "culinary-hospitality-concept",
+    slug: "corporate-catering-hospitality-concept",
+    title: "Executive Buffet & Live Counters",
+    category: "Catering & Hospitality",
+    categorySlug: "catering",
+    featured: false,
+    year: "Concept",
+    client: "Sample Concept Showcase · Catering & Hospitality",
+    tagline: "Multi-cuisine corporate buffets, live counters, and uniformed service.",
+    shortDescription: "Illustrative conference dining, refreshments, and gala banquet hospitality.",
+    heroImage: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80",
+    thumbnail: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1000&q=80",
+    brief: "Showcase high-throughput corporate buffet service and interactive live culinary counters.",
+    approach: "Dual-sided buffet layouts paired with segregated Veg/Non-Veg counters and uniformed stewards.",
+    deliverables: [
+      "Multi-Cuisine Buffet Presentation",
+      "Live Chaat, Dosa & Grill Counters",
+      "Welcome Drinks & Tea/Coffee Breaks"
+    ],
+    outcome: "Illustrative concept for hygienic, punctual corporate hospitality.",
+    gallery: [
+      {
+        url: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1200&q=80",
+        alt: "Corporate catering buffet setup",
+        caption: "Structured corporate buffet presentation."
+      },
+      {
+        url: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80",
+        alt: "Plated gourmet corporate dining",
+        caption: "Executive gala dining service."
       }
     ]
   }
