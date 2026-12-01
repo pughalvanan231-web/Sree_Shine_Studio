@@ -19,56 +19,56 @@ const IT_DIGITAL_SERVICES = [
   {
     title: "App Development",
     description:
-      "Mobile app development and digital application solutions.",
+      "Mobile applications and custom app solutions.",
     image: MEDIA_MANIFEST.itDigital.mobileApps,
     href: "/it-services/mobile-app-development",
   },
   {
     title: "UI/UX Design",
     description:
-      "User interface design, user experience research and digital product design.",
+      "User interface, user experience and interactive product design.",
     image: MEDIA_MANIFEST.itDigital.uiUxDesign,
     href: "/creative-digital/ui-ux-design",
   },
   {
     title: "Graphic Design",
     description:
-      "Branding, creative design, marketing creatives and visual communication.",
+      "Branding, social media creatives, posters and marketing designs.",
     image: MEDIA_MANIFEST.itDigital.graphicBranding,
     href: "/creative-digital/graphic-design",
   },
   {
     title: "Digital Marketing",
     description:
-      "Social media marketing, digital campaigns, advertising and online brand promotion.",
+      "Social media marketing, advertising, SEO and online brand promotion.",
     image: MEDIA_MANIFEST.itDigital.digitalMarketing,
     href: "/creative-digital/digital-marketing",
   },
   {
-    title: "Video Production",
+    title: "Video Production & Editing",
     description:
-      "Video editing, promotional videos, reels and brand storytelling.",
+      "Promotional videos, reels, motion graphics and corporate videos.",
     image: MEDIA_MANIFEST.itDigital.videoProduction,
     href: "/creative-digital/video-production",
   },
   {
     title: "Visual Merchandising",
     description:
-      "Retail displays, product presentation, storefront styling and visual experiences.",
+      "Creative visual displays, product presentation and brand experiences.",
     image: MEDIA_MANIFEST.visualMerchandising.retailDisplay,
     href: "/visual-merchandising",
   },
   {
     title: "Product Photography",
     description:
-      "Professional product shoots, catalogue photography and e-commerce visuals.",
+      "Professional product shoots, editing and commercial photography.",
     image: MEDIA_MANIFEST.itDigital.productPhotography,
     href: "/creative-digital/product-photography",
   },
   {
-    title: "HR Services – Recruitment Only",
+    title: "HR & Recruitment Services",
     description:
-      "Candidate sourcing, recruitment, talent acquisition and hiring support for businesses.",
+      "Talent acquisition, candidate sourcing, screening and recruitment support only.",
     image: MEDIA_MANIFEST.itDigital.hrRecruitment,
     href: "/creative-digital/hr-recruitment",
   },
@@ -275,8 +275,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. FAQ */}
-      <FaqSection title="Answers About Our IT, Digital & Creative Services" />
+      {/* 6. FAQ (IT & Digital Only) */}
+      <FaqSection
+        mode="it"
+        title="Answers About Our IT, Digital & Creative Services"
+      />
 
       {/* 7. Closing Enquiry Banner */}
       <section className="py-16 bg-white border-t border-gray-200">

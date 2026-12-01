@@ -107,10 +107,10 @@ export default function FlolapoHero() {
               className="font-bold uppercase text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.75)] leading-none select-none tracking-normal sm:tracking-[0.04em]"
               style={{
                 fontFamily: "'Bebas Neue', 'Oswald', 'Six Caps', sans-serif",
-                fontSize: "clamp(2.3rem, 13vw, 10.5rem)",
+                fontSize: "clamp(2.3rem, 12vw, 9.5rem)",
               }}
             >
-              PHOTOGRAPHY
+              EVENTS
             </h1>
           </div>
 
@@ -132,10 +132,10 @@ export default function FlolapoHero() {
 
         <div className="flex items-center gap-4">
           <Link
-            to="/work"
+            to="/corporate-events"
             className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-black/40 hover:bg-black text-white text-xs uppercase tracking-wider font-semibold transition-all border border-white/20 pointer-events-auto"
           >
-            <span>Explore Work</span>
+            <span>Explore Events</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

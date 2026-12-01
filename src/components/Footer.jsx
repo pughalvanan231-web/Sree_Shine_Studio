@@ -4,6 +4,23 @@ import LogoImage from "../assets/images/Logo.png";
 import { COMPANY_PROFILE } from "../content/company";
 import { FOOTER_COLUMNS } from "../content/navigation";
 
+const IT_FOOTER_LINKS = [
+  { name: "Web Development", path: "/it-services/web-development" },
+  { name: "App Development", path: "/it-services/mobile-app-development" },
+  { name: "UI/UX & Graphic Design", path: "/creative-digital/ui-ux-design" },
+  { name: "Digital Marketing & Video", path: "/creative-digital/digital-marketing" },
+  { name: "Visual Merchandising & Photography", path: "/visual-merchandising" },
+  { name: "HR & Recruitment Services", path: "/creative-digital/hr-recruitment" },
+];
+
+const IT_COMPANY_LINKS = [
+  { name: "IT Home", path: "/it" },
+  { name: "About Us", path: "/about" },
+  { name: "All IT & Digital Services", path: "/it-services" },
+  { name: "Portfolio", path: "/work" },
+  { name: "Contact / Enquiry", path: "/contact" },
+];
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -26,15 +43,15 @@ export default function Footer() {
               />
               <div>
                 <strong className="block text-sm font-extrabold tracking-wide text-white">
-                  SUNSHINE CORPORATE
+                  SUNSHINE IT SERVICES
                 </strong>
                 <span className="block text-[10px] uppercase tracking-widest text-[#C8A25D]">
-                  IT &amp; Event Management
+                  Digital &amp; Creative Solutions
                 </span>
               </div>
             </Link>
             <p className="text-xs text-gray-400 leading-relaxed">
-              {COMPANY_PROFILE.positioning}
+              Web development, mobile applications, UI/UX design, graphic design, digital marketing, video production, visual merchandising, product photography, and recruitment support.
             </p>
             <p className="text-xs text-gray-500">
               {COMPANY_PROFILE.regionalStrength.summary}
@@ -47,7 +64,7 @@ export default function Footer() {
               Quick Links
             </h3>
             <ul className="space-y-2 text-xs">
-              {FOOTER_COLUMNS.company.map((item) => (
+              {IT_COMPANY_LINKS.map((item) => (
                 <li key={item.path}>
                   <Link to={item.path} className="hover:text-white transition-colors">
                     {item.name}
@@ -60,10 +77,10 @@ export default function Footer() {
           {/* What We Do */}
           <div className="space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#C8A25D]">
-              What We Do
+              IT &amp; Digital Services
             </h3>
             <ul className="space-y-2 text-xs">
-              {FOOTER_COLUMNS.divisions.map((item) => (
+              {IT_FOOTER_LINKS.map((item) => (
                 <li key={item.path}>
                   <Link to={item.path} className="hover:text-white transition-colors">
                     {item.name}

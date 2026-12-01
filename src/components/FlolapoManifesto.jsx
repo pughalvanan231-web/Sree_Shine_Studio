@@ -6,7 +6,7 @@ export default function FlolapoManifesto() {
     <section className="py-20 sm:py-28 bg-[#0a0a0a] text-[#ECE5D8] border-t border-white/10">
       <div className="site-container text-center space-y-6">
         <p className="text-xl sm:text-2xl md:text-3xl text-[#ECE5D8] font-light leading-relaxed prose-readable mx-auto">
-          We bridge <span className="text-[#C8A25D] font-normal">cutting-edge digital transformation</span> with real-world human connection—scaling your digital presence and executing iconic corporate events.
+          We combine <span className="text-[#C8A25D] font-normal">stage artistry</span> with precision event &amp; catering execution to craft gatherings that inspire and endure.
         </p>
 
         <div className="pt-2">

@@ -41,9 +41,16 @@ const ALL_FAQS = [
 ];
 
 export default function FaqSection({
-  title = "Answers About Our Event, Catering & IT Services",
+  title = "Answers About Our Services",
+  mode = "all",
 }) {
   const [openIndex, setOpenIndex] = useState(0);
+  const visibleFaqs =
+    mode === "it"
+      ? ALL_FAQS.filter(
+          (f) => f.category !== "Events" && f.category !== "Catering"
+        )
+      : ALL_FAQS;
 
   return (
     <section className="py-16 sm:py-20 bg-[#F9FAFB] border-t border-gray-200">
@@ -58,7 +65,7 @@ export default function FaqSection({
         </div>
 
         <div className="space-y-3">
-          {ALL_FAQS.map((faq, idx) => {
+          {visibleFaqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
