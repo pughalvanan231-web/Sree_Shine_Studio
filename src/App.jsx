@@ -5,6 +5,7 @@ import MainLayout from "./layouts/MainLayout";
 // Route-level dynamic imports for maximum bundle efficiency
 const WelcomePage = lazy(() => import("./pages/WelcomePage"));
 const HomePage = lazy(() => import("./pages/HomePage"));
+const EventsExperiencePage = lazy(() => import("./pages/EventsExperiencePage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const ServicesPage = lazy(() => import("./pages/ServicesPage"));
 const ServiceDetailPage = lazy(() => import("./pages/ServiceDetailPage"));
@@ -32,10 +33,14 @@ export default function App() {
     <BrowserRouter>
       <Suspense fallback={<RouteLoader />}>
         <Routes>
+          {/* 1. Signature Intro Video + Dual-Division Gateway */}
+          <Route path="/" element={<WelcomePage />} />
+
+          {/* 2. Main Website Layout */}
           <Route element={<MainLayout />}>
-            <Route path="/" element={<HomePage />} />
+            <Route path="events" element={<EventsExperiencePage />} />
+            <Route path="it" element={<HomePage />} />
             <Route path="home" element={<HomePage />} />
-            <Route path="welcome" element={<WelcomePage />} />
             <Route path="about" element={<AboutPage />} />
 
             {/* Services routes (both /our-services and /services) */}

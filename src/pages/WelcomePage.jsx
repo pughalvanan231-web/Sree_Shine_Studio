@@ -301,36 +301,36 @@ export default function WelcomePage() {
             </p>
           </div>
 
-          {/* Entry Actions */}
+          {/* Entry Actions: Dual Gateway */}
           <div
             ref={actionsRef}
             className="mt-5 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 w-full px-4"
           >
             <Link
-              to="/work"
-              id="explore-event-solutions-btn"
+              to="/events"
+              id="explore-event-management-btn"
               className="w-full sm:w-auto min-h-[42px] px-6 py-2.5 bg-[#C8A25D] text-black hover:bg-[#DFB873] border border-[#C8A25D] font-syne font-bold text-xs uppercase tracking-widest cursor-pointer shadow-lg hover:shadow-xl transition-all inline-flex items-center justify-center gap-2 rounded-full active:scale-95"
-              aria-label="Explore Event Solutions"
+              aria-label="Event Management — Open Event Management Experience"
             >
-              <span>Explore Event Solutions</span>
+              <span>Event Management</span>
               <ArrowRight className="w-3.5 h-3.5 text-black" />
             </Link>
 
             <Link
-              to="/our-services"
+              to="/it"
               id="explore-it-services-btn"
-              className="w-full sm:w-auto min-h-[42px] px-6 py-2.5 text-[#ECE5D8] hover:text-black hover:bg-white/10 rounded-full border border-white/20 text-xs uppercase tracking-widest font-medium cursor-pointer transition-all inline-flex items-center justify-center gap-2"
-              aria-label="Explore IT Services"
+              className="w-full sm:w-auto min-h-[42px] px-6 py-2.5 text-[#ECE5D8] hover:text-white hover:bg-white/10 rounded-full border border-white/20 text-xs uppercase tracking-widest font-medium cursor-pointer transition-all inline-flex items-center justify-center gap-2"
+              aria-label="IT Services — Open IT & Corporate Services Experience"
             >
               <Compass className="w-3.5 h-3.5 text-[#C8A25D]" />
-              <span>Explore IT Services</span>
+              <span>IT Services</span>
             </Link>
           </div>
         </main>
 
         {/* Bottom Minimal Bar & Replay Control */}
-        <footer className="relative z-20 w-full max-w-7xl mx-auto flex items-center justify-between text-xs text-[#6B7280] uppercase tracking-wider pt-4 border-t border-white/5">
-          <span>© {new Date().getFullYear()} Sun Shine Studio</span>
+        <footer className="relative z-20 w-full max-w-7xl mx-auto flex items-center justify-between text-xs text-[#9CA3AF] uppercase tracking-wider pt-4 border-t border-white/10">
+          <span>© {new Date().getFullYear()} Sunshine Corporate</span>
 
           <button
             ref={replayBtnRef}
@@ -339,7 +339,7 @@ export default function WelcomePage() {
               setIsVideoFading(false);
               setIsVideoPlaying(true);
             }}
-            className="cursor-pointer inline-flex items-center gap-1.5 text-[11px] text-[#9CA3AF] hover:text-[#C8A25D] transition-colors focus-visible:outline-none"
+            className="cursor-pointer inline-flex items-center gap-1.5 text-[11px] text-[#ECE5D8] hover:text-[#C8A25D] transition-colors focus-visible:outline-none"
             aria-label="Replay Brand Introduction Video & Animation"
           >
             <RotateCcw className="w-3 h-3 text-[#C8A25D]" />

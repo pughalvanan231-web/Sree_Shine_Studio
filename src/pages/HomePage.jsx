@@ -74,6 +74,72 @@ const FEATURED_SERVICES = [
   },
 ];
 
+const DIGITAL_CREATIVE_CATALOGUE = [
+  {
+    title: "Web Development",
+    description:
+      "Website design, development, maintenance and business websites.",
+    image: MEDIA_MANIFEST.itDigital.webDevelopment,
+    href: "/it-services/web-development",
+  },
+  {
+    title: "App Development",
+    description:
+      "Mobile app development and digital application solutions.",
+    image: MEDIA_MANIFEST.itDigital.mobileApps,
+    href: "/it-services/mobile-app-development",
+  },
+  {
+    title: "UI/UX Design",
+    description:
+      "User interface design, user experience research and digital product design.",
+    image: MEDIA_MANIFEST.itDigital.uiUxDesign,
+    href: "/creative-digital/ui-ux-design",
+  },
+  {
+    title: "Graphic Design",
+    description:
+      "Branding, creative design, marketing creatives and visual communication.",
+    image: MEDIA_MANIFEST.itDigital.graphicBranding,
+    href: "/creative-digital/graphic-design",
+  },
+  {
+    title: "Digital Marketing",
+    description:
+      "Social media marketing, digital campaigns, advertising and online brand promotion.",
+    image: MEDIA_MANIFEST.itDigital.digitalMarketing,
+    href: "/creative-digital/digital-marketing",
+  },
+  {
+    title: "Video Production",
+    description:
+      "Video editing, promotional videos, reels and brand storytelling.",
+    image: MEDIA_MANIFEST.itDigital.videoProduction,
+    href: "/creative-digital/video-production",
+  },
+  {
+    title: "Visual Merchandising",
+    description:
+      "Retail displays, product presentation, storefront styling and visual experiences.",
+    image: MEDIA_MANIFEST.visualMerchandising.retailDisplay,
+    href: "/visual-merchandising",
+  },
+  {
+    title: "Product Photography",
+    description:
+      "Professional product shoots, catalogue photography and e-commerce visuals.",
+    image: MEDIA_MANIFEST.itDigital.productPhotography,
+    href: "/creative-digital/product-photography",
+  },
+  {
+    title: "HR Services – Recruitment Only",
+    description:
+      "Candidate sourcing, recruitment, talent acquisition and hiring support for businesses.",
+    image: MEDIA_MANIFEST.itDigital.hrRecruitment,
+    href: "/creative-digital/hr-recruitment",
+  },
+];
+
 const FIVE_STEP_PROCESS = [
   {
     step: "01",
@@ -156,6 +222,55 @@ export default function HomePage() {
                   </div>
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A67C1E]">
                     <span>Explore Service</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2.5 Digital & Creative Services Catalogue (9 Services) */}
+      <section className="py-16 sm:py-20 bg-[#F9FAFB] border-t border-gray-200">
+        <div className="site-container">
+          <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
+            <span className="text-xs uppercase tracking-widest text-[#A67C1E] font-bold block">
+              Digital &amp; Creative Services
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
+              Complete Digital, Creative &amp; Talent Solutions
+            </h2>
+            <p className="text-sm sm:text-base text-gray-600">
+              A professional service catalogue tailored for modern businesses—from software engineering and visual media to recruitment support.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {DIGITAL_CREATIVE_CATALOGUE.map((item) => (
+              <Link
+                key={item.title}
+                to={item.href}
+                className="group light-card overflow-hidden flex flex-col"
+              >
+                <div className="aspect-[16/10] overflow-hidden bg-gray-100">
+                  <ResponsiveImage
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    className="group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-2.5">
+                  <div className="space-y-1">
+                    <h3 className="text-base sm:text-lg font-bold text-[#111827] group-hover:text-[#A67C1E] transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A67C1E]">
+                    <span>View Service</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>

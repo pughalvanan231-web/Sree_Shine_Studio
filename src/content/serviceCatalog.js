@@ -1059,6 +1059,118 @@ export const SERVICE_CATALOG = [
     ],
     relatedSlugs: ["corporate-branding", "graphic-design", "b2b-lead-generation"],
   },
+  {
+    division: "creative-digital",
+    slug: "video-production",
+    title: "Video Production",
+    headline: "Promotional Videos, Reels & Brand Storytelling",
+    summary:
+      "Video editing, promotional videos, reels and brand storytelling crafted to showcase your products, corporate events, and brand narrative.",
+    heroImage: MEDIA_MANIFEST.itDigital.videoProduction,
+    gallery: [
+      MEDIA_MANIFEST.itDigital.videoProduction,
+      MEDIA_MANIFEST.itDigital.socialMedia,
+      MEDIA_MANIFEST.corporateEvents.productLaunches,
+    ],
+    deliverables: [
+      "Promotional brand & product showcase videos",
+      "Short-form social media reels & vertical video edits",
+      "Corporate event aftermovies & highlight reels",
+      "Color grading, motion titles & sound mixing",
+    ],
+    components: [
+      { title: "Video Editing", detail: "Pacing, transitions, sound design, and color grading for crisp storytelling." },
+      { title: "Promotional Videos", detail: "Commercials, product explainers, and corporate capability films." },
+      { title: "Reels & Short-Form", detail: "Scroll-stopping vertical reels optimized for Instagram, LinkedIn, and YouTube Shorts." },
+    ],
+    process: [
+      { step: "01", title: "Script & Storyboard", detail: "Define key narrative beats, runtime, and format." },
+      { step: "02", title: "Shoot or Footage Review", detail: "Capture footage or assemble existing brand/event clips." },
+      { step: "03", title: "Editing & Motion", detail: "Cut, color grade, and add branded titles/audio." },
+      { step: "04", title: "Multi-Format Export", detail: "Deliver 16:9 widescreen and 9:16 social cuts." },
+    ],
+    faqs: [
+      {
+        question: "Do you handle both event coverage videos and standalone promotional reels?",
+        answer: "Yes, we produce corporate event highlight reels as well as dedicated product and brand promotional videos.",
+      },
+    ],
+    relatedSlugs: ["social-media-management", "product-photography", "digital-marketing"],
+  },
+  {
+    division: "creative-digital",
+    slug: "product-photography",
+    title: "Product Photography",
+    headline: "Studio Product Shoots, Catalogue & E-Commerce Visuals",
+    summary:
+      "Professional product shoots, catalogue photography and e-commerce visuals designed to elevate brand perception and online conversion.",
+    heroImage: MEDIA_MANIFEST.itDigital.productPhotography,
+    gallery: [
+      MEDIA_MANIFEST.itDigital.productPhotography,
+      MEDIA_MANIFEST.itDigital.ecommerce,
+      MEDIA_MANIFEST.itDigital.graphicBranding,
+    ],
+    deliverables: [
+      "High-resolution retouched product & tabletop photography",
+      "Clean e-commerce white-background & styled lifestyle shots",
+      "Print-ready catalogue photography with consistent color grading",
+    ],
+    components: [
+      { title: "Studio Lighting", detail: "Controlled lighting highlighting texture, packaging, and finish." },
+      { title: "E-Commerce Ready", detail: "Consistent angles and crops ready for online storefronts." },
+      { title: "Catalogue Styling", detail: "Props and composition aligned to your brand guidelines." },
+    ],
+    process: [
+      { step: "01", title: "Shot List & Styling", detail: "Plan SKU count, angles, and prop moodboard." },
+      { step: "02", title: "Studio Capture", detail: "Shoot products with precision lighting and macro detail." },
+      { step: "03", title: "Retouching", detail: "Clean blemishes, balance color, and crop for web/print." },
+      { step: "04", title: "Asset Delivery", detail: "Provide high-res print files and web-optimized JPG/WebP." },
+    ],
+    faqs: [
+      {
+        question: "Can you pair product photography with e-commerce website development?",
+        answer: "Yes, we shoot your product catalogue and integrate the visuals directly into your e-commerce storefront or brochure.",
+      },
+    ],
+    relatedSlugs: ["e-commerce-development", "video-production", "graphic-design"],
+  },
+  {
+    division: "creative-digital",
+    slug: "hr-recruitment",
+    title: "HR Services – Recruitment Only",
+    headline: "Candidate Sourcing, Recruitment & Talent Acquisition",
+    summary:
+      "Candidate sourcing, recruitment, talent acquisition and hiring support for businesses seeking reliable, role-aligned professionals.",
+    heroImage: MEDIA_MANIFEST.itDigital.hrRecruitment,
+    gallery: [
+      MEDIA_MANIFEST.itDigital.hrRecruitment,
+      MEDIA_MANIFEST.businessIntro,
+      MEDIA_MANIFEST.itDigital.enterprisePortal,
+    ],
+    deliverables: [
+      "Role-specific candidate sourcing & initial profile screening",
+      "Shortlisted candidate pipeline aligned to job requirements",
+      "Interview scheduling coordination & hiring support",
+    ],
+    components: [
+      { title: "Candidate Sourcing", detail: "Targeted outreach across technical, creative, and corporate roles." },
+      { title: "Screening & Shortlisting", detail: "Structured preliminary screening to save hiring manager time." },
+      { title: "Hiring Coordination", detail: "Smooth interview scheduling and candidate communication." },
+    ],
+    process: [
+      { step: "01", title: "Role Intake", detail: "Clarify job description, required skills, experience, and budget." },
+      { step: "02", title: "Talent Sourcing", detail: "Source and screen candidates matching role criteria." },
+      { step: "03", title: "Shortlist Review", detail: "Present vetted candidate profiles for client interviews." },
+      { step: "04", title: "Interview & Closure Support", detail: "Coordinate interview rounds through offer acceptance." },
+    ],
+    faqs: [
+      {
+        question: "Do you provide recruitment-only support without full HR outsourcing?",
+        answer: "Yes. This service is strictly recruitment-focused—candidate sourcing, screening, and hiring support for your business.",
+      },
+    ],
+    relatedSlugs: ["web-development", "digital-marketing", "conferences-seminars"],
+  },
 
   // ========================
   // E. VISUAL MERCHANDISING (6)

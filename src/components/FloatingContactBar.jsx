@@ -23,7 +23,7 @@ export default function FloatingContactBar() {
         href={telHref}
         aria-label="Call Sunshine Corporate"
         title={`Call ${COMPANY_PROFILE.contact.phone}`}
-        className="w-11 h-11 flex items-center justify-center text-[#111827] hover:bg-[#111827] hover:text-white transition-colors border-b border-gray-200"
+        className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-[#111827] hover:bg-[#111827] hover:text-white transition-colors border-b border-gray-200"
       >
         <Phone className="w-4 h-4" />
       </a>
@@ -34,7 +34,7 @@ export default function FloatingContactBar() {
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
           title="Chat on WhatsApp"
-          className="w-11 h-11 flex items-center justify-center text-[#16A34A] hover:bg-[#16A34A] hover:text-white transition-colors"
+          className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-[#16A34A] hover:bg-[#16A34A] hover:text-white transition-colors"
         >
           <MessageCircle className="w-4 h-4" />
         </a>

@@ -14,7 +14,9 @@ const WHAT_WE_DO_LINKS = [
   { name: "Catering & Hospitality", path: "/catering-hospitality" },
   { name: "IT Services (Web, App & Portals)", path: "/it-services" },
   { name: "Digital Marketing & Creative", path: "/creative-digital" },
+  { name: "Video Production & Photography", path: "/creative-digital/video-production" },
   { name: "Visual Merchandising & Stalls", path: "/visual-merchandising" },
+  { name: "HR Services – Recruitment Only", path: "/creative-digital/hr-recruitment" },
 ];
 
 export default function Navbar() {

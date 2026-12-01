@@ -155,6 +155,21 @@ export const MEDIA_MANIFEST = {
       alt: "Executive presentation and corporate strategy deck review",
       objectPosition: "center center",
     },
+    videoProduction: {
+      src: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80",
+      alt: "Video editing timeline and promotional film production workspace",
+      objectPosition: "center center",
+    },
+    productPhotography: {
+      src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80",
+      alt: "Studio product photography and commercial lighting setup",
+      objectPosition: "center center",
+    },
+    hrRecruitment: {
+      src: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80",
+      alt: "Corporate HR recruitment consultation and talent acquisition meeting",
+      objectPosition: "center center",
+    },
   },
   visualMerchandising: {
     retailDisplay: {
