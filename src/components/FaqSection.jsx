@@ -40,15 +40,19 @@ const ALL_FAQS = [
   },
 ];
 
-export default function FaqSection({ title = "Frequently Asked Questions" }) {
+export default function FaqSection({
+  title = "Answers About Our Event, Catering & IT Services",
+}) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section className="py-16 sm:py-20 bg-[#F8FAFC] border-t border-[#E2E8F0]">
+    <section className="py-16 sm:py-20 bg-[#F9FAFB] border-t border-gray-200">
       <div className="site-container max-w-4xl">
-        <div className="mb-10 space-y-2">
-          <span className="corp-tag-blue">Clarity &amp; Governance</span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+        <div className="text-center mb-10 space-y-2">
+          <span className="text-xs uppercase tracking-widest text-[#A67C1E] font-bold block">
+            Frequently Asked Questions
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
             {title}
           </h2>
         </div>
@@ -59,7 +63,7 @@ export default function FaqSection({ title = "Frequently Asked Questions" }) {
             return (
               <div
                 key={faq.question}
-                className="rounded-xl bg-white border border-[#E2E8F0] overflow-hidden"
+                className="rounded-xl bg-white border border-gray-200 overflow-hidden"
               >
                 <button
                   type="button"
@@ -67,22 +71,22 @@ export default function FaqSection({ title = "Frequently Asked Questions" }) {
                   aria-expanded={isOpen}
                   className="w-full px-5 py-4 text-left flex items-center justify-between gap-4"
                 >
-                  <div className="space-y-1">
-                    <span className="text-[10px] uppercase tracking-widest text-[#2563EB] font-bold block">
+                  <div className="space-y-0.5">
+                    <span className="text-[10px] uppercase tracking-widest text-[#A67C1E] font-bold block">
                       {faq.category}
                     </span>
-                    <span className="text-sm sm:text-base font-bold text-[#0F172A] block">
+                    <span className="text-sm sm:text-base font-semibold text-[#111827] block">
                       {faq.question}
                     </span>
                   </div>
                   <ChevronDown
                     className={`w-4 h-4 shrink-0 transition-transform ${
-                      isOpen ? "rotate-180 text-[#2563EB]" : "text-[#475569]"
+                      isOpen ? "rotate-180 text-[#A67C1E]" : "text-gray-500"
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-4 pt-2 border-t border-[#E2E8F0] text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  <div className="px-5 pb-4 pt-2 border-t border-gray-100 text-xs sm:text-sm text-gray-600 leading-relaxed">
                     {faq.answer}
                   </div>
                 )}

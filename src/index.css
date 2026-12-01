@@ -2,64 +2,45 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", "Poppins", system-ui, -apple-system, sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-display: "Syne", "Six Caps", sans-serif;
-  --font-heading: "Syne", "Plus Jakarta Sans", sans-serif;
-  --font-condensed: "Six Caps", sans-serif;
-  --font-sixcaps: "Six Caps", sans-serif;
-  
-  --color-dark-bg: #0a0a0a;
-  --color-dark-surface: #121212;
-  --color-dark-card: #151515;
-  --color-dark-border: rgba(255, 255, 255, 0.08);
-  
-  --color-warm-ivory: #FAF7F2;
-  --color-warm-ivory-dark: #ECE5D8;
-  
-  /* Peacock & Brand Palette */
-  --color-peacock-teal: #0B2B38;
-  --color-peacock-blue: #0E5E8A;
-  --color-emerald-plumage: #0F6B56;
-  
-  /* Antique Gold System */
-  --color-antique-gold: #C8A25D;
-  --color-antique-gold-light: #DFB873;
-  --color-antique-gold-dark: #A67C1E;
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-brand-gold: #C8A25D;
+  --color-brand-gold-dark: #A67C1E;
+  --color-brand-charcoal: #111827;
+  --color-brand-slate: #4B5563;
 }
 
 :root {
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #121212;
-  --bg-card: #151515;
-  --text-primary: #ECE5D8;
-  --text-secondary: #9CA3AF;
+  --bg-page: #FFFFFF;
+  --bg-subtle: #F9FAFB;
+  --bg-card: #FFFFFF;
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
   --text-muted: #6B7280;
   --accent-gold: #C8A25D;
-  --accent-gold-hover: #DFB873;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(200, 162, 93, 0.4);
+  --accent-gold-dark: #A67C1E;
+  --border-light: #E5E7EB;
 }
 
 @layer base {
   *, *::before, *::after {
-    border-color: var(--border-subtle);
     box-sizing: border-box;
   }
-  
+
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-primary);
+    background-color: var(--bg-page);
     color: var(--text-primary);
+    font-family: var(--font-sans);
   }
 
   body {
-    background-color: var(--bg-primary);
+    background-color: var(--bg-page);
     color: var(--text-primary);
     font-family: var(--font-sans);
-    letter-spacing: -0.01em;
+    line-height: 1.6;
     min-height: 100vh;
     overflow-x: clip;
-    cursor: default;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -71,54 +52,34 @@
   button, a {
     cursor: pointer;
   }
-
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #0a0a0a;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #262626;
-    border-radius: 3px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #C8A25D;
-  }
 }
 
-/* Global Content Container for Perfect Alignment */
 .site-container {
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
-  padding-inline: 1.25rem; /* 20px on mobile */
+  padding-inline: 1.25rem;
 }
 
 @media (min-width: 640px) {
   .site-container {
-    padding-inline: 1.75rem; /* 28px on tablet */
+    padding-inline: 1.5rem;
   }
 }
 
-@media (min-width: 1024px) {
-  .site-container {
-    padding-inline: 2rem; /* 32px on desktop */
-  }
+.light-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 0.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-/* Readable Paragraph Maximum Widths */
-.prose-readable {
-  max-width: 620px;
+.light-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.08);
+  border-color: #C8A25D;
 }
 
-.prose-hero {
-  max-width: 560px;
-}
-
-/* Hide scrollbars for clean horizontal pills */
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
@@ -127,7 +88,6 @@
   scrollbar-width: none;
 }
 
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -138,4 +98,3 @@
     transition-duration: 0.01ms !important;
   }
 }
-

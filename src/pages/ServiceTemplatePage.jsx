@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 import SeoMeta from "../components/SeoMeta";
 import ResponsiveImage from "../components/ResponsiveImage";
 import {
@@ -33,16 +33,14 @@ export default function ServiceTemplatePage({ divisionSlug }) {
 
   if (!division || !service) {
     return (
-      <div className="min-h-[70vh] bg-[#0a0a0a] text-[#ECE5D8] flex flex-col items-center justify-center px-6 text-center space-y-4 pt-24">
-        <h1 className="font-heading text-2xl sm:text-3xl font-bold">
-          Service Not Found
-        </h1>
-        <p className="text-sm text-[#9CA3AF] max-w-md">
+      <div className="min-h-[70vh] bg-white text-[#111827] flex flex-col items-center justify-center px-6 text-center space-y-4">
+        <h1 className="text-2xl sm:text-3xl font-bold">Service Not Found</h1>
+        <p className="text-sm text-gray-600 max-w-md">
           The requested service page could not be located. Explore all capabilities below.
         </p>
         <Link
           to={division?.basePath || "/our-services"}
-          className="px-6 py-3 bg-[#C8A25D] text-black rounded-full text-xs font-semibold uppercase tracking-wider"
+          className="px-6 py-3 bg-[#111827] text-white rounded-md text-xs font-bold uppercase tracking-wider"
         >
           Back to {division?.label || "Services"}
         </Link>
@@ -86,78 +84,78 @@ export default function ServiceTemplatePage({ divisionSlug }) {
         canonicalPath={`/${divisionSlug}/${service.slug}`}
       />
 
-      <div className="bg-[#0a0a0a] text-[#ECE5D8] min-h-screen">
-        <section className="pt-28 sm:pt-36 pb-14 sm:pb-20 border-b border-white/10">
-          <div className="site-container">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              <div className="lg:col-span-6 space-y-5">
-                <Link
-                  to={division.basePath}
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-wider font-medium text-[#C8A25D] hover:text-[#DFB873]"
+      <div className="min-h-screen bg-white text-[#111827]">
+        {/* Hero */}
+        <section className="py-12 sm:py-16 bg-[#F9FAFB] border-b border-gray-200">
+          <div className="site-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-4">
+              <Link
+                to={division.basePath}
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-wider font-bold text-[#A67C1E]"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>{division.label}</span>
+              </Link>
+
+              <span className="text-[11px] uppercase tracking-widest text-gray-500 font-bold block">
+                {division.badge}
+              </span>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111827] leading-tight">
+                {service.headline}
+              </h1>
+
+              <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                {service.summary}
+              </p>
+
+              <div className="pt-2 flex flex-wrap gap-3">
+                <a
+                  href="#service-inquiry"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#111827] hover:bg-[#C8A25D] hover:text-black text-white text-xs font-bold uppercase tracking-wider transition-colors"
                 >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>{division.label}</span>
+                  <span>Enquire Now</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 px-6 py-3 border border-gray-300 text-[#111827] hover:border-[#C8A25D] rounded-md text-xs font-bold uppercase tracking-wider transition-colors"
+                >
+                  <span>Contact Team</span>
                 </Link>
-
-                <span className="text-[11px] uppercase tracking-[0.25em] text-[#C8A25D] font-semibold block">
-                  {division.badge}
-                </span>
-
-                <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#ECE5D8] leading-tight">
-                  {service.headline}
-                </h1>
-
-                <p className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed">
-                  {service.summary}
-                </p>
-
-                <div className="pt-2 flex flex-wrap gap-3">
-                  <a
-                    href="#service-inquiry"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C8A25D] text-black hover:bg-[#DFB873] text-xs font-semibold uppercase tracking-wider transition-colors"
-                  >
-                    <span>Request a Proposal</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-2 px-6 py-3 border border-white/20 text-[#ECE5D8] hover:border-[#C8A25D]/50 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors"
-                  >
-                    <span>Contact Team</span>
-                  </Link>
-                </div>
               </div>
+            </div>
 
-              <div className="lg:col-span-6">
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 bg-[#151515]">
-                  <ResponsiveImage
-                    src={service.heroImage.src}
-                    alt={service.heroImage.alt}
-                    objectPosition={service.heroImage.objectPosition}
-                    priority={true}
-                  />
-                </div>
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-gray-200 bg-gray-100">
+                <ResponsiveImage
+                  src={service.heroImage.src}
+                  alt={service.heroImage.alt}
+                  objectPosition={service.heroImage.objectPosition}
+                  priority={true}
+                />
               </div>
             </div>
           </div>
         </section>
 
-        <section className="py-16 sm:py-20 bg-[#0d0d0d] border-b border-white/10">
+        {/* Deliverables & Components */}
+        <section className="py-16 sm:py-20 bg-white border-b border-gray-200">
           <div className="site-container grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5 space-y-5">
-              <span className="text-[11px] uppercase tracking-[0.22em] text-[#C8A25D] font-semibold block">
+              <span className="text-xs uppercase tracking-widest text-[#A67C1E] font-bold block">
                 What We Deliver
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#ECE5D8]">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
                 Key Deliverables
               </h2>
               <ul className="space-y-3 pt-1">
                 {service.deliverables.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3 p-3.5 rounded-xl bg-[#121212] border border-white/10 text-xs sm:text-sm text-[#ECE5D8]/90 leading-relaxed"
+                    className="flex items-start gap-3 p-3.5 rounded-xl bg-[#F9FAFB] border border-gray-200 text-xs sm:text-sm text-gray-700 leading-relaxed"
                   >
-                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#C8A25D]" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#A67C1E]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -165,22 +163,19 @@ export default function ServiceTemplatePage({ divisionSlug }) {
             </div>
 
             <div className="lg:col-span-7 space-y-5">
-              <span className="text-[11px] uppercase tracking-[0.22em] text-[#C8A25D] font-semibold block">
+              <span className="text-xs uppercase tracking-widest text-[#A67C1E] font-bold block">
                 Service Components
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#ECE5D8]">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
                 Core Scope &amp; Capabilities
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 {service.components.map((comp) => (
-                  <div
-                    key={comp.title}
-                    className="p-5 rounded-2xl bg-[#121212] border border-white/10 space-y-2"
-                  >
-                    <h3 className="font-heading text-base font-semibold text-[#ECE5D8]">
+                  <div key={comp.title} className="light-card p-5 space-y-2">
+                    <h3 className="text-base font-bold text-[#111827]">
                       {comp.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                       {comp.detail}
                     </p>
                   </div>
@@ -190,30 +185,28 @@ export default function ServiceTemplatePage({ divisionSlug }) {
           </div>
         </section>
 
-        <section className="py-16 sm:py-20 bg-[#0a0a0a] border-b border-white/10">
+        {/* Process */}
+        <section className="py-16 sm:py-20 bg-[#F9FAFB] border-b border-gray-200">
           <div className="site-container">
             <div className="max-w-2xl mb-10 space-y-2">
-              <span className="text-[11px] uppercase tracking-[0.22em] text-[#C8A25D] font-semibold block">
+              <span className="text-xs uppercase tracking-widest text-[#A67C1E] font-bold block">
                 Execution Workflow
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#ECE5D8]">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
                 How Our Process Works
               </h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {service.process.map((step) => (
-                <div
-                  key={step.step}
-                  className="p-6 rounded-2xl bg-[#121212] border border-white/10 space-y-2.5"
-                >
-                  <span className="text-xs font-mono font-bold text-[#C8A25D]">
+                <div key={step.step} className="light-card p-6 space-y-2.5">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#111827] text-[#C8A25D] text-xs font-bold">
                     {step.step}
                   </span>
-                  <h3 className="font-heading text-base font-semibold text-[#ECE5D8]">
+                  <h3 className="text-base font-bold text-[#111827]">
                     {step.title}
                   </h3>
-                  <p className="text-xs text-[#9CA3AF] leading-relaxed">
+                  <p className="text-xs text-gray-600 leading-relaxed">
                     {step.detail}
                   </p>
                 </div>
@@ -222,19 +215,20 @@ export default function ServiceTemplatePage({ divisionSlug }) {
           </div>
         </section>
 
+        {/* Illustrative Gallery */}
         {service.gallery && service.gallery.length > 0 && (
-          <section className="py-16 sm:py-20 bg-[#0d0d0d] border-b border-white/10">
+          <section className="py-16 sm:py-20 bg-white border-b border-gray-200">
             <div className="site-container">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <div className="space-y-2">
-                  <span className="text-[11px] uppercase tracking-[0.22em] text-[#C8A25D] font-semibold block">
+                  <span className="text-xs uppercase tracking-widest text-[#A67C1E] font-bold block">
                     Visual Reference
                   </span>
-                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#ECE5D8]">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
                     {service.title} Showcase
                   </h2>
                 </div>
-                <span className="text-[11px] text-[#6B7280]">
+                <span className="text-xs text-gray-500">
                   Illustrative capability photography
                 </span>
               </div>
@@ -243,7 +237,7 @@ export default function ServiceTemplatePage({ divisionSlug }) {
                 {service.gallery.map((img, idx) => (
                   <div
                     key={`${img.src}-${idx}`}
-                    className="aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 bg-[#151515]"
+                    className="aspect-[4/3] rounded-xl overflow-hidden border border-gray-200 bg-gray-100"
                   >
                     <ResponsiveImage
                       src={img.src}
@@ -257,16 +251,17 @@ export default function ServiceTemplatePage({ divisionSlug }) {
           </section>
         )}
 
+        {/* FAQs & Inquiry */}
         <section
           id="service-inquiry"
-          className="py-16 sm:py-20 bg-[#0a0a0a] border-b border-white/10 scroll-mt-24"
+          className="py-16 sm:py-20 bg-[#F9FAFB] border-b border-gray-200 scroll-mt-24"
         >
           <div className="site-container grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-6 space-y-5">
-              <span className="text-[11px] uppercase tracking-[0.22em] text-[#C8A25D] font-semibold block">
+              <span className="text-xs uppercase tracking-widest text-[#A67C1E] font-bold block">
                 Common Questions
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#ECE5D8]">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
                 Frequently Asked Questions
               </h2>
 
@@ -276,23 +271,23 @@ export default function ServiceTemplatePage({ divisionSlug }) {
                   return (
                     <div
                       key={faq.question}
-                      className="rounded-xl bg-[#121212] border border-white/10 overflow-hidden"
+                      className="rounded-xl bg-white border border-gray-200 overflow-hidden"
                     >
                       <button
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                         aria-expanded={isOpen}
-                        className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-medium text-[#ECE5D8]"
+                        className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-semibold text-[#111827]"
                       >
                         <span>{faq.question}</span>
                         <ChevronDown
                           className={`w-4 h-4 shrink-0 transition-transform ${
-                            isOpen ? "rotate-180 text-[#C8A25D]" : "text-[#9CA3AF]"
+                            isOpen ? "rotate-180 text-[#A67C1E]" : "text-gray-500"
                           }`}
                         />
                       </button>
                       {isOpen && (
-                        <div className="px-5 pb-4 text-xs sm:text-sm text-[#9CA3AF] leading-relaxed border-t border-white/5 pt-3">
+                        <div className="px-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
                           {faq.answer}
                         </div>
                       )}
@@ -303,22 +298,20 @@ export default function ServiceTemplatePage({ divisionSlug }) {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-2xl bg-[#121212] border border-white/10 p-6 sm:p-8 space-y-5">
-                <div className="space-y-1.5">
-                  <span className="text-[11px] uppercase tracking-[0.2em] text-[#C8A25D] font-semibold block">
-                    Request a Proposal
+              <div className="rounded-2xl bg-white border border-gray-200 p-6 sm:p-8 space-y-5 shadow-xs">
+                <div className="space-y-1">
+                  <span className="text-xs uppercase tracking-wider text-[#A67C1E] font-bold block">
+                    Request a Quote
                   </span>
-                  <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#ECE5D8]">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#111827]">
                     Inquire About {service.title}
                   </h2>
                 </div>
 
                 {submitState.status === "success" ? (
-                  <div className="p-5 rounded-xl bg-[#0a0a0a] border border-[#C8A25D]/40 text-sm text-[#ECE5D8] space-y-2">
-                    <p className="font-semibold text-[#C8A25D]">
-                      Inquiry Submitted
-                    </p>
-                    <p className="text-xs text-[#9CA3AF] leading-relaxed">
+                  <div className="p-5 rounded-xl bg-[#F9FAFB] border border-[#C8A25D] text-sm text-[#111827] space-y-2">
+                    <p className="font-bold text-[#A67C1E]">Inquiry Submitted</p>
+                    <p className="text-xs text-gray-600 leading-relaxed">
                       {submitState.message}
                     </p>
                   </div>
@@ -328,7 +321,7 @@ export default function ServiceTemplatePage({ divisionSlug }) {
                       submitState.status === "error") && (
                       <div
                         role="alert"
-                        className="p-4 rounded-xl bg-[#0a0a0a] border border-[#C8A25D]/40 text-xs text-[#ECE5D8] space-y-2.5"
+                        className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-gray-800 space-y-2.5"
                       >
                         <p>{submitState.message}</p>
                         {whatsappFallbackUrl && (
@@ -336,7 +329,7 @@ export default function ServiceTemplatePage({ divisionSlug }) {
                             href={whatsappFallbackUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#C8A25D] text-black font-semibold"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#16A34A] text-white font-bold"
                           >
                             <span>Send via WhatsApp</span>
                           </a>
@@ -348,7 +341,7 @@ export default function ServiceTemplatePage({ divisionSlug }) {
                       <div>
                         <label
                           htmlFor="svc-name"
-                          className="block text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1.5"
+                          className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5"
                         >
                           Your Name *
                         </label>
@@ -361,13 +354,13 @@ export default function ServiceTemplatePage({ divisionSlug }) {
                             setFormState({ ...formState, name: e.target.value })
                           }
                           placeholder="Full name"
-                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0a0a] border border-white/15 text-sm text-[#ECE5D8] focus:outline-none focus:border-[#C8A25D]"
+                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#F9FAFB] border border-gray-300 text-sm text-[#111827] focus:outline-none focus:border-[#C8A25D]"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="svc-company"
-                          className="block text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1.5"
+                          className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5"
                         >
                           Company Name
                         </label>
@@ -376,10 +369,13 @@ export default function ServiceTemplatePage({ divisionSlug }) {
                           type="text"
                           value={formState.company}
                           onChange={(e) =>
-                            setFormState({ ...formState, company: e.target.value })
+                            setFormState({
+                              ...formState,
+                              company: e.target.value,
+                            })
                           }
                           placeholder="Organization"
-                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0a0a] border border-white/15 text-sm text-[#ECE5D8] focus:outline-none focus:border-[#C8A25D]"
+                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#F9FAFB] border border-gray-300 text-sm text-[#111827] focus:outline-none focus:border-[#C8A25D]"
                         />
                       </div>
                     </div>
@@ -387,7 +383,7 @@ export default function ServiceTemplatePage({ divisionSlug }) {
                     <div>
                       <label
                         htmlFor="svc-phone"
-                        className="block text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1.5"
+                        className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5"
                       >
                         Phone / Email *
                       </label>
@@ -400,14 +396,14 @@ export default function ServiceTemplatePage({ divisionSlug }) {
                           setFormState({ ...formState, phone: e.target.value })
                         }
                         placeholder="+91 ... or work email"
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0a0a] border border-white/15 text-sm text-[#ECE5D8] focus:outline-none focus:border-[#C8A25D]"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#F9FAFB] border border-gray-300 text-sm text-[#111827] focus:outline-none focus:border-[#C8A25D]"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="svc-details"
-                        className="block text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1.5"
+                        className="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5"
                       >
                         Project / Event Requirements
                       </label>
@@ -416,18 +412,21 @@ export default function ServiceTemplatePage({ divisionSlug }) {
                         rows={3}
                         value={formState.details}
                         onChange={(e) =>
-                          setFormState({ ...formState, details: e.target.value })
+                          setFormState({
+                            ...formState,
+                            details: e.target.value,
+                          })
                         }
                         placeholder="Share target dates, headcount, or technical scope..."
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#0a0a0a] border border-white/15 text-sm text-[#ECE5D8] focus:outline-none focus:border-[#C8A25D]"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#F9FAFB] border border-gray-300 text-sm text-[#111827] focus:outline-none focus:border-[#C8A25D]"
                       />
                     </div>
 
                     <button
                       type="submit"
-                      className="w-full py-3.5 rounded-full bg-[#C8A25D] text-black hover:bg-[#DFB873] text-xs font-semibold uppercase tracking-wider transition-colors"
+                      className="w-full py-3.5 rounded-md bg-[#111827] hover:bg-[#C8A25D] hover:text-black text-white text-xs font-bold uppercase tracking-wider transition-colors"
                     >
-                      Submit Proposal Request
+                      Submit Enquiry
                     </button>
                   </form>
                 )}
@@ -436,14 +435,15 @@ export default function ServiceTemplatePage({ divisionSlug }) {
           </div>
         </section>
 
+        {/* Related Services */}
         {related.length > 0 && (
-          <section className="py-16 sm:py-20 bg-[#0d0d0d]">
+          <section className="py-16 sm:py-20 bg-white">
             <div className="site-container">
-              <div className="mb-8 space-y-2">
-                <span className="text-[11px] uppercase tracking-[0.22em] text-[#C8A25D] font-semibold block">
+              <div className="mb-8 space-y-1.5">
+                <span className="text-xs uppercase tracking-widest text-[#A67C1E] font-bold block">
                   Integrated Capabilities
                 </span>
-                <h2 className="font-heading text-2xl font-bold text-[#ECE5D8]">
+                <h2 className="text-2xl font-extrabold text-[#111827]">
                   Related Services
                 </h2>
               </div>
@@ -453,9 +453,9 @@ export default function ServiceTemplatePage({ divisionSlug }) {
                   <Link
                     key={rel.slug}
                     to={`/${rel.division}/${rel.slug}`}
-                    className="group rounded-2xl bg-[#121212] border border-white/10 hover:border-[#C8A25D]/40 transition-colors overflow-hidden flex flex-col"
+                    className="group light-card overflow-hidden flex flex-col"
                   >
-                    <div className="aspect-[16/9] overflow-hidden bg-[#151515]">
+                    <div className="aspect-[16/9] overflow-hidden bg-gray-100">
                       <ResponsiveImage
                         src={rel.heroImage.src}
                         alt={rel.heroImage.alt}
@@ -463,12 +463,12 @@ export default function ServiceTemplatePage({ divisionSlug }) {
                       />
                     </div>
                     <div className="p-5 flex-1 flex flex-col justify-between space-y-2">
-                      <h3 className="font-heading text-base font-semibold text-[#ECE5D8] group-hover:text-[#C8A25D] transition-colors">
+                      <h3 className="text-base font-bold text-[#111827] group-hover:text-[#A67C1E] transition-colors">
                         {rel.title}
                       </h3>
-                      <span className="inline-flex items-center gap-1 text-xs text-[#C8A25D]">
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#A67C1E]">
                         <span>Explore Service</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
                   </Link>

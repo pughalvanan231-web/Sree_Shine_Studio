@@ -1,105 +1,174 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, MapPin, CheckCircle2 } from "lucide-react";
 import SeoMeta from "../components/SeoMeta";
-
-const PILLARS = [
-  {
-    title: "What We Do",
-    description:
-      "We produce commercial photography, distinctive brand identities, digital platforms, and spatial environments that elevate how brands are perceived.",
-  },
-  {
-    title: "How We Work",
-    description:
-      "We work collaboratively as direct creative partners. Every project is approached with thorough research, intentional design, and meticulous craftsmanship.",
-  },
-  {
-    title: "What We Care About",
-    description:
-      "Simplicity, visual balance, and longevity. We believe the most powerful work comes from stripping away excess and focusing on pure craft.",
-  },
-];
+import ResponsiveImage from "../components/ResponsiveImage";
+import FaqSection from "../components/FaqSection";
+import { COMPANY_PROFILE } from "../content/company";
+import { DIVISION_META } from "../content/serviceCatalog";
+import { METRICS_PLACEHOLDERS } from "../content/divisions";
+import { MEDIA_MANIFEST } from "../content/mediaManifest";
 
 export default function AboutPage() {
+  const divisionsList = Object.values(DIVISION_META);
+
   return (
     <>
       <SeoMeta
         title="About Us"
-        description="Sun Shine Studio is a creative studio dedicated to craft, aesthetics, and clarity across photography, design, and digital experiences."
+        description={COMPANY_PROFILE.positioning}
+        canonicalPath="/about"
       />
 
-      <div className="bg-[#0a0a0a] text-[#ECE5D8] min-h-screen">
-        {/* Simple Page Header */}
-        <section className="pt-32 sm:pt-40 pb-12 sm:pb-16 border-b border-white/10">
-          <div className="site-container">
-            <div className="max-w-2xl space-y-3">
-              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-[#C8A25D] font-semibold block">
-                About
+      <div className="min-h-screen bg-white text-[#111827]">
+        {/* Header */}
+        <section className="py-14 sm:py-16 bg-[#F9FAFB] border-b border-gray-200">
+          <div className="site-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <span className="text-xs uppercase tracking-widest text-[#A67C1E] font-bold block">
+                About Us
               </span>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold font-heading uppercase tracking-tight text-[#ECE5D8] leading-tight">
-                Who we are.
+              <h1 className="text-3xl sm:text-5xl font-extrabold text-[#111827] leading-tight">
+                One Partner Across Corporate Events, Catering &amp; Technology
               </h1>
-              <p className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed">
-                Sun Shine Studio is an independent creative studio based in Coimbatore and Tirupur. We partner with forward-thinking brands to craft memorable visual identities, photography, and digital products.
+              <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                {COMPANY_PROFILE.positioning}
               </p>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="aspect-[4/3] rounded-xl overflow-hidden border border-gray-200">
+                <ResponsiveImage
+                  src={MEDIA_MANIFEST.businessIntro.src}
+                  alt={MEDIA_MANIFEST.businessIntro.alt}
+                  priority={true}
+                />
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Studio Image & Core Narrative */}
-        <section className="py-14 sm:py-20">
-          <div className="site-container space-y-12 sm:space-y-16">
-            {/* Visual Feature Image */}
-            <div className="rounded-2xl overflow-hidden border border-white/10 aspect-[16/9] sm:aspect-[21/9] bg-[#121212] relative">
-              <img
-                src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=85&w=1800&auto=format&fit=crop"
-                alt="Sun Shine Studio Craft and Atmosphere"
-                loading="lazy"
-                className="w-full h-full object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+        {/* Five Divisions */}
+        <section className="py-16 sm:py-20 bg-white border-b border-gray-200">
+          <div className="site-container">
+            <div className="max-w-2xl mb-10 space-y-2">
+              <span className="text-xs uppercase tracking-widest text-[#A67C1E] font-bold block">
+                Our Capabilities
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
+                Five Integrated Divisions Under One Roof
+              </h2>
             </div>
 
-            {/* 3 Pillars: What we do, How we work, What we care about */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-              {PILLARS.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="p-6 sm:p-8 rounded-2xl bg-[#121212] border border-white/10 space-y-3"
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {divisionsList.map((div) => (
+                <Link
+                  key={div.key}
+                  to={div.basePath}
+                  className="group light-card p-6 flex flex-col justify-between space-y-4"
                 >
-                  <span className="text-xs font-mono text-[#C8A25D]">
-                    0{idx + 1}
+                  <div className="space-y-2">
+                    <span className="text-[11px] uppercase tracking-wider text-[#A67C1E] font-bold block">
+                      {div.badge}
+                    </span>
+                    <h3 className="text-lg font-bold text-[#111827] group-hover:text-[#A67C1E] transition-colors">
+                      {div.label}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                      {div.description}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A67C1E]">
+                    <span>Explore Division</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </span>
-                  <h2 className="font-heading text-lg sm:text-xl font-semibold text-[#ECE5D8]">
-                    {item.title}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Minimal Bottom CTA */}
-        <section className="py-16 sm:py-20 border-t border-white/10 bg-[#0d0d0d]">
-          <div className="site-container text-center max-w-xl mx-auto space-y-5">
-            <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#ECE5D8]">
-              Let’s work together.
-            </h2>
-            <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
-              Have an idea or need creative direction? Reach out and let’s talk.
-            </p>
-            <div className="pt-2">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#C8A25D] hover:bg-[#DFB873] text-black font-semibold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all duration-200 shadow-md"
-              >
-                <span>Get in Touch</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
+        {/* A-to-Z Advantage & Regional Hubs */}
+        <section className="py-16 sm:py-20 bg-[#F9FAFB] border-b border-gray-200">
+          <div className="site-container grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-6 space-y-4">
+              <span className="text-xs uppercase tracking-widest text-[#A67C1E] font-bold block">
+                Why Sunshine
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
+                The A-to-Z Advantage
+              </h2>
+              <div className="space-y-3 pt-1">
+                {COMPANY_PROFILE.aToZAdvantage.map((item) => (
+                  <div
+                    key={item.id}
+                    className="p-4 rounded-xl bg-white border border-gray-200 flex items-start gap-3"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#A67C1E] shrink-0 mt-1" />
+                    <div>
+                      <h3 className="text-sm font-bold text-[#111827]">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-gray-600 leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
+
+            <div className="lg:col-span-6 space-y-5">
+              <span className="text-xs uppercase tracking-widest text-[#A67C1E] font-bold block">
+                Service Regions &amp; Benchmarks
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
+                Serving Coimbatore, Tiruppur, Erode &amp; Tamil Nadu
+              </h2>
+              <div className="space-y-2.5">
+                {COMPANY_PROFILE.regionalStrength.hubs.map((hub) => (
+                  <div
+                    key={hub.city}
+                    className="flex items-start gap-3 p-4 rounded-xl bg-white border border-gray-200"
+                  >
+                    <MapPin className="w-4 h-4 text-[#A67C1E] shrink-0 mt-0.5" />
+                    <div>
+                      <h3 className="text-sm font-bold text-[#111827]">{hub.city}</h3>
+                      <p className="text-xs text-gray-600">{hub.role}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 pt-2">
+                {METRICS_PLACEHOLDERS.map((m) => (
+                  <div
+                    key={m.label}
+                    className="p-4 rounded-xl bg-white border border-gray-200"
+                  >
+                    <span className="text-base font-extrabold text-[#A67C1E] block">
+                      {m.value}
+                    </span>
+                    <span className="text-xs text-gray-600">{m.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <FaqSection />
+
+        <section className="py-14 bg-white border-t border-gray-200 text-center">
+          <div className="site-container max-w-xl space-y-4">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
+              Ready to Plan Your Next Event or Digital Project?
+            </h2>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-[#111827] hover:bg-[#C8A25D] hover:text-black text-white text-xs font-bold uppercase tracking-wider transition-colors"
+            >
+              <span>Get a Quote</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </section>
       </div>

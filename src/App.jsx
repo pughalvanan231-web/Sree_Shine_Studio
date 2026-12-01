@@ -18,10 +18,10 @@ const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 function RouteLoader() {
   return (
-    <div className="min-h-[60vh] flex items-center justify-center bg-[#0a0a0a]" aria-live="polite">
-      <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-[#C8A25D] uppercase animate-pulse">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#C8A25D]" />
-        <span>SUN SHINE STUDIO</span>
+    <div className="min-h-[60vh] flex items-center justify-center bg-white" aria-live="polite">
+      <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-[#A67C1E] uppercase">
+        <span className="w-2 h-2 rounded-full bg-[#C8A25D] animate-pulse" />
+        <span>Sunshine Corporate</span>
       </div>
     </div>
   );
@@ -32,12 +32,10 @@ export default function App() {
     <BrowserRouter>
       <Suspense fallback={<RouteLoader />}>
         <Routes>
-          {/* 1. Standalone Animated Welcome Landing Page */}
-          <Route path="/" element={<WelcomePage />} />
-
-          {/* 2. Main Studio Website with Global Navigation, Layout & Footer */}
           <Route element={<MainLayout />}>
+            <Route path="/" element={<HomePage />} />
             <Route path="home" element={<HomePage />} />
+            <Route path="welcome" element={<WelcomePage />} />
             <Route path="about" element={<AboutPage />} />
 
             {/* Services routes (both /our-services and /services) */}
