@@ -25,8 +25,8 @@ export default function ContactPage() {
   return (
     <>
       <SeoMeta
-        title="Contact · Let’s Talk | Sree Shine Studio"
-        description="Initiate a creative collaboration with Sree Shine Studio. Commercial photography, branding, digital design, and campaign production."
+        title="Contact · Let’s Talk | Sun Shine Studio"
+        description="Initiate a creative collaboration with Sun Shine Studio. Commercial photography, branding, digital design, and campaign production."
       />
 
       <div className="bg-[#0a0a0a] text-[#ECE5D8] min-h-screen selection:bg-[#C8A25D] selection:text-black">
@@ -170,7 +170,7 @@ export default function ContactPage() {
                     Studio Coordinates
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-bold font-heading uppercase text-[#ECE5D8]">
-                    Sree Shine Studio
+                    Sun Shine Studio
                   </h3>
                 </div>
 

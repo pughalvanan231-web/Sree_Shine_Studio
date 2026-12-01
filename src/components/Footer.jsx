@@ -27,7 +27,7 @@ export default function Footer() {
 
           {/* Copyright */}
           <div className="text-xs text-[#9CA3AF] tracking-wide">
-            © {currentYear} <span className="text-[#ECE5D8] font-medium">Sree Shine Studio</span>. All rights reserved.
+            © {currentYear} <span className="text-[#ECE5D8] font-medium">Sun Shine Studio</span>. All rights reserved.
           </div>
 
           {/* Socials */}

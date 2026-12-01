@@ -19,7 +19,7 @@ export default function WorkPage() {
     <>
       <SeoMeta
         title="Selected Work"
-        description="A curated showcase of commercial photography, visual identity, web experiences, and spatial environments by Sree Shine Studio."
+        description="A curated showcase of commercial photography, visual identity, web experiences, and spatial environments by Sun Shine Studio."
       />
 
       <div className="bg-[#0a0a0a] text-[#ECE5D8] min-h-screen">

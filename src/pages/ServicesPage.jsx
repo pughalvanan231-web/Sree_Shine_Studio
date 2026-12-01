@@ -20,8 +20,8 @@ export default function ServicesPage() {
   return (
     <>
       <SeoMeta
-        title="Our Services | Sree Shine Studio"
-        description="Comprehensive creative capabilities at Sree Shine Studio — Photography, Creative Direction, Brand Identity, Web Design, and Spatial Environments."
+        title="Our Services | Sun Shine Studio"
+        description="Comprehensive creative capabilities at Sun Shine Studio — Photography, Creative Direction, Brand Identity, Web Design, and Spatial Environments."
       />
 
       <div className="bg-[#0a0a0a] text-[#ECE5D8] min-h-screen selection:bg-[#C8A25D] selection:text-black">
@@ -111,7 +111,7 @@ export default function ServicesPage() {
                   Tactile Craft & Art Direction
                 </span>
                 <span className="text-xs font-mono text-[#C8A25D]">
-                  Sree Shine Studio
+                  Sun Shine Studio
                 </span>
               </div>
             </motion.div>

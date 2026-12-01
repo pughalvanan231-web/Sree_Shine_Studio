@@ -32,7 +32,7 @@ export default function WorkCategoryPage() {
   return (
     <>
       <SeoMeta
-        title={`${currentCategory.shortTitle} | Sree Shine Studio`}
+        title={`${currentCategory.shortTitle} | Sun Shine Studio`}
         description={currentCategory.tagline}
       />
 
@@ -96,7 +96,7 @@ export default function WorkCategoryPage() {
             </button>
 
             <span className="text-[11px] font-mono text-[#6B7280] tracking-widest hidden sm:inline-block">
-              SREE SHINE STUDIO / 0{Object.keys(WORK_CATEGORIES).indexOf(slug) + 1 || 1}
+              SUN SHINE STUDIO / 0{Object.keys(WORK_CATEGORIES).indexOf(slug) + 1 || 1}
             </span>
           </div>
         </section>

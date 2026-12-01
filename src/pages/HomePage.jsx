@@ -10,7 +10,7 @@ export default function HomePage() {
   return (
     <>
       <SeoMeta
-        title="Sree Shine Studio | Creative Studio & Agency"
+        title="Sun Shine Studio | Creative Studio & Agency"
         description="We are a creative agency specialized in strategy, branding design, commercial photography, and development. Where creativity comes to life."
       />
       <FlolapoHero />

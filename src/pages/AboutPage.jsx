@@ -25,7 +25,7 @@ export default function AboutPage() {
     <>
       <SeoMeta
         title="About Us"
-        description="Sree Shine Studio is a creative studio dedicated to craft, aesthetics, and clarity across photography, design, and digital experiences."
+        description="Sun Shine Studio is a creative studio dedicated to craft, aesthetics, and clarity across photography, design, and digital experiences."
       />
 
       <div className="bg-[#0a0a0a] text-[#ECE5D8] min-h-screen">
@@ -40,7 +40,7 @@ export default function AboutPage() {
                 Who we are.
               </h1>
               <p className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed">
-                Sree Shine Studio is an independent creative studio based in Coimbatore and Tirupur. We partner with forward-thinking brands to craft memorable visual identities, photography, and digital products.
+                Sun Shine Studio is an independent creative studio based in Coimbatore and Tirupur. We partner with forward-thinking brands to craft memorable visual identities, photography, and digital products.
               </p>
             </div>
           </div>
@@ -53,7 +53,7 @@ export default function AboutPage() {
             <div className="rounded-2xl overflow-hidden border border-white/10 aspect-[16/9] sm:aspect-[21/9] bg-[#121212] relative">
               <img
                 src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=85&w=1800&auto=format&fit=crop"
-                alt="Sree Shine Studio Craft and Atmosphere"
+                alt="Sun Shine Studio Craft and Atmosphere"
                 loading="lazy"
                 className="w-full h-full object-cover object-center"
               />
