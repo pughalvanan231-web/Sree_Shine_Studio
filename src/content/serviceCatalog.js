@@ -109,7 +109,7 @@ export const SERVICE_CATALOG = [
         answer: "Yes. We execute conferences and dealer meets across Coimbatore, Tiruppur, Erode, and wider Tamil Nadu.",
       },
     ],
-    relatedSlugs: ["product-launches", "corporate-catering", "enterprise-portals"],
+    relatedSlugs: ["product-launches", "corporate-catering", "annual-day-award-nights"],
   },
   {
     division: "corporate-events",
@@ -148,7 +148,7 @@ export const SERVICE_CATALOG = [
         answer: "Yes. Our Creative & Digital studio produces the launch films and LED animations in sync with our stage production team.",
       },
     ],
-    relatedSlugs: ["conferences-seminars", "corporate-gala-dining", "digital-marketing"],
+    relatedSlugs: ["conferences-seminars", "corporate-gala-dining", "corporate-catering"],
   },
   {
     division: "corporate-events",
@@ -187,7 +187,7 @@ export const SERVICE_CATALOG = [
         answer: "Yes, we source and manage professional anchors, live bands, DJs, and cultural performers aligned to your company culture.",
       },
     ],
-    relatedSlugs: ["team-building-corporate-outings", "corporate-gala-dining", "graphic-design"],
+    relatedSlugs: ["team-building-corporate-outings", "corporate-gala-dining", "conferences-seminars"],
   },
   {
     division: "corporate-events",
@@ -263,7 +263,7 @@ export const SERVICE_CATALOG = [
         answer: "Yes, our crew installs office decorations overnight or early morning so your team walks into a transformed workspace.",
       },
     ],
-    relatedSlugs: ["festive-traditional-catering", "team-building-corporate-outings", "graphic-design"],
+    relatedSlugs: ["festive-traditional-catering", "team-building-corporate-outings", "corporate-catering"],
   },
 
   // ========================
@@ -682,7 +682,7 @@ export const SERVICE_CATALOG = [
         answer: "Yes, we build branded registration portals with automated email confirmations and QR check-in badges.",
       },
     ],
-    relatedSlugs: ["web-development", "conferences-seminars", "maintenance-cloud-support"],
+    relatedSlugs: ["web-development", "ui-ux-design", "maintenance-cloud-support"],
   },
   {
     division: "it-services",
@@ -983,7 +983,7 @@ export const SERVICE_CATALOG = [
         answer: "Yes, our designers create unified artwork across stage backdrops, print signage, and digital campaigns.",
       },
     ],
-    relatedSlugs: ["corporate-branding", "presentation-brochure-design", "conferences-seminars"],
+    relatedSlugs: ["corporate-branding", "presentation-brochure-design", "ui-ux-design"],
   },
   {
     division: "creative-digital",
@@ -1062,37 +1062,37 @@ export const SERVICE_CATALOG = [
   {
     division: "creative-digital",
     slug: "video-production",
-    title: "Video Production",
-    headline: "Promotional Videos, Reels & Brand Storytelling",
+    title: "Video Production & Editing",
+    headline: "Promotional Videos, Reels, Motion Graphics & Corporate Videos",
     summary:
-      "Video editing, promotional videos, reels and brand storytelling crafted to showcase your products, corporate events, and brand narrative.",
+      "Promotional videos, corporate videos, reels, video editing, motion graphics and creative video content crafted to elevate your brand narrative.",
     heroImage: MEDIA_MANIFEST.itDigital.videoProduction,
     gallery: [
       MEDIA_MANIFEST.itDigital.videoProduction,
       MEDIA_MANIFEST.itDigital.socialMedia,
-      MEDIA_MANIFEST.corporateEvents.productLaunches,
+      MEDIA_MANIFEST.itDigital.productPhotography,
     ],
     deliverables: [
       "Promotional brand & product showcase videos",
       "Short-form social media reels & vertical video edits",
-      "Corporate event aftermovies & highlight reels",
+      "Corporate capability films & motion graphics packages",
       "Color grading, motion titles & sound mixing",
     ],
     components: [
       { title: "Video Editing", detail: "Pacing, transitions, sound design, and color grading for crisp storytelling." },
-      { title: "Promotional Videos", detail: "Commercials, product explainers, and corporate capability films." },
-      { title: "Reels & Short-Form", detail: "Scroll-stopping vertical reels optimized for Instagram, LinkedIn, and YouTube Shorts." },
+      { title: "Promotional & Corporate Videos", detail: "Commercials, product explainers, and corporate capability films." },
+      { title: "Reels & Motion Graphics", detail: "Scroll-stopping vertical reels and animated brand motion optimized for digital channels." },
     ],
     process: [
       { step: "01", title: "Script & Storyboard", detail: "Define key narrative beats, runtime, and format." },
-      { step: "02", title: "Shoot or Footage Review", detail: "Capture footage or assemble existing brand/event clips." },
-      { step: "03", title: "Editing & Motion", detail: "Cut, color grade, and add branded titles/audio." },
+      { step: "02", title: "Shoot or Footage Review", detail: "Capture commercial footage or assemble existing brand clips." },
+      { step: "03", title: "Editing & Motion", detail: "Cut, color grade, and add branded motion titles/audio." },
       { step: "04", title: "Multi-Format Export", detail: "Deliver 16:9 widescreen and 9:16 social cuts." },
     ],
     faqs: [
       {
-        question: "Do you handle both event coverage videos and standalone promotional reels?",
-        answer: "Yes, we produce corporate event highlight reels as well as dedicated product and brand promotional videos.",
+        question: "Do you handle both motion graphics and promotional social reels?",
+        answer: "Yes, we produce full corporate capability videos, motion graphics, and short-form promotional reels.",
       },
     ],
     relatedSlugs: ["social-media-management", "product-photography", "digital-marketing"],
@@ -1137,10 +1137,10 @@ export const SERVICE_CATALOG = [
   {
     division: "creative-digital",
     slug: "hr-recruitment",
-    title: "HR Services – Recruitment Only",
-    headline: "Candidate Sourcing, Recruitment & Talent Acquisition",
+    title: "HR & Recruitment Services",
+    headline: "Talent Acquisition, Candidate Sourcing & Hiring Support Only",
     summary:
-      "Candidate sourcing, recruitment, talent acquisition and hiring support for businesses seeking reliable, role-aligned professionals.",
+      "Talent acquisition, candidate sourcing, resume screening, candidate shortlisting, interview coordination, recruitment support and hiring assistance only.",
     heroImage: MEDIA_MANIFEST.itDigital.hrRecruitment,
     gallery: [
       MEDIA_MANIFEST.itDigital.hrRecruitment,
@@ -1148,28 +1148,28 @@ export const SERVICE_CATALOG = [
       MEDIA_MANIFEST.itDigital.enterprisePortal,
     ],
     deliverables: [
-      "Role-specific candidate sourcing & initial profile screening",
-      "Shortlisted candidate pipeline aligned to job requirements",
-      "Interview scheduling coordination & hiring support",
+      "Talent acquisition & role-specific candidate sourcing",
+      "Structured resume screening & candidate shortlisting",
+      "Interview coordination, recruitment support & hiring assistance",
     ],
     components: [
-      { title: "Candidate Sourcing", detail: "Targeted outreach across technical, creative, and corporate roles." },
-      { title: "Screening & Shortlisting", detail: "Structured preliminary screening to save hiring manager time." },
-      { title: "Hiring Coordination", detail: "Smooth interview scheduling and candidate communication." },
+      { title: "Talent Acquisition & Sourcing", detail: "Targeted candidate outreach across technical, creative, and corporate roles." },
+      { title: "Resume Screening & Shortlisting", detail: "Structured preliminary screening and vetted candidate shortlists." },
+      { title: "Interview Coordination & Hiring Assistance", detail: "Smooth interview scheduling, recruitment support, and offer coordination." },
     ],
     process: [
       { step: "01", title: "Role Intake", detail: "Clarify job description, required skills, experience, and budget." },
-      { step: "02", title: "Talent Sourcing", detail: "Source and screen candidates matching role criteria." },
-      { step: "03", title: "Shortlist Review", detail: "Present vetted candidate profiles for client interviews." },
-      { step: "04", title: "Interview & Closure Support", detail: "Coordinate interview rounds through offer acceptance." },
+      { step: "02", title: "Sourcing & Screening", detail: "Source candidates and perform structured resume screening." },
+      { step: "03", title: "Candidate Shortlisting", detail: "Present vetted, role-aligned candidate shortlists for review." },
+      { step: "04", title: "Interview & Hiring Assistance", detail: "Coordinate interview rounds and support final hiring closure." },
     ],
     faqs: [
       {
-        question: "Do you provide recruitment-only support without full HR outsourcing?",
-        answer: "Yes. This service is strictly recruitment-focused—candidate sourcing, screening, and hiring support for your business.",
+        question: "Do you provide recruitment-only support without payroll or employee management?",
+        answer: "Yes. This service is strictly recruitment-only: talent acquisition, candidate sourcing, resume screening, candidate shortlisting, interview coordination, recruitment support, and hiring assistance.",
       },
     ],
-    relatedSlugs: ["web-development", "digital-marketing", "conferences-seminars"],
+    relatedSlugs: ["web-development", "digital-marketing", "corporate-branding"],
   },
 
   // ========================
@@ -1259,7 +1259,7 @@ export const SERVICE_CATALOG = [
     heroImage: MEDIA_MANIFEST.visualMerchandising.exhibitionBooth,
     gallery: [
       MEDIA_MANIFEST.visualMerchandising.exhibitionBooth,
-      MEDIA_MANIFEST.corporateEvents.conferences,
+      MEDIA_MANIFEST.visualMerchandising.retailDisplay,
       MEDIA_MANIFEST.visualMerchandising.showroom,
     ],
     deliverables: [
@@ -1284,7 +1284,7 @@ export const SERVICE_CATALOG = [
         answer: "Yes, we pair physical booth design with QR lead capture forms and post-expo digital follow-up campaigns.",
       },
     ],
-    relatedSlugs: ["conferences-seminars", "showroom-branding", "signage"],
+    relatedSlugs: ["retail-displays", "showroom-branding", "signage"],
   },
   {
     division: "visual-merchandising",
@@ -1327,9 +1327,9 @@ export const SERVICE_CATALOG = [
     division: "visual-merchandising",
     slug: "signage",
     title: "Signage",
-    headline: "Architectural Wayfinding, Storefront & Event Signage Systems",
+    headline: "Architectural Wayfinding & Storefront Signage Systems",
     summary:
-      "Clean, legible indoor and outdoor signage—from illuminated fascia boards and lobby directories to conference wayfinding systems.",
+      "Clean, legible indoor and outdoor signage—from illuminated fascia boards and lobby directories to retail wayfinding systems.",
     heroImage: MEDIA_MANIFEST.visualMerchandising.windowDisplay,
     gallery: [
       MEDIA_MANIFEST.visualMerchandising.windowDisplay,
@@ -1339,7 +1339,7 @@ export const SERVICE_CATALOG = [
     deliverables: [
       "Storefront fascia, lobby logo signage & directional wayfinding",
       "Material, typography & illumination specifications",
-      "Event & exhibition directional standees and zone markers",
+      "Retail zone markers, aisle directories & illuminated branding panels",
     ],
     components: [
       { title: "Legibility & Contrast", detail: "Engineered for clear readability at viewing distance." },
@@ -1354,8 +1354,8 @@ export const SERVICE_CATALOG = [
     ],
     faqs: [
       {
-        question: "Do you design signage for both permanent offices and temporary events?",
-        answer: "Yes, we cover permanent corporate/retail signage as well as modular conference and expo wayfinding.",
+        question: "Do you design signage for both corporate offices and retail storefronts?",
+        answer: "Yes, we cover corporate lobby branding, retail fascia signage, and indoor directional wayfinding.",
       },
     ],
     relatedSlugs: ["showroom-branding", "point-of-sale-branding", "graphic-design"],

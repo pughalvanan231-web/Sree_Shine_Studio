@@ -12,63 +12,63 @@ const IT_DIGITAL_SERVICES = [
   {
     title: "Web Development",
     description:
-      "Website design, development, maintenance and business websites.",
+      "Website design, development, responsive websites, business websites, web applications and custom web solutions.",
     image: MEDIA_MANIFEST.itDigital.webDevelopment,
     href: "/it-services/web-development",
   },
   {
     title: "App Development",
     description:
-      "Mobile applications and custom app solutions.",
+      "Mobile applications, cross-platform applications and custom app solutions.",
     image: MEDIA_MANIFEST.itDigital.mobileApps,
     href: "/it-services/mobile-app-development",
   },
   {
     title: "UI/UX Design",
     description:
-      "User interface, user experience and interactive product design.",
+      "User interface design, user experience design, wireframing, prototyping and interactive product design.",
     image: MEDIA_MANIFEST.itDigital.uiUxDesign,
     href: "/creative-digital/ui-ux-design",
   },
   {
     title: "Graphic Design",
     description:
-      "Branding, social media creatives, posters and marketing designs.",
+      "Brand identity, logo design, branding materials, social media creatives, posters and marketing designs.",
     image: MEDIA_MANIFEST.itDigital.graphicBranding,
     href: "/creative-digital/graphic-design",
   },
   {
     title: "Digital Marketing",
     description:
-      "Social media marketing, advertising, SEO and online brand promotion.",
+      "Social media marketing, digital advertising, SEO, online brand promotion and marketing campaigns.",
     image: MEDIA_MANIFEST.itDigital.digitalMarketing,
     href: "/creative-digital/digital-marketing",
   },
   {
     title: "Video Production & Editing",
     description:
-      "Promotional videos, reels, motion graphics and corporate videos.",
+      "Promotional videos, corporate videos, reels, video editing, motion graphics and creative video content.",
     image: MEDIA_MANIFEST.itDigital.videoProduction,
     href: "/creative-digital/video-production",
   },
   {
     title: "Visual Merchandising",
     description:
-      "Creative visual displays, product presentation and brand experiences.",
+      "Creative visual displays, product presentation, retail visual concepts and brand experiences.",
     image: MEDIA_MANIFEST.visualMerchandising.retailDisplay,
     href: "/visual-merchandising",
   },
   {
     title: "Product Photography",
     description:
-      "Professional product shoots, editing and commercial photography.",
+      "Professional product photography, commercial shoots, product presentation and image editing.",
     image: MEDIA_MANIFEST.itDigital.productPhotography,
     href: "/creative-digital/product-photography",
   },
   {
     title: "HR & Recruitment Services",
     description:
-      "Talent acquisition, candidate sourcing, screening and recruitment support only.",
+      "Talent acquisition, candidate sourcing, resume screening, candidate shortlisting, interview coordination, recruitment support and hiring assistance only.",
     image: MEDIA_MANIFEST.itDigital.hrRecruitment,
     href: "/creative-digital/hr-recruitment",
   },

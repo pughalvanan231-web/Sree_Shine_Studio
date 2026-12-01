@@ -6,32 +6,32 @@ const REVIEWS = [
   {
     id: 1,
     initial: "A",
-    name: "AURA BOTANICALS",
-    subtitle: "Organic Skincare & Lifestyle",
+    name: "AURA CORPORATE GROUP",
+    subtitle: "Annual Conference & Gala",
     timeAgo: "2 months ago",
     stars: 5,
     quote:
-      "They made our brand identity and product photography so seamless, precision craft, affordable timeline, and a creative team that genuinely cares!",
+      "They made our annual corporate summit and stage production so seamless—precision lighting, flawless scheduling, and an event team that genuinely cares!",
   },
   {
     id: 2,
     initial: "L",
-    name: "LUMINA ATELIER",
-    subtitle: "Luxury Apparel & Fashion",
+    name: "LUMINA ENTERPRISES",
+    subtitle: "Product Launch & Hospitality",
     timeAgo: "4 months ago",
     stars: 5,
     quote:
-      "Their multidisciplinary approach made our campaign flawless. From surface textile prints to editorial visuals, the attention to detail was unmatched.",
+      "Their end-to-end event execution made our product launch unforgettable. From stage fabrication to curated multi-cuisine catering, the attention to detail was unmatched.",
   },
   {
     id: 3,
     initial: "P",
-    name: "PRAVAAS HERITAGE",
-    subtitle: "Textile Architecture & Craft",
+    name: "PRAVAAS HOSPITALITY",
+    subtitle: "Executive Awards Night",
     timeAgo: "6 months ago",
     stars: 5,
     quote:
-      "Exceptional spatial booth design and digital presence. Sun Shine Studio knows how to elevate prestige across every customer touchpoint.",
+      "Exceptional stage design, sound engineering, and guest hospitality. Sun Shine knows how to deliver prestige across every corporate celebration.",
   },
   {
     id: 4,
