@@ -5,19 +5,19 @@ import { MEDIA_MANIFEST } from "../../content/mediaManifest";
 
 const SLIDES = [
   {
-    src: MEDIA_MANIFEST.hero.src,
-    alt: MEDIA_MANIFEST.hero.alt,
-    caption: "Corporate Events · Conferences · Product Launches",
-  },
-  {
-    src: MEDIA_MANIFEST.catering.buffet.src,
-    alt: MEDIA_MANIFEST.catering.buffet.alt,
-    caption: "A-to-Z Catering & Executive Hospitality",
-  },
-  {
     src: MEDIA_MANIFEST.itDigital.webDevelopment.src,
     alt: MEDIA_MANIFEST.itDigital.webDevelopment.alt,
-    caption: "Corporate IT · Web & Mobile Apps · Digital Branding",
+    caption: "Web Development · Enterprise Portals · Cloud Support",
+  },
+  {
+    src: MEDIA_MANIFEST.itDigital.uiUxDesign.src,
+    alt: MEDIA_MANIFEST.itDigital.uiUxDesign.alt,
+    caption: "UI/UX Design · App Development · Digital Products",
+  },
+  {
+    src: MEDIA_MANIFEST.itDigital.digitalMarketing.src,
+    alt: MEDIA_MANIFEST.itDigital.digitalMarketing.alt,
+    caption: "Digital Marketing · Branding · Visual Merchandising",
   },
 ];
 
@@ -38,7 +38,7 @@ export default function HeroSlider() {
   const current = SLIDES[index];
 
   return (
-    <section className="relative w-full h-[55vh] sm:h-[68vh] lg:h-[76vh] bg-gray-900 overflow-hidden">
+    <section className="relative w-full h-[55vh] sm:h-[68vh] lg:h-[76vh] bg-slate-900 overflow-hidden">
       <ResponsiveImage
         src={current.src}
         alt={current.alt}
@@ -47,7 +47,6 @@ export default function HeroSlider() {
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent pointer-events-none" />
 
-      {/* Left / Right Arrows */}
       <button
         type="button"
         onClick={prevSlide}
@@ -66,7 +65,6 @@ export default function HeroSlider() {
         <ChevronRight className="w-5 h-5" />
       </button>
 
-      {/* Subtle Bottom Label & Dots */}
       <div className="absolute bottom-5 left-0 right-0 site-container flex items-center justify-between gap-4">
         <span className="px-3.5 py-1.5 rounded-md bg-black/65 text-white text-xs font-medium backdrop-blur-xs">
           {current.caption}

@@ -5,17 +5,15 @@ import LogoImage from "../assets/images/Logo.png";
 import { COMPANY_PROFILE } from "../content/company";
 
 const WHAT_WE_DO_LINKS = [
-  { name: "Corporate Events Overview", path: "/corporate-events" },
-  { name: "Conferences & Seminars", path: "/corporate-events/conferences-seminars" },
-  { name: "Product Launches", path: "/corporate-events/product-launches" },
-  { name: "Annual Day & Award Nights", path: "/corporate-events/annual-day-award-nights" },
-  { name: "Team Building & Outings", path: "/corporate-events/team-building-corporate-outings" },
-  { name: "Office Festive Celebrations", path: "/corporate-events/office-festive-celebrations" },
-  { name: "Catering & Hospitality", path: "/catering-hospitality" },
-  { name: "IT Services (Web, App & Portals)", path: "/it-services" },
-  { name: "Digital Marketing & Creative", path: "/creative-digital" },
-  { name: "Video Production & Photography", path: "/creative-digital/video-production" },
-  { name: "Visual Merchandising & Stalls", path: "/visual-merchandising" },
+  { name: "Web Development", path: "/it-services/web-development" },
+  { name: "App Development", path: "/it-services/mobile-app-development" },
+  { name: "E-Commerce & Enterprise Portals", path: "/it-services/e-commerce-development" },
+  { name: "UI/UX Design", path: "/creative-digital/ui-ux-design" },
+  { name: "Graphic Design & Branding", path: "/creative-digital/graphic-design" },
+  { name: "Digital Marketing & SEO", path: "/creative-digital/digital-marketing" },
+  { name: "Video Production", path: "/creative-digital/video-production" },
+  { name: "Visual Merchandising", path: "/visual-merchandising" },
+  { name: "Product Photography", path: "/creative-digital/product-photography" },
   { name: "HR Services – Recruitment Only", path: "/creative-digital/hr-recruitment" },
 ];
 
@@ -54,9 +52,9 @@ export default function Navbar() {
         <div className="site-container w-full flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <Link
-            to="/home"
+            to="/it"
             className="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A25D] rounded-lg"
-            aria-label="Sunshine Corporate — Home"
+            aria-label="Sunshine IT & Digital Services — Home"
           >
             <div className="w-11 h-11 rounded-lg bg-[#111827] flex items-center justify-center p-1.5 shrink-0">
               <img
@@ -71,15 +69,15 @@ export default function Navbar() {
                 SUNSHINE
               </strong>
               <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A67C1E]">
-                IT &amp; Event Management
+                IT &amp; Digital Solutions
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation (matching bambooevents.co.in clean white bar) */}
+          {/* Desktop Navigation (IT Services World) */}
           <nav className="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
             <NavLink
-              to="/home"
+              to="/it"
               className={({ isActive }) =>
                 `text-sm font-medium transition-colors py-2 ${
                   isActive ? "text-[#A67C1E] font-semibold" : "text-[#111827] hover:text-[#A67C1E]"

@@ -3,6 +3,8 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", "Poppins", system-ui, -apple-system, sans-serif;
   --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-syne: "Syne", "Plus Jakarta Sans", sans-serif;
+  --font-sixcaps: "Six Caps", sans-serif;
 
   --color-brand-gold: #C8A25D;
   --color-brand-gold-dark: #A67C1E;

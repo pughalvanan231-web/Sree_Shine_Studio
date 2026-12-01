@@ -8,73 +8,7 @@ import { MEDIA_MANIFEST } from "../content/mediaManifest";
 import { COMPANY_PROFILE } from "../content/company";
 import { METRICS_PLACEHOLDERS } from "../content/divisions";
 
-const FEATURED_SERVICES = [
-  {
-    title: "Corporate Events & Seminars",
-    description:
-      "Conferences, dealer meets, and business summits with full AV setup, LED walls, and stage production.",
-    image: MEDIA_MANIFEST.corporateEvents.conferences,
-    href: "/corporate-events/conferences-seminars",
-  },
-  {
-    title: "Product Launch Events",
-    description:
-      "Grand product reveals with synchronized stage lighting, 3D teasers, and VIP press hosting.",
-    image: MEDIA_MANIFEST.corporateEvents.productLaunches,
-    href: "/corporate-events/product-launches",
-  },
-  {
-    title: "Annual Day & Award Nights",
-    description:
-      "Milestone celebrations, red-carpet decor, engraved trophies, live entertainment, and gala dining.",
-    image: MEDIA_MANIFEST.corporateEvents.annualDay,
-    href: "/corporate-events/annual-day-award-nights",
-  },
-  {
-    title: "Team Building & Corporate Outings",
-    description:
-      "Energizing offsites, curated resort retreats, travel logistics, and interactive team challenges.",
-    image: MEDIA_MANIFEST.corporateEvents.teamBuilding,
-    href: "/corporate-events/team-building-corporate-outings",
-  },
-  {
-    title: "Office Festive Celebrations",
-    description:
-      "Thematic workplace decor, cultural programs, and festive feasts for Diwali, Pongal, and Christmas.",
-    image: MEDIA_MANIFEST.corporateEvents.festive,
-    href: "/corporate-events/office-festive-celebrations",
-  },
-  {
-    title: "A-to-Z Catering & Hospitality",
-    description:
-      "Multi-cuisine buffets, live food counters, tea/coffee breaks, gala dinners, and festive virundhu.",
-    image: MEDIA_MANIFEST.catering.buffet,
-    href: "/catering-hospitality",
-  },
-  {
-    title: "Web & Mobile App Development",
-    description:
-      "Fast corporate websites, Android & iOS apps, e-commerce stores, and enterprise registration portals.",
-    image: MEDIA_MANIFEST.itDigital.webDevelopment,
-    href: "/it-services",
-  },
-  {
-    title: "Digital Marketing & Branding",
-    description:
-      "SEO, social media management, Google & Meta ads, B2B lead generation, UI/UX, and corporate branding.",
-    image: MEDIA_MANIFEST.itDigital.digitalMarketing,
-    href: "/creative-digital",
-  },
-  {
-    title: "Visual Merchandising & Stalls",
-    description:
-      "Retail displays, window setups, trade exhibition stalls, showroom branding, and signage.",
-    image: MEDIA_MANIFEST.visualMerchandising.retailDisplay,
-    href: "/visual-merchandising",
-  },
-];
-
-const DIGITAL_CREATIVE_CATALOGUE = [
+const IT_DIGITAL_SERVICES = [
   {
     title: "Web Development",
     description:
@@ -140,36 +74,50 @@ const DIGITAL_CREATIVE_CATALOGUE = [
   },
 ];
 
-const FIVE_STEP_PROCESS = [
+const IT_PROCESS = [
   {
     step: "01",
-    title: "Consultation – Understanding Your Vision",
-    detail:
-      "Align on your event scale, catering preferences, or digital & branding objectives.",
+    title: "Discovery & Technical Audit",
+    detail: "Align on business workflows, user goals, and platform requirements.",
   },
   {
     step: "02",
-    title: "Concept & Design – Bringing Ideas to Life",
-    detail:
-      "Craft stage scenography, multi-cuisine menus, UI/UX wireframes, and brand collaterals.",
+    title: "Architecture & UI/UX Design",
+    detail: "Design wireframes, component systems, and scalable data models.",
   },
   {
     step: "03",
-    title: "Planning & Coordination – Organizing Every Detail",
-    detail:
-      "Lock venues, AV riders, registration portals, timelines, and vendor schedules.",
+    title: "Full-Stack Development",
+    detail: "Build responsive web, mobile, and e-commerce applications.",
   },
   {
     step: "04",
-    title: "Execution – Delivering a Flawless Experience",
-    detail:
-      "On-ground stage, hospitality, catering, and full-stack digital engineering.",
+    title: "QA Testing & Deployment",
+    detail: "Verify performance, accessibility, SEO, and production security.",
   },
   {
     step: "05",
-    title: "Post-Event Support – Ensuring Lasting Growth",
-    detail:
-      "Cloud maintenance, highlight media, and post-event digital lead conversion.",
+    title: "Maintenance & Growth",
+    detail: "Provide cloud support, SEO, paid campaigns, and ongoing scaling.",
+  },
+];
+
+const IT_ADVANTAGES = [
+  {
+    title: "Custom-Engineered Solutions",
+    detail: "Responsive websites, mobile apps, and enterprise portals built for reliability and speed.",
+  },
+  {
+    title: "Unified Digital & Creative Team",
+    detail: "Software engineering, UI/UX design, video production, and digital marketing under one roof.",
+  },
+  {
+    title: "Performance & SEO Readiness",
+    detail: "Clean semantic architecture, fast Core Web Vitals, and conversion-focused user flows.",
+  },
+  {
+    title: "Dedicated Talent & Support",
+    detail: "Ongoing cloud maintenance alongside specialized recruitment-only hiring support.",
   },
 ];
 
@@ -177,28 +125,28 @@ export default function HomePage() {
   return (
     <>
       <SeoMeta
-        title="Sunshine Corporate | IT Services & Event Management"
-        description={COMPANY_PROFILE.positioning}
-        canonicalPath="/home"
+        title="IT, Digital & Creative Services | Sunshine Corporate"
+        description="Web development, app development, UI/UX design, graphic design, digital marketing, video production, visual merchandising, product photography, and HR recruitment."
+        canonicalPath="/it"
       />
 
-      {/* 1. Full-Width Hero Image Slider (matching bambooevents.co.in) */}
+      {/* 1. IT & Digital Hero Slider */}
       <HeroSlider />
 
-      {/* 2. Main H1 Intro + Image-Led Service Cards */}
+      {/* 2. Main H1 + 9 Digital & Creative Services */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="site-container">
           <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
             <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#111827] leading-tight">
-              Corporate Event Management, Catering &amp; IT Solutions in Coimbatore
+              Corporate IT, Digital &amp; Creative Services
             </h1>
             <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-              {COMPANY_PROFILE.positioning}
+              Scalable websites, mobile applications, UI/UX design, performance marketing, commercial visuals, and recruitment support for growing businesses.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {FEATURED_SERVICES.map((svc) => (
+            {IT_DIGITAL_SERVICES.map((svc) => (
               <Link
                 key={svc.title}
                 to={svc.href}
@@ -231,64 +179,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2.5 Digital & Creative Services Catalogue (9 Services) */}
-      <section className="py-16 sm:py-20 bg-[#F9FAFB] border-t border-gray-200">
-        <div className="site-container">
-          <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
-            <span className="text-xs uppercase tracking-widest text-[#A67C1E] font-bold block">
-              Digital &amp; Creative Services
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
-              Complete Digital, Creative &amp; Talent Solutions
-            </h2>
-            <p className="text-sm sm:text-base text-gray-600">
-              A professional service catalogue tailored for modern businesses—from software engineering and visual media to recruitment support.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {DIGITAL_CREATIVE_CATALOGUE.map((item) => (
-              <Link
-                key={item.title}
-                to={item.href}
-                className="group light-card overflow-hidden flex flex-col"
-              >
-                <div className="aspect-[16/10] overflow-hidden bg-gray-100">
-                  <ResponsiveImage
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    className="group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-5 flex-1 flex flex-col justify-between space-y-2.5">
-                  <div className="space-y-1">
-                    <h3 className="text-base sm:text-lg font-bold text-[#111827] group-hover:text-[#A67C1E] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A67C1E]">
-                    <span>View Service</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Company Positioning + Editable Benchmarks */}
+      {/* 3. Regional & Editable Benchmarks */}
       <section className="py-16 sm:py-20 bg-[#F9FAFB] border-y border-gray-200">
         <div className="site-container">
           <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
             <span className="text-xs uppercase tracking-widest text-[#A67C1E] font-bold block">
-              One-Stop Corporate &amp; Tech Partner
+              Technology &amp; Brand Partner
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
-              Integrated Event Production, Hospitality &amp; Digital Engineering
+              Full-Stack Digital Engineering &amp; Creative Execution
             </h2>
             <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
               {COMPANY_PROFILE.regionalStrength.summary}
@@ -313,7 +212,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Step-by-Step 5-Stage Process */}
+      {/* 4. 5-Step Engineering & Delivery Process */}
       <section className="py-16 sm:py-20 bg-white">
         <div className="site-container">
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
@@ -321,12 +220,12 @@ export default function HomePage() {
               How We Work
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
-              Step-by-Step Execution for Every Corporate Program
+              Step-by-Step Digital Delivery Process
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
-            {FIVE_STEP_PROCESS.map((item) => (
+            {IT_PROCESS.map((item) => (
               <div key={item.step} className="light-card p-6 space-y-2.5">
                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#111827] text-[#C8A25D] text-xs font-bold">
                   {item.step}
@@ -343,22 +242,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Why Sunshine (A-to-Z Advantage) */}
+      {/* 5. Why Choose Sunshine IT */}
       <section className="py-16 sm:py-20 bg-[#F9FAFB] border-t border-gray-200">
         <div className="site-container">
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
             <span className="text-xs uppercase tracking-widest text-[#A67C1E] font-bold block">
-              The A-to-Z Advantage
+              Why Sunshine IT
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
-              What Makes Sunshine Your Integrated Corporate Partner?
+              Built for Modern Digital Businesses
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {COMPANY_PROFILE.aToZAdvantage.map((item) => (
+            {IT_ADVANTAGES.map((item) => (
               <div
-                key={item.id}
+                key={item.title}
                 className="bg-white border border-gray-200 rounded-xl p-6 flex items-start gap-3.5"
               >
                 <CheckCircle2 className="w-5 h-5 text-[#A67C1E] shrink-0 mt-0.5" />
@@ -367,7 +266,7 @@ export default function HomePage() {
                     {item.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                    {item.description}
+                    {item.detail}
                   </p>
                 </div>
               </div>
@@ -376,17 +275,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Accordion FAQ */}
-      <FaqSection />
+      {/* 6. FAQ */}
+      <FaqSection title="Answers About Our IT, Digital & Creative Services" />
 
       {/* 7. Closing Enquiry Banner */}
       <section className="py-16 bg-white border-t border-gray-200">
         <div className="site-container text-center max-w-2xl mx-auto space-y-5">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
-            Planning a Corporate Event, Catering Program, or Digital Launch?
+            Ready to Scale Your Digital Presence?
           </h2>
           <p className="text-sm sm:text-base text-gray-600">
-            Reach out to our team for a single-window proposal tailored to your dates, guest count, and scope.
+            Reach out to our team for a custom proposal on web, mobile, branding, marketing, or recruitment support.
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
