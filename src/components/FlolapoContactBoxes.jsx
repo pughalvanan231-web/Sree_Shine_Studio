@@ -55,7 +55,7 @@ export default function FlolapoContactBoxes() {
                 href={`tel:${STUDIO_INFO.contact.phone}`}
                 className="font-heading text-base sm:text-lg font-semibold text-[#ECE5D8] hover:text-[#C8A25D] transition-colors"
               >
-                +91 95247 80695
+                +91 93602 74030
               </a>
             </div>
           </div>

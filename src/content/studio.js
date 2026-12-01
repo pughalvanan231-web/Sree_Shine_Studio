@@ -18,9 +18,9 @@ export const STUDIO_INFO = {
   },
   contact: {
     email: "sunshineeventscbe1@gmail.com",
-    phone: "+919524780695",
-    formattedPhone: "+919524780695",
-    whatsapp: "+919524780695",
+    phone: "+919360274030",
+    formattedPhone: "+91 93602 74030",
+    whatsapp: "+919360274030",
     hours: "Monday – Friday: 9:30 AM – 6:30 PM IST",
   },
   socials: [
