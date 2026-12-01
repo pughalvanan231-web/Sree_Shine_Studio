@@ -60,6 +60,12 @@ export default function EventsNavbar() {
 
           <div className="hidden md:flex items-center gap-3">
             <Link
+              to="/?skipIntro=1"
+              className="px-4 py-2 border border-white/20 text-[#ECE5D8] hover:border-[#C8A25D] hover:text-[#C8A25D] rounded-full text-xs font-medium tracking-wider uppercase transition-colors"
+            >
+              Switch Division
+            </Link>
+            <Link
               to="/contact"
               className="px-5 py-2.5 bg-[#C8A25D] text-black hover:bg-[#DFB873] rounded-full text-xs font-semibold tracking-wider uppercase transition-colors"
             >
@@ -93,9 +99,16 @@ export default function EventsNavbar() {
               </NavLink>
             ))}
             <Link
+              to="/?skipIntro=1"
+              onClick={() => setMenuOpen(false)}
+              className="mt-4 py-3 border border-white/20 text-[#ECE5D8] hover:border-[#C8A25D] hover:text-[#C8A25D] rounded-full text-center text-xs font-semibold uppercase tracking-wider"
+            >
+              Switch Division
+            </Link>
+            <Link
               to="/contact"
               onClick={() => setMenuOpen(false)}
-              className="mt-4 py-3.5 bg-[#C8A25D] text-black rounded-full text-center text-xs font-bold uppercase tracking-wider"
+              className="mt-2 py-3.5 bg-[#C8A25D] text-black rounded-full text-center text-xs font-bold uppercase tracking-wider"
             >
               Reach Out
             </Link>

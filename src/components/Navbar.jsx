@@ -162,6 +162,12 @@ export default function Navbar() {
             </NavLink>
 
             <Link
+              to="/?skipIntro=1"
+              className="px-4 py-2 rounded-md border border-gray-300 text-gray-700 hover:border-[#A67C1E] hover:text-[#A67C1E] text-xs font-semibold uppercase tracking-wider transition-colors"
+            >
+              Switch Division
+            </Link>
+            <Link
               to="/contact"
               className="px-5 py-2.5 rounded-md bg-[#111827] hover:bg-[#C8A25D] hover:text-black text-white text-sm font-semibold transition-colors"
             >
@@ -255,7 +261,14 @@ export default function Navbar() {
               Contact Us
             </NavLink>
 
-            <div className="pt-4">
+            <div className="pt-4 space-y-2.5">
+              <Link
+                to="/?skipIntro=1"
+                onClick={() => setMenuOpen(false)}
+                className="w-full py-2.5 border border-gray-300 text-gray-700 hover:border-[#A67C1E] hover:text-[#A67C1E] rounded-md font-semibold text-xs uppercase tracking-wider text-center block"
+              >
+                Switch Division
+              </Link>
               <Link
                 to="/contact"
                 onClick={() => setMenuOpen(false)}

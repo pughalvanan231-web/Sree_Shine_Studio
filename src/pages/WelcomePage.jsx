@@ -1,15 +1,22 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, Compass, RotateCcw, FastForward } from "lucide-react";
 import gsap from "gsap";
 import SeoMeta from "../components/SeoMeta";
 import BrandLogo from "../components/BrandLogo";
 import LogoImage from "../assets/images/Logo.png";
 
+const INTRO_SEEN_KEY = "sunshine_intro_seen";
+
 export default function WelcomePage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const shouldSkipIntro =
+    searchParams.get("skipIntro") === "1" ||
+    (typeof window !== "undefined" && window.sessionStorage.getItem(INTRO_SEEN_KEY) === "1");
+
   const [isNavigating, setIsNavigating] = useState(false);
-  const [isVideoPlaying, setIsVideoPlaying] = useState(true);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(!shouldSkipIntro);
   const [isVideoFading, setIsVideoFading] = useState(false);
   const isNavigatingRef = useRef(false);
 
@@ -124,6 +131,9 @@ export default function WelcomePage() {
   }, []);
 
   const handleVideoEnd = useCallback(() => {
+    if (typeof window !== "undefined") {
+      window.sessionStorage.setItem(INTRO_SEEN_KEY, "1");
+    }
     setIsVideoFading(true);
     setTimeout(() => {
       setIsVideoPlaying(false);
