@@ -10,6 +10,9 @@ import PubertyCoverImg from "../assets/images/puberty-cover.jpg";
 import NamingCeremonyCoverImg from "../assets/images/naming-ceremony-cover.jpg";
 import WeddingCoverImg from "../assets/images/wedding-cover.jpg";
 import ReceptionCoverImg from "../assets/images/reception-cover.jpg";
+import HousewarmingMainImg from "../assets/images/housewarming-main.jpg";
+import HousewarmingSub1Img from "../assets/images/housewarming-1.jpg";
+import HousewarmingSub2Img from "../assets/images/housewarming-2.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -189,8 +192,9 @@ const SHOWCASE_ITEMS = [
     date: "2026",
     bgGradient: "from-[#1a241b] via-[#111812] to-[#0a0f0b]",
     accentBorder: "border-[#4ade80]/25",
-    mainImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-    subImage1: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=600&q=80",
+    mainImage: HousewarmingMainImg,
+    subImage1: HousewarmingSub1Img,
+    subImage2: HousewarmingSub2Img,
     summary: "Auspicious Griha Pravesham arrangements with fresh mango-leaf torans, marigold facade garlands, shamiana seating, and traditional breakfast & lunch service.",
     deliverables: [
       "Fresh Flower & Mango-Leaf Entrance Decor",
