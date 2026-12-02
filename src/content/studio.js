@@ -13,7 +13,7 @@ export const STUDIO_INFO = {
     serviceArea: "Serving businesses, industries, and institutions across Coimbatore, Tiruppur, Erode, and Tamil Nadu",
     state: "Tamil Nadu",
     country: "India",
-    address: "Door No :102, Chinasamy naidu road, new Siddhapudhur near Aaiyapan kovil temple, Coimbatore - 641044 (Serving Coimbatore, Tiruppur, Erode & Tamil Nadu)",
+    address: "Coimbatore, Tirupur & Erode",
     googleMapsUrl: "https://maps.google.com/?q=Door+No+102+Chinasamy+naidu+road+new+Siddhapudhur+near+Aaiyapan+kovil+temple+Coimbatore+641044",
   },
   contact: {

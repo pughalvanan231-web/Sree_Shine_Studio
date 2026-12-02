@@ -55,8 +55,7 @@ export const COMPANY_PROFILE = {
   ],
 
   contact: {
-    address:
-      "Door No: 102, Chinasamy Naidu Road, New Siddhapudur, Coimbatore - 641044, Tamil Nadu [VERIFY ADDRESS]",
+    address: "Coimbatore, Tirupur & Erode",
     phone: "+91 93602 74030",
     secondaryPhone: "[PLACEHOLDER: Secondary Office Line]",
     email: "sunshineeventscbe1@gmail.com",

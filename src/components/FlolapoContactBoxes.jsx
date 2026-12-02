@@ -30,17 +30,9 @@ export default function FlolapoContactBoxes() {
             </div>
             <div>
               <span className="text-[11px] uppercase tracking-wider text-[#6B7280] block mb-1">Locations We Handle</span>
-              <span className="font-heading text-sm sm:text-base font-semibold text-[#C8A25D] block mb-1">
-                Coimbatore &amp; Tirupur
-              </span>
-              <a
-                href={STUDIO_INFO.location.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-heading text-xs text-[#9CA3AF] leading-relaxed hover:text-[#C8A25D] transition-colors block"
-              >
+              <span className="font-heading text-sm sm:text-base font-semibold text-[#C8A25D] block">
                 {STUDIO_INFO.location.address}
-              </a>
+              </span>
             </div>
           </div>
 

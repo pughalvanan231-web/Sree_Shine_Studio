@@ -162,36 +162,6 @@ export default function WelcomePage() {
     };
   }, [playEntranceAnimation, isVideoPlaying]);
 
-  const handleEnterWebsite = useCallback(
-    (e) => {
-      e?.preventDefault();
-      if (isNavigatingRef.current) return;
-      isNavigatingRef.current = true;
-      setIsNavigating(true);
-
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      if (prefersReducedMotion) {
-        navigate("/home");
-      } else {
-        if (containerRef.current) {
-          gsap.to(containerRef.current, {
-            opacity: 0,
-            y: -10,
-            duration: 0.3,
-            ease: "power2.in",
-            onComplete: () => {
-              navigate("/home");
-            },
-          });
-        } else {
-          setTimeout(() => navigate("/home"), 300);
-        }
-      }
-    },
-    [navigate]
-  );
-
   return (
     <>
       <SeoMeta
@@ -256,16 +226,6 @@ export default function WelcomePage() {
           <div className="flex items-center gap-3">
             <BrandLogo variant="compact" size="sm" asLink={false} />
           </div>
-
-          <button
-            type="button"
-            onClick={handleEnterWebsite}
-            className="px-5 py-2.5 rounded-full border border-white/20 text-xs uppercase tracking-widest text-[#ECE5D8] hover:text-black hover:bg-[#C8A25D] hover:border-[#C8A25D] transition-all cursor-pointer inline-flex items-center gap-2 font-medium shadow-sm active:scale-95"
-            aria-label="Enter Sun Shine Studio Website"
-          >
-            <span>Enter Website</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#C8A25D]" />
-          </button>
         </header>
 
         {/* Main Central Typographic Composition */}
