@@ -2,7 +2,6 @@
  * Sun Shine Studio - Portfolio Projects Data
  * Clearly labeled sample projects demonstrating studio capabilities
  */
-import BridalScentImg from "../assets/images/Bridal Scent.jpg";
 import PremiumCreativeAgencyImg from "../assets/images/Premium Creative Agency Website Mockup _ Modern UI Presentation by Omnix Studio.jpg";
 
 export const CATEGORIES = [
@@ -17,91 +16,6 @@ export const CATEGORIES = [
 ];
 
 export const PROJECTS = [
-  {
-    id: "aura-botanicals",
-    slug: "aura-botanicals-visual-identity",
-    title: "Aura Botanicals",
-    category: "Branding & Photography",
-    categorySlug: "branding",
-    featured: true,
-    year: "2024",
-    client: "Sample Concept Project · Organic Skincare",
-    tagline: "Minimalist skincare identity and tactile product photography capturing raw organic serenity.",
-    shortDescription: "End-to-end brand identity and serene product tabletop photography for a conscious skincare line.",
-    heroImage: "https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=1600&auto=format&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=1000&auto=format&fit=crop",
-    brief: "Create an understated yet distinct brand presence for a clean botanical formulation line, accompanied by precision macro photography showcasing earthy glass textures and organic ingredients.",
-    approach: "We drew inspiration from warm limestone, sun-dappled clay, and botanical stems. The typography features a refined editorial serif with ample tracking, paired with soft ivory and warm terracotta tones.",
-    deliverables: [
-      "Custom Wordmark & Monogram System",
-      "Sustainable Glass Bottle & Box Packaging",
-      "Studio Tabletop & Water-Macro Photography",
-      "E-Commerce Visual Asset Kit"
-    ],
-    outcome: "A timeless brand language that highlights the purity of natural formulations through soft lighting and tactile packaging.",
-    gallery: [
-      {
-        url: "https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=1400&auto=format&fit=crop",
-        alt: "Aura Botanicals glass dropper bottle bathed in morning sunlight",
-        caption: "Natural sunlight highlighting the amber glass texture and warm ivory label."
-      },
-      {
-        url: "https://images.unsplash.com/photo-1608248597359-2e061803cb2a?q=80&w=1400&auto=format&fit=crop",
-        alt: "Aura Botanicals ceramic dishes and botanical cream textures",
-        caption: "Tactile ingredient story with raw ceramic textures and natural cream emulsions."
-      },
-      {
-        url: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1400&auto=format&fit=crop",
-        alt: "Editorial model holding Aura Botanicals serum",
-        caption: "Soft lifestyle editorial capture emphasizing skin radiance and organic calm."
-      },
-      {
-        url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1400&auto=format&fit=crop",
-        alt: "Aura Botanicals minimal packaging box mockup",
-        caption: "Debossed uncoated cotton paper packaging with gold foil micro-accents."
-      }
-    ]
-  },
-  {
-    id: "lumina-atelier",
-    slug: "lumina-textile-capsule",
-    title: "Lumina Atelier",
-    category: "Fashion & Textile",
-    categorySlug: "fashion",
-    featured: true,
-    year: "2024",
-    client: "Sample Concept Project · Luxury Apparel",
-    tagline: "Hand-rendered botanical pattern repeats and editorial lookbook for an artisanal silk collection.",
-    shortDescription: "Bespoke surface pattern designs and campaign lookbook direction for an autumn silk capsule.",
-    heroImage: BridalScentImg,
-    thumbnail: BridalScentImg,
-    brief: "Develop seamless textile patterns inspired by heritage Indian flora with a modern European silhouette, culminating in an editorial lookbook shot in natural architectural light.",
-    approach: "We hand-painted botanical motifs with gouache and ink, digitizing them into multi-directional pattern repeats for Jacquard and digital silk printing. The lookbook art direction prioritized architectural shadows and effortless drape.",
-    deliverables: [
-      "3 Seamless Silk Surface Print Collections",
-      "Pantone TCX Swatch Library & Print Repeats",
-      "Lookbook Art Direction & On-Location Shoot",
-      "Digital Campaign Asset Suite"
-    ],
-    outcome: "An evocative visual narrative celebrating fluid movement, rich natural fibers, and contemporary elegance.",
-    gallery: [
-      {
-        url: BridalScentImg,
-        alt: "Model wearing Lumina draped silk dress in architectural sunlight",
-        caption: "Dramatic chiaroscuro lighting capturing the drape and subtle sheen of raw silk."
-      },
-      {
-        url: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1400&auto=format&fit=crop",
-        alt: "Editorial fashion portrait showcasing garment neckline and jewelry",
-        caption: "Close-up portrait emphasizing seam precision and delicate neckline details."
-      },
-      {
-        url: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1400&auto=format&fit=crop",
-        alt: "Color palette swatches and textured fabrics",
-        caption: "Textile curation pairing warm champagne silks with deep charcoal structured wool."
-      }
-    ]
-  },
   {
     id: "zenith-horology",
     slug: "zenith-timepieces-commercial-photography",
