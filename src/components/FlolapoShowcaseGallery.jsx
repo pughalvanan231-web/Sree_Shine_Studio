@@ -30,22 +30,10 @@ import BirthdaySub2Img from "../assets/images/birthday-2.jpg";
 import DestinationWeddingMainImg from "../assets/images/destination-wedding-main.jpg";
 import DestinationWeddingSub1Img from "../assets/images/destination-wedding-1.jpg";
 import DestinationWeddingSub2Img from "../assets/images/destination-wedding-2.jpg";
-import OfficeCelebrationMainImg from "../assets/images/office-celebration-main.jpg";
-import OfficeCelebrationSub1Img from "../assets/images/office-celebration-1.jpg";
 import CateringRightImg from "../assets/images/catering-right.jpg";
-import AnniversaryRightImg from "../assets/images/anniversary-right.jpg";
 import LaunchLeftImg from "../assets/images/launch-left.jpg";
 import AwardsLeftImg from "../assets/images/awards-left.jpg";
 import AwardsCentreImg from "../assets/images/awards-centre.jpg";
-import TeamOutingCentreImg from "../assets/images/team-outing-centre.jpg";
-import TeamOutingRightImg from "../assets/images/team-outing-right.jpg";
-import CelebrationRightImg from "../assets/images/celebration-right.jpg";
-import LaunchLeftImg from "../assets/images/launch-left.jpg";
-import AwardsLeftImg from "../assets/images/awards-left.jpg";
-import AwardsCentreImg from "../assets/images/awards-centre.jpg";
-import TeamOutingCentreImg from "../assets/images/team-outing-centre.jpg";
-import TeamOutingRightImg from "../assets/images/team-outing-right.jpg";
-import CelebrationRightImg from "../assets/images/celebration-right.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -203,25 +191,6 @@ const SHOWCASE_ITEMS = [
     ]
   },
   {
-    id: "anniversary-celebration",
-    title: "ANNIVERSARY CELEBRATION",
-    subtitle: "MILESTONE DINNERS & ROMANTIC SETUPS",
-    category: "Anniversary Celebration",
-    date: "2026",
-    bgGradient: "from-[#262015] via-[#1a160e] to-[#100d08]",
-    accentBorder: "border-[#facc15]/25",
-    mainImage: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80",
-    subImage1: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80",
-    subImage2: AnniversaryRightImg,
-    summary: "Elegant silver, golden, and milestone anniversary celebrations featuring neon script signage, marquee numbers, live acoustic music, and candlelit gala dining.",
-    deliverables: [
-      "Neon Script & Marquee Milestone Backdrop",
-      "Gold & White Balloon Ring Installations",
-      "Live Acoustic Music & Toast Hosting",
-      "Multi-Course Candlelit Gala Catering"
-    ]
-  },
-  {
     id: "house-warming",
     title: "HOUSE WARMING FUNCTIONS",
     subtitle: "GRIHA PRAVESHAM DECOR & FEASTS",
@@ -295,45 +264,6 @@ const SHOWCASE_ITEMS = [
       "Custom Engraved Trophies & Mementos",
       "Professional MCs, Bands & Cultural Acts",
       "Multi-Course Gala Banquet Service"
-    ]
-  },
-  {
-    id: "team-building",
-    title: "TEAM OUTINGS",
-    subtitle: "TEAM BUILDING & CORPORATE RETREATS",
-    category: "Team Building & Outings",
-    date: "2026",
-    bgGradient: "from-[#182420] via-[#101815] to-[#0a100e]",
-    accentBorder: "border-[#34d399]/20",
-    mainImage: TeamOutingCentreImg,
-    subImage1: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=80",
-    subImage2: TeamOutingRightImg,
-    summary: "Energizing one-day picnics, curated resort stays, and engaging team-building activities that boost morale and workplace collaboration.",
-    deliverables: [
-      "Resort Bookings & Travel Logistics",
-      "Facilitator-Led Team Challenges",
-      "Outdoor & Indoor Group Games",
-      "All-Day Breakfast, Lunch & Refreshments"
-    ]
-  },
-  {
-    id: "festive-events",
-    title: "CELEBRATIONS",
-    subtitle: "OFFICE FESTIVE & CULTURAL EVENTS",
-    category: "Office Festive Celebrations",
-    date: "2026",
-    bgGradient: "from-[#261820] via-[#1a1015] to-[#100a0d]",
-    accentBorder: "border-[#f472b6]/20",
-    mainImage: OfficeCelebrationMainImg,
-    mainObjectClass: "object-contain bg-[#100a0d]",
-    subImage1: OfficeCelebrationSub1Img,
-    subImage2: CelebrationRightImg,
-    summary: "Vibrant in-office thematic decorations, cultural programs, and interactive activities tailored for Diwali, Pongal, Christmas, and Women's Day.",
-    deliverables: [
-      "Workplace & Lobby Festive Decor",
-      "Cultural Programs & Employee Contests",
-      "Traditional Sweets & Festive Treats",
-      "Banana-Leaf Virundhu Team Lunches"
     ]
   },
   {
