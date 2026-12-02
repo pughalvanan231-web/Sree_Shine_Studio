@@ -156,7 +156,7 @@ export default function DetailModal({ isOpen, onClose, item, type = "service" })
             </button>
 
             <Link
-              to="/contact"
+              to="/events/contact"
               onClick={onClose}
               className="inline-flex items-center gap-2 px-6 py-3 bg-[#C8A25D] hover:bg-[#DFB873] text-black font-semibold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all shadow-md active:scale-95"
             >

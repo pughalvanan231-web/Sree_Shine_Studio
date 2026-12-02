@@ -37,7 +37,7 @@ export default function DivisionPage({ divisionSlug, theme = "light" }) {
             </p>
             <div className="pt-2 flex flex-wrap gap-3">
               <Link
-                to="/contact"
+                to={isDark ? "/events/contact" : "/contact"}
                 className={`inline-flex items-center gap-2 px-6 py-3 rounded-md text-xs font-bold uppercase tracking-wider transition-colors ${
                   isDark
                     ? "bg-[#C8A25D] text-black hover:bg-[#DFB873]"
@@ -132,7 +132,7 @@ export default function DivisionPage({ divisionSlug, theme = "light" }) {
               </h2>
             </div>
             <Link
-              to="/contact"
+              to={isDark ? "/events/contact" : "/contact"}
               className={`inline-flex items-center gap-2 px-6 py-3 rounded-md text-xs font-bold uppercase tracking-wider transition-colors shrink-0 ${
                 isDark
                   ? "bg-[#C8A25D] text-black hover:bg-[#DFB873]"

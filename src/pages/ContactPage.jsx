@@ -14,6 +14,9 @@ import {
   Palette,
   Store,
   Layers,
+  Camera,
+  Heart,
+  Crown,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import SeoMeta from "../components/SeoMeta";
@@ -30,31 +33,46 @@ import BirthdayImg from "../assets/images/birthday-main.jpg";
 import AwardsImg from "../assets/images/awards-centre.jpg";
 import LaunchImg from "../assets/images/launch-left.jpg";
 
-const ARC_CARDS = [
-  { src: WeddingCoverImg, alt: "Traditional Wedding Mandap", angle: -64, yOffset: 155, xOffset: -450, rotate: -34 },
-  { src: ReceptionCoverImg, alt: "Grand Reception Stage", angle: -48, yOffset: 88, xOffset: -345, rotate: -25 },
-  { src: DestinationWeddingImg, alt: "Destination Wedding", angle: -32, yOffset: 38, xOffset: -235, rotate: -16 },
-  { src: EngagementImg, alt: "Engagement Ceremony", angle: -16, yOffset: 10, xOffset: -120, rotate: -8 },
-  { src: BabyShowerImg, alt: "Baby Shower Celebration", angle: 0, yOffset: 0, xOffset: 0, rotate: 0 },
-  { src: PubertyImg, alt: "Puberty Ceremony", angle: 16, yOffset: 10, xOffset: 120, rotate: 8 },
-  { src: BirthdayImg, alt: "Birthday Celebration", angle: 32, yOffset: 38, xOffset: 235, rotate: 16 },
-  { src: AwardsImg, alt: "Corporate Award Nights", angle: 48, yOffset: 88, xOffset: 345, rotate: 25 },
-  { src: LaunchImg, alt: "Product Launch Event", angle: 64, yOffset: 155, xOffset: 450, rotate: 34 },
-];
-
-const SERVICE_CATEGORIES = [
+const EVENT_SERVICE_CATEGORIES = [
   {
-    value: "Corporate Event Management (Conferences, Launches, Annual Day, Outings, Festive)",
-    label: "Corporate Event Management",
-    subtitle: "Conferences, Launches, Annual Day, Outings, Festive",
+    value: "Wedding & Reception Planning",
+    label: "Wedding & Reception Planning",
+    subtitle: "Mandaps, Stage Production, Floral Decor & Hospitality",
+    icon: Heart,
+  },
+  {
+    value: "Destination Wedding & Ceremonies",
+    label: "Destination Wedding & Ceremonies",
+    subtitle: "Engagement, Baby Shower, Naming & Puberty Functions",
+    icon: Crown,
+  },
+  {
+    value: "Corporate Events, Launches & Award Nights",
+    label: "Corporate Events, Launches & Award Nights",
+    subtitle: "Conferences, Product Reveals & Annual Day Galas",
     icon: Sparkles,
   },
   {
-    value: "Catering & Hospitality (Multi-Cuisine, Buffet, Live Counters, Gala Dining)",
+    value: "Catering & Hospitality",
     label: "Catering & Hospitality",
-    subtitle: "Multi-Cuisine, Buffet, Live Counters, Gala Dining",
+    subtitle: "Multi-Cuisine, Banana-Leaf Feasts & Live Counters",
     icon: Utensils,
   },
+  {
+    value: "Event Photography & Videography",
+    label: "Event Photography & Videography",
+    subtitle: "Candid Stills, 4K Cinema Films & Drone Coverage",
+    icon: Camera,
+  },
+  {
+    value: "A-to-Z Complete Event Package",
+    label: "A-to-Z Complete Event Package",
+    subtitle: "Venue, Decor, Catering & Media Under One Roof",
+    icon: Layers,
+  },
+];
+
+const IT_SERVICE_CATEGORIES = [
   {
     value: "Corporate IT Services (Web, Mobile App, E-Commerce, Enterprise Portals, Cloud)",
     label: "Corporate IT Services",
@@ -74,14 +92,29 @@ const SERVICE_CATEGORIES = [
     icon: Store,
   },
   {
-    value: "A-to-Z Integrated Package (Multiple Divisions)",
-    label: "A-to-Z Integrated Package",
-    subtitle: "Multiple Divisions — End-to-End Execution",
+    value: "A-to-Z Integrated IT & Brand Package",
+    label: "A-to-Z Integrated IT & Brand Package",
+    subtitle: "Software, Digital Growth & Brand Production Together",
     icon: Layers,
   },
 ];
 
-export default function ContactPage() {
+const ARC_CARDS = [
+  { src: WeddingCoverImg, alt: "Traditional Wedding Mandap", yOffset: 155, xOffset: -450, rotate: -34 },
+  { src: ReceptionCoverImg, alt: "Grand Reception Stage", yOffset: 88, xOffset: -345, rotate: -25 },
+  { src: DestinationWeddingImg, alt: "Destination Wedding", yOffset: 38, xOffset: -235, rotate: -16 },
+  { src: EngagementImg, alt: "Engagement Ceremony", yOffset: 10, xOffset: -120, rotate: -8 },
+  { src: BabyShowerImg, alt: "Baby Shower Celebration", yOffset: 0, xOffset: 0, rotate: 0 },
+  { src: PubertyImg, alt: "Puberty Ceremony", yOffset: 10, xOffset: 120, rotate: 8 },
+  { src: BirthdayImg, alt: "Birthday Celebration", yOffset: 38, xOffset: 235, rotate: 16 },
+  { src: AwardsImg, alt: "Corporate Award Nights", yOffset: 88, xOffset: 345, rotate: 25 },
+  { src: LaunchImg, alt: "Product Launch Event", yOffset: 155, xOffset: 450, rotate: 34 },
+];
+
+export default function ContactPage({ division = "it" }) {
+  const isEvents = division === "events";
+  const categories = isEvents ? EVENT_SERVICE_CATEGORIES : IT_SERVICE_CATEGORIES;
+
   const [searchParams] = useSearchParams();
   const initialService = searchParams.get("service") || "";
 
@@ -118,15 +151,16 @@ export default function ContactPage() {
     };
   }, []);
 
-  const selectedServiceObj = SERVICE_CATEGORIES.find(
+  const selectedServiceObj = categories.find(
     (item) => item.value === formData.service || item.label === formData.service
   );
 
   const cleanPhone = COMPANY_PROFILE.contact.phone.replace(/\D/g, "");
+  const whatsappText = isEvents
+    ? "Hello Sunshine Event Management Team, I would like to discuss an upcoming event."
+    : "Hello Sunshine IT & Digital Team, I would like to discuss a software or digital project.";
   const whatsappHref = cleanPhone
-    ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-        "Hello Sunshine Team, I would like to discuss an upcoming event or project."
-      )}`
+    ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(whatsappText)}`
     : "";
 
   const handleChange = (e) => {
@@ -159,7 +193,7 @@ export default function ContactPage() {
       return;
     }
     if (!formData.message.trim()) {
-      setErrorMsg("Please share a brief summary of your event or project.");
+      setErrorMsg("Please write a short brief.");
       return;
     }
     if (!formData.agree) {
@@ -197,22 +231,39 @@ export default function ContactPage() {
   return (
     <>
       <SeoMeta
-        title="Contact Us & Enquiry"
-        description="Contact Sunshine Event Management and Corporate IT Services for bespoke celebrations, corporate events, and digital solutions."
-        canonicalPath="/contact"
+        title={
+          isEvents
+            ? "Contact Event Management | Sunshine Events"
+            : "Contact IT & Digital Services | Sunshine Corporate"
+        }
+        description={
+          isEvents
+            ? "Contact Sunshine Event Management for weddings, corporate events, catering & hospitality, and event photography."
+            : "Contact Sunshine IT Services for custom web & mobile apps, cloud portals, SEO, digital marketing, and visual merchandising."
+        }
+        canonicalPath={isEvents ? "/events/contact" : "/contact"}
       />
 
       {/* TOP SECTION: Warm Cream Contact Info + Write Us a Message Form */}
-      <section className="bg-[#EFE7DA] text-[#141414] pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <section
+        className={`bg-[#EFE7DA] text-[#141414] pb-20 sm:pb-28 ${
+          isEvents ? "pt-28 sm:pt-32" : "pt-16 sm:pt-24"
+        }`}
+      >
         <div className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
             {/* Left Column: Heading + 2x2 Direct Contact Info */}
             <div className="lg:col-span-6 lg:pt-4">
+              <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#9C7741] mb-3">
+                {isEvents ? "Sunshine Event Management" : "Sunshine IT & Digital"}
+              </span>
               <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#141414]">
                 Contact us
               </h1>
               <p className="mt-3 text-sm sm:text-base text-[#5E574D] max-w-md leading-relaxed">
-                We&apos;d love to hear from you. Please fill out this form, and we&apos;ll reply soon.
+                {isEvents
+                  ? "Planning a wedding, corporate gala, catering spread, or photography shoot? Fill out this form and our event desk will reply soon."
+                  : "Looking to build a website, mobile app, enterprise portal, or digital campaign? Fill out this form and our IT team will reply soon."}
               </p>
 
               <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10 max-w-lg">
@@ -245,7 +296,9 @@ export default function ContactPage() {
                 <div>
                   <h2 className="text-base font-bold text-[#141414]">WhatsApp</h2>
                   <p className="mt-1.5 text-xs text-[#6B6359] leading-relaxed">
-                    Message our coordination desk directly anytime.
+                    {isEvents
+                      ? "Message our event coordination desk directly."
+                      : "Message our IT & digital project desk directly."}
                   </p>
                   {whatsappHref && (
                     <a
@@ -262,7 +315,7 @@ export default function ContactPage() {
                 <div>
                   <h2 className="text-base font-bold text-[#141414]">Office</h2>
                   <p className="mt-1.5 text-xs text-[#6B6359] leading-relaxed">
-                    Serving events &amp; businesses across the region.
+                    Serving clients across the region.
                   </p>
                   <p className="mt-2 text-xs sm:text-sm font-semibold text-[#141414] leading-snug">
                     {COMPANY_PROFILE.contact.address}
@@ -381,7 +434,9 @@ export default function ContactPage() {
                           </span>
                         ) : (
                           <span className="text-[#8E867B]">
-                            Choose a division or service...
+                            {isEvents
+                              ? "Choose an event service..."
+                              : "Choose an IT or digital service..."}
                           </span>
                         )}
                         <ChevronDown
@@ -401,7 +456,7 @@ export default function ContactPage() {
                             transition={{ duration: 0.16, ease: "easeOut" }}
                             className="absolute left-0 right-0 z-30 mt-2 rounded-2xl bg-[#FAF7F2] border border-[#DFD5C5] shadow-[0_24px_60px_rgba(20,20,20,0.16)] p-2 space-y-1 max-h-72 overflow-y-auto"
                           >
-                            {SERVICE_CATEGORIES.map((cat) => {
+                            {categories.map((cat) => {
                               const Icon = cat.icon;
                               const isSelected =
                                 formData.service === cat.value ||
@@ -475,7 +530,11 @@ export default function ContactPage() {
                         rows={4}
                         value={formData.message}
                         onChange={handleChange}
-                        placeholder="Share your venue, requirements, or questions..."
+                        placeholder={
+                          isEvents
+                            ? "Share your event date, venue, guest count, or questions..."
+                            : "Share your website, app, timeline, or project goals..."
+                        }
                         className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors resize-none"
                       />
                     </div>
@@ -540,7 +599,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* MIDDLE SECTION: Radial Arc of Tilted Event Cards + Central Rating & CTA */}
+      {/* MIDDLE SECTION: Radial Arc of Tilted Event Cards + Central 4.1 Rating & CTA */}
       <section className="relative bg-[#FAF7F2] text-[#141414] pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden">
         <div className="site-container relative">
           {/* Desktop Radial Arc */}
@@ -583,38 +642,41 @@ export default function ContactPage() {
             ))}
           </div>
 
-          {/* Central Rating + Heading + Pill CTA */}
+          {/* Central 4.1 Rating + Heading + Pill CTA */}
           <div className="relative z-10 max-w-xl mx-auto text-center lg:-mt-16">
             <div className="flex items-center justify-center gap-1 mb-2">
-              {[...Array(5)].map((_, i) => (
+              {[...Array(4)].map((_, i) => (
                 <Star
                   key={i}
                   className="w-4 h-4 fill-[#F5B335] text-[#F5B335]"
                 />
               ))}
+              <Star className="w-4 h-4 text-[#F5B335]/40" />
             </div>
-            <p className="text-xs font-bold text-[#141414]">4.9 ratings</p>
+            <p className="text-xs font-bold text-[#141414]">4.1 ratings</p>
             <p className="text-[11px] text-[#787066] mb-6">
               Trusted by 1,000+ families &amp; enterprises
             </p>
 
             <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#141414] leading-[1.1]">
-              Ready to Plan
+              {isEvents ? "Ready to Plan" : "Ready to Build"}
               <span className="block font-serif italic font-normal mt-1">
-                Your Next Event?
+                {isEvents ? "Your Next Event?" : "Your Next Project?"}
               </span>
             </h2>
 
             <p className="mt-4 text-xs sm:text-sm text-[#5E574D] max-w-md mx-auto leading-relaxed">
-              Partner with Sunshine for seamless celebrations, corporate galas, and digital experiences from start to finish.
+              {isEvents
+                ? "Partner with Sunshine for seamless celebrations, corporate galas, catering, and photography from start to finish."
+                : "Partner with Sunshine for scalable web platforms, mobile apps, digital marketing, and brand experiences."}
             </p>
 
             <div className="mt-7 flex justify-center">
               <Link
-                to="/events"
+                to={isEvents ? "/events" : "/it"}
                 className="inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#0B0B0B] text-white text-xs sm:text-sm font-semibold hover:bg-[#242424] transition-colors shadow-lg"
               >
-                <span>Explore Our Events</span>
+                <span>{isEvents ? "Explore Our Events" : "Explore IT Services"}</span>
                 <span className="w-7 h-7 rounded-full bg-[#2A2A2A] flex items-center justify-center">
                   <ArrowRight className="w-3.5 h-3.5 text-white" />
                 </span>

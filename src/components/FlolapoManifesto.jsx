@@ -13,7 +13,7 @@ export default function FlolapoManifesto() {
         <div className="pt-2">
           <MagneticWrapper>
             <Link
-              to="/contact"
+              to="/events/contact"
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#C8A25D] hover:bg-[#DFB873] text-black font-semibold text-xs sm:text-sm uppercase tracking-wider rounded-full shadow-md transition-all duration-200 active:scale-95"
             >
               <span>Plan Your Celebration</span>

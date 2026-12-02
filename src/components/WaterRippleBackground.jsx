@@ -25,24 +25,38 @@ export default function WaterRippleBackground({
   className = "",
   style = {}
 }) {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [useStaticFallback, setUseStaticFallback] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(mediaQuery.matches);
-    
-    const handler = (e) => setPrefersReducedMotion(e.matches);
-    mediaQuery.addEventListener('change', handler);
-    return () => mediaQuery.removeEventListener('change', handler);
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const coarseQuery = window.matchMedia('(pointer: coarse)');
+    const updateFallback = () => {
+      setUseStaticFallback(motionQuery.matches || coarseQuery.matches || window.innerWidth < 768);
+    };
+    updateFallback();
+
+    motionQuery.addEventListener('change', updateFallback);
+    coarseQuery.addEventListener('change', updateFallback);
+    window.addEventListener('resize', updateFallback);
+    return () => {
+      motionQuery.removeEventListener('change', updateFallback);
+      coarseQuery.removeEventListener('change', updateFallback);
+      window.removeEventListener('resize', updateFallback);
+    };
   }, []);
 
-  // Fallback to a static background image if reduced motion is preferred
-  if (prefersReducedMotion) {
+  if (useStaticFallback) {
     return (
-      <div 
-        className={`relative w-full h-full bg-cover bg-center ${className}`}
-        style={{ backgroundImage: `url(${imageUrl})`, ...style }}
+      <div
+        className={`relative w-full h-full overflow-hidden ${className}`}
+        style={style}
       >
+        <img
+          src={imageUrl}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          loading="eager"
+        />
         {children && children()}
       </div>
     );
@@ -50,13 +64,19 @@ export default function WaterRippleBackground({
 
   return (
     <div className={`relative w-full h-full overflow-hidden ${className}`} style={style}>
+      <img
+        src={imageUrl}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        loading="eager"
+      />
       <WaterWave
         imageUrl={imageUrl}
         dropRadius={dropRadius}
         perturbance={perturbance}
         resolution={resolution}
         interactive={interactive}
-        style={{ width: '100%', height: '100%', backgroundSize: 'cover', backgroundPosition: 'center' }}
+        style={{ position: 'relative', width: '100%', height: '100%', backgroundSize: 'cover', backgroundPosition: 'center' }}
       >
         {(methods) => (
           <div className="absolute inset-0 pointer-events-none">

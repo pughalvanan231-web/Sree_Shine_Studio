@@ -118,7 +118,7 @@ export default function ServiceTemplatePage({ divisionSlug }) {
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <Link
-                  to="/contact"
+                  to={theme === "dark" ? "/events/contact" : "/contact"}
                   className="inline-flex items-center gap-2 px-6 py-3 border border-gray-300 text-[#111827] hover:border-[#C8A25D] rounded-md text-xs font-bold uppercase tracking-wider transition-colors"
                 >
                   <span>Contact Team</span>

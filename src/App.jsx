@@ -48,6 +48,7 @@ export default function App() {
             <Route path="work" element={<WorkPage />} />
             <Route path="work/:slug" element={<ProjectDetailPage />} />
             <Route path="work-category/:slug" element={<WorkCategoryPage />} />
+            <Route path="events/contact" element={<ContactPage division="events" />} />
           </Route>
 
           {/* WORLD 2: IT & Digital Services (Isolated Light Corporate Experience) */}

@@ -7,7 +7,7 @@ const EVENT_NAV_LINKS = [
   { name: "Home", path: "/events" },
   { name: "Services", path: "/corporate-events" },
   { name: "Gallery", path: "/work" },
-  { name: "Contact", path: "/contact" },
+  { name: "Contact", path: "/events/contact" },
 ];
 
 export default function EventsNavbar() {
@@ -66,7 +66,7 @@ export default function EventsNavbar() {
               Switch Division
             </Link>
             <Link
-              to="/contact"
+              to="/events/contact"
               className="px-5 py-2.5 bg-[#C8A25D] text-black hover:bg-[#DFB873] rounded-full text-xs font-semibold tracking-wider uppercase transition-colors"
             >
               Reach Out
@@ -106,7 +106,7 @@ export default function EventsNavbar() {
               Switch Division
             </Link>
             <Link
-              to="/contact"
+              to="/events/contact"
               onClick={() => setMenuOpen(false)}
               className="mt-2 py-3.5 bg-[#C8A25D] text-black rounded-full text-center text-xs font-bold uppercase tracking-wider"
             >
