@@ -593,7 +593,7 @@ export default function ContactPage() {
                 />
               ))}
             </div>
-            <p className="text-xs font-bold text-[#141414]">4.9 ratings</p>
+            <p className="text-xs font-bold text-[#141414]">4.1 ratings</p>
             <p className="text-[11px] text-[#787066] mb-6">
               Trusted by 1,000+ families &amp; enterprises
             </p>
