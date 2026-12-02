@@ -103,6 +103,17 @@ export default function Footer() {
                 >
                   {COMPANY_PROFILE.contact.phone}
                 </a>
+                {COMPANY_PROFILE.contact.secondaryPhone && (
+                  <>
+                    {" / "}
+                    <a
+                      href={`tel:${COMPANY_PROFILE.contact.secondaryPhone.replace(/\s+/g, "")}`}
+                      className="hover:text-white transition-colors"
+                    >
+                      {COMPANY_PROFILE.contact.secondaryPhone}
+                    </a>
+                  </>
+                )}
               </li>
               <li>
                 <span className="text-white font-medium">Email:</span>{" "}

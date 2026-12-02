@@ -43,12 +43,20 @@ export default function FlolapoContactBoxes() {
             </div>
             <div>
               <span className="text-[11px] uppercase tracking-wider text-[#6B7280] block mb-1">Direct Line</span>
-              <a
-                href={`tel:${STUDIO_INFO.contact.phone}`}
-                className="font-heading text-base sm:text-lg font-semibold text-[#ECE5D8] hover:text-[#C8A25D] transition-colors"
-              >
-                +91 93602 74030
-              </a>
+              <div className="flex flex-col gap-1">
+                <a
+                  href={`tel:${STUDIO_INFO.contact.phone}`}
+                  className="font-heading text-base sm:text-lg font-semibold text-[#ECE5D8] hover:text-[#C8A25D] transition-colors"
+                >
+                  +91 93602 74030
+                </a>
+                <a
+                  href={`tel:${STUDIO_INFO.contact.secondaryPhone}`}
+                  className="font-heading text-base sm:text-lg font-semibold text-[#ECE5D8] hover:text-[#C8A25D] transition-colors"
+                >
+                  +91 95247 80695
+                </a>
+              </div>
             </div>
           </div>
 

@@ -285,12 +285,22 @@ export default function ContactPage({ division = "it" }) {
                   <p className="mt-1.5 text-xs text-[#6B6359] leading-relaxed">
                     Call us {COMPANY_PROFILE.contact.hours}.
                   </p>
-                  <a
-                    href={`tel:${COMPANY_PROFILE.contact.phone.replace(/\s+/g, "")}`}
-                    className="mt-2 inline-block text-xs sm:text-sm font-semibold text-[#141414] hover:text-[#9C7741] transition-colors"
-                  >
-                    {COMPANY_PROFILE.contact.phone}
-                  </a>
+                  <div className="mt-2 flex flex-col gap-1">
+                    <a
+                      href={`tel:${COMPANY_PROFILE.contact.phone.replace(/\s+/g, "")}`}
+                      className="inline-block text-xs sm:text-sm font-semibold text-[#141414] hover:text-[#9C7741] transition-colors"
+                    >
+                      {COMPANY_PROFILE.contact.phone}
+                    </a>
+                    {COMPANY_PROFILE.contact.secondaryPhone && (
+                      <a
+                        href={`tel:${COMPANY_PROFILE.contact.secondaryPhone.replace(/\s+/g, "")}`}
+                        className="inline-block text-xs sm:text-sm font-semibold text-[#141414] hover:text-[#9C7741] transition-colors"
+                      >
+                        {COMPANY_PROFILE.contact.secondaryPhone}
+                      </a>
+                    )}
+                  </div>
                 </div>
 
                 <div>

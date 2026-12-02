@@ -57,7 +57,7 @@ export const COMPANY_PROFILE = {
   contact: {
     address: "Coimbatore, Tirupur & Erode",
     phone: "+91 93602 74030",
-    secondaryPhone: "[PLACEHOLDER: Secondary Office Line]",
+    secondaryPhone: "+91 95247 80695",
     email: "sunshineeventscbe1@gmail.com",
     eventsEmail: "sunshineeventscbe1@gmail.com",
     website: "www.sunshinecorporate.in [PLACEHOLDER]",

@@ -20,6 +20,8 @@ export const STUDIO_INFO = {
     email: "sunshineeventscbe1@gmail.com",
     phone: "+919360274030",
     formattedPhone: "+91 93602 74030",
+    secondaryPhone: "+919524780695",
+    formattedSecondaryPhone: "+91 95247 80695",
     whatsapp: "+919360274030",
     hours: "24/7 (Monday – Sunday)",
   },
