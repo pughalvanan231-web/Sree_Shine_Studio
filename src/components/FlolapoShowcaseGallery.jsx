@@ -7,13 +7,14 @@ import DetailModal from "./DetailModal";
 import RingsImg from "../assets/images/Rings.jpg";
 import BabyShowerCoverImg from "../assets/images/baby-shower-cover.jpg";
 import PubertyCoverImg from "../assets/images/puberty-cover.jpg";
-import NamingCeremonyCoverImg from "../assets/images/naming-ceremony-cover.jpg";
+import NamingCeremonyMainImg from "../assets/images/naming-ceremony-main.jpg";
+import NamingCeremonySub1Img from "../assets/images/naming-ceremony-1.jpg";
+import NamingCeremonySub2Img from "../assets/images/naming-ceremony-2.jpg";
 import WeddingCoverImg from "../assets/images/wedding-cover.jpg";
 import ReceptionCoverImg from "../assets/images/reception-cover.jpg";
 import HousewarmingMainImg from "../assets/images/housewarming-main.jpg";
 import HousewarmingSub1Img from "../assets/images/housewarming-1.jpg";
 import HousewarmingSub2Img from "../assets/images/housewarming-2.jpg";
-import NamingCeremonyLeftImg from "../assets/images/naming-ceremony-left.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -120,9 +121,9 @@ const SHOWCASE_ITEMS = [
     date: "2026",
     bgGradient: "from-[#211a29] via-[#16111c] to-[#0e0a12]",
     accentBorder: "border-[#a78bfa]/25",
-    mainImage: NamingCeremonyCoverImg,
-    mainObjectClass: "object-contain bg-[#0e0a12]",
-    subImage1: NamingCeremonyLeftImg,
+    mainImage: NamingCeremonyMainImg,
+    subImage1: NamingCeremonySub1Img,
+    subImage2: NamingCeremonySub2Img,
     summary: "Memorable baby naming ceremonies centered around floral-draped cradles, soft pastel stage lighting, personalized name reveals, and warm family dining.",
     deliverables: [
       "Floral Cradle & Moon-Arch Stage Setup",
