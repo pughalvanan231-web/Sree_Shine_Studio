@@ -36,27 +36,15 @@ const SERVICE_CATEGORIES = [
   "A-to-Z Integrated Package (Multiple Divisions)",
 ];
 
-const BUDGET_RANGES = [
-  "Under ₹1,00,000",
-  "₹1,00,000 – ₹3,00,000",
-  "₹3,00,000 – ₹10,00,000",
-  "₹10,00,000+",
-  "To Be Discussed",
-];
-
 export default function ContactPage() {
   const [searchParams] = useSearchParams();
   const initialService = searchParams.get("service") || "";
 
   const [formData, setFormData] = useState({
     name: "",
-    company: "",
     email: "",
     phone: "",
     service: initialService,
-    budget: "",
-    eventDate: "",
-    guestCount: "",
     message: "",
     agree: false,
   });
@@ -113,13 +101,9 @@ export default function ContactPage() {
 
     const result = await submitInquiry({
       name: formData.name.trim(),
-      company: formData.company.trim(),
       email: formData.email.trim(),
       phone: formData.phone.trim(),
       service: formData.service,
-      budget: formData.budget,
-      eventDate: formData.eventDate.trim(),
-      guestCount: formData.guestCount.trim(),
       message: formData.message.trim(),
     });
 
@@ -127,13 +111,9 @@ export default function ContactPage() {
       setStatus("success");
       setFormData({
         name: "",
-        company: "",
         email: "",
         phone: "",
         service: initialService,
-        budget: "",
-        eventDate: "",
-        guestCount: "",
         message: "",
         agree: false,
       });
@@ -244,42 +224,22 @@ export default function ContactPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label
-                          htmlFor="name"
-                          className="block text-xs font-semibold text-[#141414] mb-1.5"
-                        >
-                          Full name *
-                        </label>
-                        <input
-                          id="name"
-                          name="name"
-                          type="text"
-                          value={formData.name}
-                          onChange={handleChange}
-                          placeholder="Your full name"
-                          className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="company"
-                          className="block text-xs font-semibold text-[#141414] mb-1.5"
-                        >
-                          Company / Organization
-                        </label>
-                        <input
-                          id="company"
-                          name="company"
-                          type="text"
-                          value={formData.company}
-                          onChange={handleChange}
-                          placeholder="Company or family name"
-                          className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
-                        />
-                      </div>
+                    <div>
+                      <label
+                        htmlFor="name"
+                        className="block text-xs font-semibold text-[#141414] mb-1.5"
+                      >
+                        Full name *
+                      </label>
+                      <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Your full name"
+                        className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
+                      />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -320,90 +280,27 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label
-                          htmlFor="service"
-                          className="block text-xs font-semibold text-[#141414] mb-1.5"
-                        >
-                          Service category *
-                        </label>
-                        <select
-                          id="service"
-                          name="service"
-                          value={formData.service}
-                          onChange={handleChange}
-                          className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
-                        >
-                          <option value="">Select a service...</option>
-                          {SERVICE_CATEGORIES.map((cat) => (
-                            <option key={cat} value={cat}>
-                              {cat}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="budget"
-                          className="block text-xs font-semibold text-[#141414] mb-1.5"
-                        >
-                          Estimated budget
-                        </label>
-                        <select
-                          id="budget"
-                          name="budget"
-                          value={formData.budget}
-                          onChange={handleChange}
-                          className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
-                        >
-                          <option value="">Select budget range...</option>
-                          {BUDGET_RANGES.map((range) => (
-                            <option key={range} value={range}>
-                              {range}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label
-                          htmlFor="eventDate"
-                          className="block text-xs font-semibold text-[#141414] mb-1.5"
-                        >
-                          Event date / Timeline
-                        </label>
-                        <input
-                          id="eventDate"
-                          name="eventDate"
-                          type="text"
-                          value={formData.eventDate}
-                          onChange={handleChange}
-                          placeholder="e.g. 15 Jan 2027 or Q1"
-                          className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="guestCount"
-                          className="block text-xs font-semibold text-[#141414] mb-1.5"
-                        >
-                          Estimated guest count
-                        </label>
-                        <input
-                          id="guestCount"
-                          name="guestCount"
-                          type="text"
-                          value={formData.guestCount}
-                          onChange={handleChange}
-                          placeholder="e.g. 300 guests (if applicable)"
-                          className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
-                        />
-                      </div>
+                    <div>
+                      <label
+                        htmlFor="service"
+                        className="block text-xs font-semibold text-[#141414] mb-1.5"
+                      >
+                        Service category *
+                      </label>
+                      <select
+                        id="service"
+                        name="service"
+                        value={formData.service}
+                        onChange={handleChange}
+                        className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
+                      >
+                        <option value="">Select a service...</option>
+                        {SERVICE_CATEGORIES.map((cat) => (
+                          <option key={cat} value={cat}>
+                            {cat}
+                          </option>
+                        ))}
+                      </select>
                     </div>
 
                     <div>
@@ -411,7 +308,7 @@ export default function ContactPage() {
                         htmlFor="message"
                         className="block text-xs font-semibold text-[#141414] mb-1.5"
                       >
-                        Project / Event brief *
+                        Project / brief talk *
                       </label>
                       <textarea
                         id="message"
@@ -419,7 +316,7 @@ export default function ContactPage() {
                         rows={4}
                         value={formData.message}
                         onChange={handleChange}
-                        placeholder="Share your venue, requirements, deliverables, or questions..."
+                        placeholder="Share your venue, requirements, or questions..."
                         className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors resize-none"
                       />
                     </div>
@@ -447,13 +344,9 @@ export default function ContactPage() {
                           <a
                             href={buildWhatsAppInquiryUrl({
                               name: formData.name.trim(),
-                              company: formData.company.trim(),
                               email: formData.email,
                               phone: formData.phone,
                               service: formData.service,
-                              budget: formData.budget,
-                              eventDate: formData.eventDate,
-                              guestCount: formData.guestCount,
                               message: formData.message,
                             })}
                             target="_blank"
