@@ -161,8 +161,8 @@ export const MEDIA_MANIFEST = {
       objectPosition: "center center",
     },
     productPhotography: {
-      src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80",
-      alt: "Studio product photography and commercial lighting setup",
+      src: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=80",
+      alt: "Professional commercial studio photography camera and lighting setup",
       objectPosition: "center center",
     },
     hrRecruitment: {

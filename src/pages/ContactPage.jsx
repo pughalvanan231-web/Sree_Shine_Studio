@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, MessageCircle, Clock } from "lucide-react";
 import SeoMeta from "../components/SeoMeta";
 import ContactForm from "../components/ContactForm";
 import FaqSection from "../components/FaqSection";
+import ScratchCard from "../components/ScratchCard";
 import { COMPANY_PROFILE } from "../content/company";
 import { DIVISION_META } from "../content/serviceCatalog";
 
@@ -118,6 +119,16 @@ export default function ContactPage() {
                     <span>Chat on WhatsApp</span>
                   </a>
                 )}
+              </div>
+
+              <div className="p-6 sm:p-7 rounded-2xl bg-[#F9FAFB] border border-gray-200 space-y-3">
+                <h2 className="text-lg font-bold text-[#111827]">
+                  Priority Consultation Card
+                </h2>
+                <p className="text-xs text-gray-600 leading-relaxed">
+                  Scratch below to reveal your priority discovery &amp; proposal code.
+                </p>
+                <ScratchCard />
               </div>
 
               <div className="p-6 sm:p-7 rounded-2xl bg-[#F9FAFB] border border-gray-200 space-y-4">
