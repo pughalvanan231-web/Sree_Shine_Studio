@@ -1,7 +1,12 @@
 /**
- * Procedural GLSL Shaders for GPU-accelerated Burn Carousel transitions.
- * Uses 2D Simplex Noise + FBM for organic, irregular paper/film burn edges,
- * heat distortion, multi-band flame colors, and charred carbon edges.
+ * Photorealistic GLSL Shaders for BurnCarousel.
+ * Implements domain-warped multi-octave FBM noise, localized burn-through holes,
+ * edge curling/heat distortion, and a 5-layer physical burn boundary:
+ *   1. White-hot ignition core
+ *   2. Golden-yellow flame
+ *   3. Deep orange flickering fire
+ *   4. Dark red heat & glowing embers
+ *   5. Charred black/brown ash edge
  */
 
 export const BURN_VERTEX_SHADER = /* glsl */ `
@@ -21,6 +26,7 @@ export const BURN_FRAGMENT_SHADER = /* glsl */ `
   uniform sampler2D uTexNext;
   uniform float uProgress;
   uniform float uTime;
+  uniform float uSeed;
   uniform vec2 uIgnition;
   uniform float uContainerAspect;
   uniform float uCurrentAspect;
@@ -64,12 +70,11 @@ export const BURN_FRAGMENT_SHADER = /* glsl */ `
     float val = 0.0;
     float amp = 0.5;
     float freq = 1.0;
-    // 4 octaves on desktop, 2 on mobile for optimal frame pacing
-    int octaves = uHighDetail > 0.5 ? 4 : 2;
-    for (int i = 0; i < 4; i++) {
+    int octaves = uHighDetail > 0.5 ? 5 : 3;
+    for (int i = 0; i < 5; i++) {
       if (i >= octaves) break;
       val += amp * snoise(p * freq);
-      freq *= 2.05;
+      freq *= 2.07;
       amp *= 0.5;
     }
     return val * 0.5 + 0.5;
@@ -90,7 +95,6 @@ export const BURN_FRAGMENT_SHADER = /* glsl */ `
     vec2 uvCurrent = getCoverUv(vUv, uCurrentAspect, uContainerAspect);
     vec2 uvNext = getCoverUv(vUv, uNextAspect, uContainerAspect);
 
-    // Idle state (no transition running)
     if (uProgress <= 0.0001) {
       gl_FragColor = texture2D(uTexCurrent, uvCurrent);
       return;
@@ -100,56 +104,76 @@ export const BURN_FRAGMENT_SHADER = /* glsl */ `
       return;
     }
 
-    // Aspect-corrected distance from ignition point
     vec2 aspectScale = vec2(uContainerAspect, 1.0);
-    float maxDist = length(max(uIgnition, 1.0 - uIgnition) * aspectScale) + 0.35;
-    float dist = length((vUv - uIgnition) * aspectScale) / maxDist;
+    vec2 p = (vUv - uIgnition) * aspectScale;
+    float maxDist = length(max(uIgnition, 1.0 - uIgnition) * aspectScale) + 0.45;
+    float dist = length(p) / maxDist;
 
-    // Animated organic FBM turbulence
-    vec2 noiseCoord = vUv * 4.5 + vec2(0.0, -uTime * 0.28);
-    float n1 = fbm(noiseCoord);
-    float n2 = fbm(vUv * 11.0 + vec2(uTime * 0.15, -uTime * 0.45));
-    float organicField = dist * 0.72 + (n1 * 0.34 + n2 * 0.12) - 0.18;
+    // Domain warping for branching flame tongues & nonuniform burn speed
+    vec2 seedOffset = vec2(uSeed * 13.7, uSeed * 7.3);
+    vec2 warp = vec2(
+      fbm(vUv * 3.2 + seedOffset + vec2(0.0, -uTime * 0.22)),
+      fbm(vUv * 3.2 + seedOffset + vec2(5.2, -uTime * 0.31))
+    ) - 0.5;
 
-    // Progress threshold expands past all organic peaks
-    float threshold = mix(-0.22, 1.18, uProgress);
-    float diff = organicField - threshold;
+    float macroNoise = fbm(vUv * 4.2 + warp * 1.15 + seedOffset);
+    float fineNoise = fbm(vUv * 15.0 + warp * 0.8 - vec2(0.0, uTime * 0.55));
+    float pinholeNoise = fbm(vUv * 9.5 + seedOffset * 1.7);
 
-    // Subtle heat-haze distortion just ahead of the burn front
-    float heatZone = smoothstep(0.14, 0.0, abs(diff));
-    vec2 heatOffset = vec2(
-      snoise(vUv * 18.0 + uTime * 3.5),
-      snoise(vUv * 18.0 - uTime * 2.8)
-    ) * 0.008 * heatZone;
+    // Combine distance with multi-scale warped noise + localized burn-through holes
+    float holeBias = smoothstep(0.35, 0.85, uProgress) * (1.0 - pinholeNoise) * 0.16;
+    float burnField = dist * 0.64 + macroNoise * 0.38 + fineNoise * 0.14 - holeBias - 0.16;
 
-    vec4 colCurrent = texture2D(uTexCurrent, clamp(uvCurrent + heatOffset, 0.0, 1.0));
+    // Progression threshold from immediate ignition spot (0%) to complete destruction (100%)
+    float threshold = mix(-0.02, 1.12, uProgress);
+    float diff = burnField - threshold;
+
+    // Subtle physical paper curling & heat-haze distortion near the flame edge
+    float edgeProximity = smoothstep(0.14, 0.0, abs(diff));
+    vec2 curlOffset = warp * 0.018 * smoothstep(0.11, 0.0, diff) * step(0.0, diff);
+    vec2 heatShimmer = vec2(
+      snoise(vUv * 24.0 + uTime * 4.5),
+      snoise(vUv * 24.0 - uTime * 3.8)
+    ) * 0.0055 * edgeProximity;
+
+    vec4 colCurrent = texture2D(uTexCurrent, clamp(uvCurrent + curlOffset + heatShimmer, 0.0, 1.0));
     vec4 colNext = texture2D(uTexNext, uvNext);
 
-    // Charred darkening on the intact paper right before the flame
-    float charBand = smoothstep(0.09, 0.02, diff);
-    float ashNoise = fbm(vUv * 26.0);
-    vec3 charredPaper = mix(colCurrent.rgb * 0.18, vec3(0.04, 0.03, 0.03), 0.75 + ashNoise * 0.25);
-    vec3 outgoing = mix(colCurrent.rgb, charredPaper, charBand * 0.92);
+    // LAYER 5: Charred black & dark brown paper edge with ash texture
+    float ashGrain = fbm(vUv * 34.0 + seedOffset);
+    float brownScorch = smoothstep(0.13, 0.055, diff);
+    float blackChar = smoothstep(0.068, 0.022, diff);
+    vec3 scorchedTint = mix(colCurrent.rgb, colCurrent.rgb * vec3(0.45, 0.26, 0.14), brownScorch * 0.85);
+    vec3 charColor = mix(vec3(0.07, 0.04, 0.02), vec3(0.015, 0.012, 0.012), ashGrain);
+    vec3 outgoing = mix(scorchedTint, charColor, blackChar * 0.96);
 
-    // Multi-band physical flame edge
-    float outerRed = smoothstep(0.055, 0.018, abs(diff - 0.015));
-    float midOrange = smoothstep(0.036, 0.006, abs(diff - 0.005));
-    float innerYellow = smoothstep(0.022, 0.0, abs(diff + 0.004));
-    float whiteCore = smoothstep(0.011, 0.0, abs(diff + 0.002));
+    // Subtle flicker multiplier for live fire variation
+    float flicker = 0.86 + 0.28 * snoise(vUv * 12.0 + vec2(uTime * 6.0, -uTime * 8.0));
 
-    vec3 flameColor = vec3(0.0);
-    flameColor += vec3(0.75, 0.10, 0.02) * outerRed * 1.15;
-    flameColor += vec3(1.00, 0.42, 0.04) * midOrange * 1.45;
-    flameColor += vec3(1.00, 0.86, 0.25) * innerYellow * 1.65;
-    flameColor += vec3(1.00, 0.98, 0.90) * whiteCore * 1.85;
+    // LAYER 4: Deep red heat & glowing ember boundary
+    float redHeat = smoothstep(0.058, 0.016, abs(diff - 0.018));
+    // LAYER 3: Deep orange fire
+    float orangeFire = smoothstep(0.036, 0.006, abs(diff - 0.007));
+    // LAYER 2: Golden-yellow flame contour
+    float yellowFlame = smoothstep(0.020, 0.0, abs(diff + 0.002));
+    // LAYER 1: White-hot localized ignition core
+    float whiteCore = smoothstep(0.009, 0.0, abs(diff + 0.001)) * (0.75 + 0.45 * fineNoise);
 
-    // Progressive reveal of incoming image underneath
-    float revealMask = smoothstep(0.012, -0.018, diff);
+    vec3 flame = vec3(0.0);
+    flame += vec3(0.68, 0.07, 0.01) * redHeat * 1.2;
+    flame += vec3(1.00, 0.38, 0.02) * orangeFire * 1.55 * flicker;
+    flame += vec3(1.00, 0.84, 0.20) * yellowFlame * 1.75 * flicker;
+    flame += vec3(1.00, 0.98, 0.92) * whiteCore * 2.0;
+
+    // Scattered micro-sparks embedded in the char & red heat band
+    float sparkMask = step(0.87, snoise(vUv * 55.0 + vec2(uTime * 4.2, -uTime * 6.5)));
+    float sparkZone = smoothstep(0.09, 0.01, abs(diff - 0.02));
+    flame += vec3(1.0, 0.72, 0.22) * sparkMask * sparkZone * 1.6;
+
+    // Progressive reveal of the incoming image underneath
+    float revealMask = smoothstep(0.008, -0.018, diff);
     vec3 blended = mix(outgoing, colNext.rgb, revealMask);
-
-    // Add luminous flame & ember glow over the seam
-    float emberSpark = step(0.84, snoise(vUv * 42.0 + uTime * 5.0)) * smoothstep(0.08, 0.0, abs(diff));
-    blended += flameColor + vec3(1.0, 0.65, 0.15) * emberSpark * 1.4;
+    blended += flame;
 
     gl_FragColor = vec4(clamp(blended, 0.0, 1.0), 1.0);
   }

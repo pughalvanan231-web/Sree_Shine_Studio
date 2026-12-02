@@ -16,8 +16,8 @@ function normalizeImages(images = []) {
 export default function BurnCarousel({
   images = [],
   autoPlay = true,
-  interval = 4500,
-  transitionDuration = 1650,
+  interval = 4800,
+  transitionDuration = 2400,
   pauseOnHover = true,
   showControls = true,
   showIndicators = true,
@@ -132,6 +132,7 @@ export default function BurnCarousel({
         uTexNext: { value: null },
         uProgress: { value: 0 },
         uTime: { value: 0 },
+        uSeed: { value: 1.0 },
         uIgnition: { value: new THREE.Vector2(defaultIgnition.x, defaultIgnition.y) },
         uContainerAspect: { value: width / height },
         uCurrentAspect: { value: width / height },
@@ -143,7 +144,7 @@ export default function BurnCarousel({
     const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
 
-    const particles = new BurnParticles(isMobile ? 65 : 140);
+    const particles = new BurnParticles(isMobile ? 95 : 220);
     scene.add(particles.points);
 
     threeRef.current.renderer = renderer;
@@ -166,6 +167,9 @@ export default function BurnCarousel({
         material.uniforms.uCurrentAspect.value = imgAspect;
         material.uniforms.uNextAspect.value = imgAspect;
         setIsLoaded(true);
+        if (slides.length > 1) {
+          loadTexture(slides[1].src).catch(() => {});
+        }
       })
       .catch(() => {
         if (!disposed) setIsWebGLReady(false);
@@ -202,7 +206,12 @@ export default function BurnCarousel({
             : 1 - Math.pow(-2 * rawProgress + 2, 2) / 2;
 
         material.uniforms.uProgress.value = eased;
-        particles.update(dt, eased, material.uniforms.uIgnition.value);
+        particles.update(
+          dt,
+          eased,
+          material.uniforms.uIgnition.value,
+          material.uniforms.uSeed.value
+        );
 
         if (rawProgress >= 1) {
           isTransitioningRef.current = false;
@@ -216,6 +225,9 @@ export default function BurnCarousel({
           setCurrentIndex(nextIdx);
           onImageChange?.(nextIdx);
           onTransitionComplete?.(nextIdx);
+          if (total > 1) {
+            loadTexture(slides[(nextIdx + 1) % total].src).catch(() => {});
+          }
         }
       }
 
@@ -294,6 +306,7 @@ export default function BurnCarousel({
         material.uniforms.uTexNext.value = nextTex;
         material.uniforms.uNextAspect.value = nextAspect;
         material.uniforms.uIgnition.value.set(ignitionPoint.x, ignitionPoint.y);
+        material.uniforms.uSeed.value = Math.random() * 10 + 0.5;
         material.uniforms.uProgress.value = 0;
         particles?.reset();
 
