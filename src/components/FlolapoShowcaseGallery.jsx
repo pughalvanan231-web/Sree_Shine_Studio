@@ -12,6 +12,7 @@ import NamingCeremonySub1Img from "../assets/images/naming-ceremony-1.jpg";
 import NamingCeremonySub2Img from "../assets/images/naming-ceremony-2.jpg";
 import WeddingCoverImg from "../assets/images/wedding-cover.jpg";
 import ReceptionCoverImg from "../assets/images/reception-cover.jpg";
+import ReceptionLeftImg from "../assets/images/reception-left.jpg";
 import HousewarmingMainImg from "../assets/images/housewarming-main.jpg";
 import HousewarmingSub1Img from "../assets/images/housewarming-1.jpg";
 import HousewarmingSub2Img from "../assets/images/housewarming-2.jpg";
@@ -47,7 +48,7 @@ const SHOWCASE_ITEMS = [
     bgGradient: "from-[#221926] via-[#17111a] to-[#0e0a10]",
     accentBorder: "border-[#e879f9]/25",
     mainImage: ReceptionCoverImg,
-    subImage1: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=600&q=80",
+    subImage1: ReceptionLeftImg,
     subImage2: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=600&q=80",
     summary: "Glamorous wedding reception evenings featuring red-carpet welcome tunnels, illuminated couple stages, live music, and multi-cuisine banquet dining.",
     deliverables: [
