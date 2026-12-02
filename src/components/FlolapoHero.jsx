@@ -173,7 +173,7 @@ export default function FlolapoHero() {
               to="/corporate-events"
               className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-black/40 hover:bg-black text-white text-xs uppercase tracking-wider font-semibold transition-all border border-white/20 pointer-events-auto"
             >
-              <span>Explore Events</span>
+              <span>Explore Events </span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </MagneticWrapper>
