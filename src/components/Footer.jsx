@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
-import LogoImage from "../assets/images/Logo.png";
+import LogoImage from "../assets/images/it-logo.png";
 import { COMPANY_PROFILE } from "../content/company";
 import { FOOTER_COLUMNS } from "../content/navigation";
 
