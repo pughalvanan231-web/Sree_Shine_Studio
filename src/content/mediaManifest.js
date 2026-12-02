@@ -1,3 +1,5 @@
+import OfficeCelebrationHookImg from "../assets/images/office-celebration-1.jpg";
+
 /**
  * Centralized Media & Image Manifest
  * Topic-matched photography for homepage, division overviews, and individual service pages.
@@ -57,8 +59,8 @@ export const MEDIA_MANIFEST = {
       objectPosition: "center center",
     },
     festive: {
-      src: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80",
-      alt: "Warm festive celebration lights and decorative event ambiance",
+      src: OfficeCelebrationHookImg,
+      alt: "Office ceiling festive hanging garlands and lantern decorations",
       objectPosition: "center center",
     },
     festiveDiwali: {
