@@ -1,4 +1,9 @@
 import OfficeCelebrationHookImg from "../assets/images/office-celebration-1.jpg";
+import WebDevLocalImg from "../assets/images/download (3).jpg";
+import VideoEditingLocalImg from "../assets/images/Editing 💻.jpg";
+import AppDevLocalImg from "../assets/images/Phantom.jpg";
+import DigitalMarketingLocalImg from "../assets/images/Premium Creative Agency Website Mockup _ Modern UI Presentation by Omnix Studio.jpg";
+import ProductPhotoLocalImg from "../assets/images/Top 5 Slideshow Video Creators for Stunning Visuals.jpg";
 
 /**
  * Centralized Media & Image Manifest
@@ -103,8 +108,8 @@ export const MEDIA_MANIFEST = {
   },
   itDigital: {
     webDevelopment: {
-      src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
-      alt: "Modern enterprise web application analytics interface on laptop",
+      src: WebDevLocalImg,
+      alt: "Modern enterprise web application interface and architecture",
       objectPosition: "center center",
     },
     codeEngineering: {
@@ -113,8 +118,8 @@ export const MEDIA_MANIFEST = {
       objectPosition: "center center",
     },
     mobileApps: {
-      src: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
-      alt: "Mobile application interface on smartphone",
+      src: AppDevLocalImg,
+      alt: "Mobile application development and interactive app showcase",
       objectPosition: "center center",
     },
     ecommerce: {
@@ -133,8 +138,8 @@ export const MEDIA_MANIFEST = {
       objectPosition: "center center",
     },
     digitalMarketing: {
-      src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-      alt: "Digital marketing performance dashboard and growth metrics",
+      src: DigitalMarketingLocalImg,
+      alt: "Digital marketing campaign presentation and creative UI mockup",
       objectPosition: "center center",
     },
     seo: {
@@ -178,13 +183,13 @@ export const MEDIA_MANIFEST = {
       objectPosition: "center center",
     },
     videoProduction: {
-      src: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1200&q=80",
+      src: VideoEditingLocalImg,
       alt: "Video editing timeline and promotional film production workspace",
       objectPosition: "center center",
     },
     productPhotography: {
-      src: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=1200&q=80",
-      alt: "Professional commercial studio photography camera and lighting setup",
+      src: ProductPhotoLocalImg,
+      alt: "Professional commercial product photography and visual showcase",
       objectPosition: "center center",
     },
     hrRecruitment: {
