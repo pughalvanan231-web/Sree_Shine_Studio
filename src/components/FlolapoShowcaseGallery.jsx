@@ -10,6 +10,190 @@ gsap.registerPlugin(ScrollTrigger);
 
 const SHOWCASE_ITEMS = [
   {
+    id: "wedding",
+    title: "WEDDING",
+    subtitle: "MANDAP ARCHITECTURE & TRADITIONAL CEREMONIES",
+    category: "Wedding",
+    date: "2026",
+    bgGradient: "from-[#261b16] via-[#1a120e] to-[#100b08]",
+    accentBorder: "border-[#C8A25D]/35",
+    mainImage: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
+    subImage1: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
+    subImage2: RingsImg,
+    summary: "Bespoke traditional and contemporary wedding planning with grand floral mandaps, ceremonial acoustics, guest hospitality, and authentic wedding feasts.",
+    deliverables: [
+      "Custom Floral Mandap & Muhurtham Stage",
+      "Bridal Entry & Ceremonial Lighting",
+      "Guest Hospitality & Seating Coordination",
+      "Traditional Banana-Leaf Wedding Sadhya"
+    ]
+  },
+  {
+    id: "reception",
+    title: "RECEPTION",
+    subtitle: "GRAND GALA STAGES & EVENING HOSPITALITY",
+    category: "Reception",
+    date: "2026",
+    bgGradient: "from-[#221926] via-[#17111a] to-[#0e0a10]",
+    accentBorder: "border-[#e879f9]/25",
+    mainImage: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
+    subImage1: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=600&q=80",
+    subImage2: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=600&q=80",
+    summary: "Glamorous wedding reception evenings featuring red-carpet welcome tunnels, illuminated couple stages, live music, and multi-cuisine banquet dining.",
+    deliverables: [
+      "Grand Couple Stage & Floral Chandeliers",
+      "Live Band, DJ & LED Backdrop Production",
+      "VIP Lounge & Photo Booth Experiences",
+      "Multi-Cuisine Gala Buffet & Live Counters"
+    ]
+  },
+  {
+    id: "destination-wedding",
+    title: "DESTINATION WEDDING",
+    subtitle: "PLANNER, MANDAP & ROYAL HOSPITALITY",
+    category: "Destination Wedding",
+    date: "2026",
+    bgGradient: "from-[#251f14] via-[#19150d] to-[#100d08]",
+    accentBorder: "border-[#C8A25D]/30",
+    mainImage: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+    subImage1: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
+    subImage2: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80",
+    summary: "Complete destination wedding planning—from venue scouting, mandap architecture, and Sangeet nights to guest travel and multi-day traditional feasts.",
+    deliverables: [
+      "Resort & Heritage Venue Management",
+      "Custom Mandap, Haldi & Sangeet Decor",
+      "Guest Concierge, Travel & Stay Logistics",
+      "Traditional Sadhya & Royal Banquet Dining"
+    ]
+  },
+  {
+    id: "engagement",
+    title: "ENGAGEMENT",
+    subtitle: "RING CEREMONIES & FLORAL STAGES",
+    category: "Engagement",
+    date: "2026",
+    bgGradient: "from-[#261a1d] via-[#1a1113] to-[#100a0b]",
+    accentBorder: "border-[#f43f5e]/25",
+    mainImage: RingsImg,
+    subImage1: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
+    subImage2: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
+    summary: "Intimate and grand engagement ceremonies featuring custom floral backdrops, ring-exchange staging, ambient lighting, and guest hospitality.",
+    deliverables: [
+      "Floral Stage & Ring-Exchange Backdrop",
+      "Warm Ambient Lighting & Walkway Decor",
+      "Welcome Refreshments & Buffet Catering",
+      "Guest Seating & Photography Coordination"
+    ]
+  },
+  {
+    id: "baby-shower",
+    title: "BABY SHOWER",
+    subtitle: "SEEMANTHAM & FLORAL CELEBRATIONS",
+    category: "Baby Shower",
+    date: "2026",
+    bgGradient: "from-[#182226] via-[#10171a] to-[#0a0e10]",
+    accentBorder: "border-[#38bdf8]/25",
+    mainImage: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
+    subImage1: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80",
+    summary: "Warm Seemantham and baby shower celebrations styled with pastel floral arches, themed photo corners, interactive family games, and curated treats.",
+    deliverables: [
+      "Pastel Floral & Swing Stage Backdrop",
+      "Custom Welcome Signage & Photo Booth",
+      "Interactive Family Games & Hosting",
+      "Traditional Sweets, Snacks & Lunch Service"
+    ]
+  },
+  {
+    id: "naming-ceremony",
+    title: "NAMING CEREMONY",
+    subtitle: "NAMAKARANAM CRADLE & STAGE STYLING",
+    category: "Naming Ceremony",
+    date: "2026",
+    bgGradient: "from-[#211a29] via-[#16111c] to-[#0e0a12]",
+    accentBorder: "border-[#a78bfa]/25",
+    mainImage: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1200&q=80",
+    subImage1: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80",
+    summary: "Memorable baby naming ceremonies centered around floral-draped cradles, soft pastel stage lighting, personalized name reveals, and warm family dining.",
+    deliverables: [
+      "Floral Cradle & Moon-Arch Stage Setup",
+      "Personalized Baby Name Reveal Backdrop",
+      "Gentle Ambient Lighting & Sound",
+      "Curated Family Buffet & Return Gift Desk"
+    ]
+  },
+  {
+    id: "puberty-function",
+    title: "PUBERTY FUNCTION",
+    subtitle: "TRADITIONAL CEREMONIES & STAGE DECOR",
+    category: "Puberty Function",
+    date: "2026",
+    bgGradient: "from-[#261822] via-[#1a1017] to-[#100a0e]",
+    accentBorder: "border-[#ec4899]/25",
+    mainImage: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
+    subImage1: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80",
+    summary: "Graceful traditional puberty ceremony planning with heritage floral mandaps, ceremonial seating, Nadaswaram acoustics, and authentic banana-leaf dining.",
+    deliverables: [
+      "Traditional Lotus & Garland Stage Decor",
+      "Ceremonial Seating & Pooja Arrangements",
+      "Live Traditional Music & Welcome Arch",
+      "Authentic Banana-Leaf Virundhu Catering"
+    ]
+  },
+  {
+    id: "birthday-celebrations",
+    title: "BIRTHDAY CELEBRATIONS",
+    subtitle: "THEMED BACKDROPS, BALLOONS & FUN",
+    category: "Birthday Celebrations",
+    date: "2026",
+    bgGradient: "from-[#161e29] via-[#0f141c] to-[#090c11]",
+    accentBorder: "border-[#60a5fa]/25",
+    mainImage: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80",
+    subImage1: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80",
+    summary: "Vibrant milestone and kids' birthday parties featuring bespoke 3D backdrops, organic balloon garlands, marquee lights, magicians, and live food stations.",
+    deliverables: [
+      "Custom Theme Arch & Marquee Number Lights",
+      "Organic Balloon Installations & Cake Table",
+      "MC, Games, Magic Show & Mascot Acts",
+      "Kids-Friendly & Family Buffet Counters"
+    ]
+  },
+  {
+    id: "anniversary-celebration",
+    title: "ANNIVERSARY CELEBRATION",
+    subtitle: "MILESTONE DINNERS & ROMANTIC SETUPS",
+    category: "Anniversary Celebration",
+    date: "2026",
+    bgGradient: "from-[#262015] via-[#1a160e] to-[#100d08]",
+    accentBorder: "border-[#facc15]/25",
+    mainImage: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80",
+    subImage1: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80",
+    summary: "Elegant silver, golden, and milestone anniversary celebrations featuring neon script signage, marquee numbers, live acoustic music, and candlelit gala dining.",
+    deliverables: [
+      "Neon Script & Marquee Milestone Backdrop",
+      "Gold & White Balloon Ring Installations",
+      "Live Acoustic Music & Toast Hosting",
+      "Multi-Course Candlelit Gala Catering"
+    ]
+  },
+  {
+    id: "house-warming",
+    title: "HOUSE WARMING FUNCTIONS",
+    subtitle: "GRIHA PRAVESHAM DECOR & FEASTS",
+    category: "House Warming Functions",
+    date: "2026",
+    bgGradient: "from-[#1a241b] via-[#111812] to-[#0a0f0b]",
+    accentBorder: "border-[#4ade80]/25",
+    mainImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+    subImage1: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=600&q=80",
+    summary: "Auspicious Griha Pravesham arrangements with fresh mango-leaf torans, marigold facade garlands, shamiana seating, and traditional breakfast & lunch service.",
+    deliverables: [
+      "Fresh Flower & Mango-Leaf Entrance Decor",
+      "Outdoor Shamiana, Seating & Cooling Fans",
+      "Traditional Morning Tiffin & Coffee Counters",
+      "Festive Banana-Leaf Lunch Hospitality"
+    ]
+  },
+  {
     id: "conferences",
     title: "CONFERENCES",
     subtitle: "SEMINARS, SUMMITS & DEALER MEETS",
@@ -118,152 +302,6 @@ const SHOWCASE_ITEMS = [
       "Live Chaat, Dosa, Grill & Dessert Counters",
       "Welcome Drinks & Executive Coffee Breaks",
       "Gala Dinners & Uniformed Service Staff"
-    ]
-  },
-  {
-    id: "engagement",
-    title: "ENGAGEMENT",
-    subtitle: "RING CEREMONIES & FLORAL STAGES",
-    category: "Engagement",
-    date: "2026",
-    bgGradient: "from-[#261a1d] via-[#1a1113] to-[#100a0b]",
-    accentBorder: "border-[#f43f5e]/25",
-    mainImage: RingsImg,
-    subImage1: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
-    subImage2: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
-    summary: "Intimate and grand engagement ceremonies featuring custom floral backdrops, ring-exchange staging, ambient lighting, and guest hospitality.",
-    deliverables: [
-      "Floral Stage & Ring-Exchange Backdrop",
-      "Warm Ambient Lighting & Walkway Decor",
-      "Welcome Refreshments & Buffet Catering",
-      "Guest Seating & Photography Coordination"
-    ]
-  },
-  {
-    id: "destination-wedding",
-    title: "DESTINATION WEDDING",
-    subtitle: "PLANNER, MANDAP & ROYAL HOSPITALITY",
-    category: "Destination Wedding Planner",
-    date: "2026",
-    bgGradient: "from-[#251f14] via-[#19150d] to-[#100d08]",
-    accentBorder: "border-[#C8A25D]/30",
-    mainImage: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
-    subImage1: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
-    subImage2: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80",
-    summary: "Complete destination wedding planning—from venue scouting, mandap architecture, and Sangeet nights to guest travel and multi-day traditional feasts.",
-    deliverables: [
-      "Resort & Heritage Venue Management",
-      "Custom Mandap, Haldi & Sangeet Decor",
-      "Guest Concierge, Travel & Stay Logistics",
-      "Traditional Sadhya & Royal Banquet Dining"
-    ]
-  },
-  {
-    id: "puberty-function",
-    title: "PUBERTY FUNCTION",
-    subtitle: "TRADITIONAL CEREMONIES & STAGE DECOR",
-    category: "Puberty Function",
-    date: "2026",
-    bgGradient: "from-[#261822] via-[#1a1017] to-[#100a0e]",
-    accentBorder: "border-[#ec4899]/25",
-    mainImage: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
-    subImage1: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80",
-    summary: "Graceful traditional puberty ceremony planning with heritage floral mandaps, ceremonial seating, Nadaswaram acoustics, and authentic banana-leaf dining.",
-    deliverables: [
-      "Traditional Lotus & Garland Stage Decor",
-      "Ceremonial Seating & Pooja Arrangements",
-      "Live Traditional Music & Welcome Arch",
-      "Authentic Banana-Leaf Virundhu Catering"
-    ]
-  },
-  {
-    id: "baby-shower",
-    title: "BABY SHOWER",
-    subtitle: "SEEMANTHAM & FLORAL CELEBRATIONS",
-    category: "Baby Shower Function",
-    date: "2026",
-    bgGradient: "from-[#182226] via-[#10171a] to-[#0a0e10]",
-    accentBorder: "border-[#38bdf8]/25",
-    mainImage: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
-    subImage1: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80",
-    summary: "Warm Seemantham and baby shower celebrations styled with pastel floral arches, themed photo corners, interactive family games, and curated treats.",
-    deliverables: [
-      "Pastel Floral & Swing Stage Backdrop",
-      "Custom Welcome Signage & Photo Booth",
-      "Interactive Family Games & Hosting",
-      "Traditional Sweets, Snacks & Lunch Service"
-    ]
-  },
-  {
-    id: "birthday-party",
-    title: "BIRTHDAY PARTY",
-    subtitle: "THEMED BACKDROPS, BALLOONS & FUN",
-    category: "Birthday Party",
-    date: "2026",
-    bgGradient: "from-[#161e29] via-[#0f141c] to-[#090c11]",
-    accentBorder: "border-[#60a5fa]/25",
-    mainImage: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80",
-    subImage1: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80",
-    summary: "Vibrant milestone and kids' birthday parties featuring bespoke 3D backdrops, organic balloon garlands, marquee lights, magicians, and live food stations.",
-    deliverables: [
-      "Custom Theme Arch & Marquee Number Lights",
-      "Organic Balloon Installations & Cake Table",
-      "MC, Games, Magic Show & Mascot Acts",
-      "Kids-Friendly & Family Buffet Counters"
-    ]
-  },
-  {
-    id: "housewarming",
-    title: "HOUSEWARMING",
-    subtitle: "GRIHA PRAVESHAM DECOR & FEASTS",
-    category: "Housewarming",
-    date: "2026",
-    bgGradient: "from-[#1a241b] via-[#111812] to-[#0a0f0b]",
-    accentBorder: "border-[#4ade80]/25",
-    mainImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-    subImage1: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=600&q=80",
-    summary: "Auspicious Griha Pravesham arrangements with fresh mango-leaf torans, marigold facade garlands, shamiana seating, and traditional breakfast & lunch service.",
-    deliverables: [
-      "Fresh Flower & Mango-Leaf Entrance Decor",
-      "Outdoor Shamiana, Seating & Cooling Fans",
-      "Traditional Morning Tiffin & Coffee Counters",
-      "Festive Banana-Leaf Lunch Hospitality"
-    ]
-  },
-  {
-    id: "baby-naming",
-    title: "BABY NAMING",
-    subtitle: "NAMAKARANAM CRADLE & STAGE STYLING",
-    category: "Baby Naming Ceremony",
-    date: "2026",
-    bgGradient: "from-[#211a29] via-[#16111c] to-[#0e0a12]",
-    accentBorder: "border-[#a78bfa]/25",
-    mainImage: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1200&q=80",
-    subImage1: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80",
-    summary: "Memorable baby naming ceremonies centered around floral-draped cradles, soft pastel stage lighting, personalized name reveals, and warm family dining.",
-    deliverables: [
-      "Floral Cradle & Moon-Arch Stage Setup",
-      "Personalized Baby Name Reveal Backdrop",
-      "Gentle Ambient Lighting & Sound",
-      "Curated Family Buffet & Return Gift Desk"
-    ]
-  },
-  {
-    id: "anniversary",
-    title: "ANNIVERSARY",
-    subtitle: "MILESTONE DINNERS & ROMANTIC SETUPS",
-    category: "Anniversary",
-    date: "2026",
-    bgGradient: "from-[#262015] via-[#1a160e] to-[#100d08]",
-    accentBorder: "border-[#facc15]/25",
-    mainImage: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80",
-    subImage1: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80",
-    summary: "Elegant silver, golden, and milestone anniversary celebrations featuring neon script signage, marquee numbers, live acoustic music, and candlelit gala dining.",
-    deliverables: [
-      "Neon Script & Marquee Milestone Backdrop",
-      "Gold & White Balloon Ring Installations",
-      "Live Acoustic Music & Toast Hosting",
-      "Multi-Course Candlelit Gala Catering"
     ]
   },
 ];
