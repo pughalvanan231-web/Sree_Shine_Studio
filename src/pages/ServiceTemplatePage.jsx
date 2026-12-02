@@ -14,7 +14,7 @@ import {
   buildWhatsAppInquiryUrl,
 } from "../utils/inquiryService";
 
-export default function ServiceTemplatePage({ divisionSlug }) {
+export default function ServiceTemplatePage({ divisionSlug, theme = "light" }) {
   const { serviceSlug } = useParams();
   const division = DIVISION_META[divisionSlug];
   const service = getServiceBySlug(divisionSlug, serviceSlug);
