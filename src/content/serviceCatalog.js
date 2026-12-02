@@ -778,7 +778,7 @@ export const SERVICE_CATALOG = [
     headline: "Technical & Content SEO That Earns Sustainable Organic Visibility",
     summary:
       "Data-driven on-page, technical, and local SEO structured to help corporate brands rank for high-intent regional and industry searches.",
-    heroImage: MEDIA_MANIFEST.itDigital.digitalMarketing,
+    heroImage: MEDIA_MANIFEST.itDigital.seo,
     gallery: [
       MEDIA_MANIFEST.itDigital.digitalMarketing,
       MEDIA_MANIFEST.itDigital.webDevelopment,
@@ -852,7 +852,7 @@ export const SERVICE_CATALOG = [
     headline: "Targeted Paid Campaigns Built for Qualified Inquiries",
     summary:
       "Performance-focused Google Search, Display, and Meta ad campaigns paired with dedicated landing pages to maximize return on ad spend.",
-    heroImage: MEDIA_MANIFEST.itDigital.digitalMarketing,
+    heroImage: MEDIA_MANIFEST.itDigital.paidAds,
     gallery: [
       MEDIA_MANIFEST.itDigital.digitalMarketing,
       MEDIA_MANIFEST.itDigital.socialMedia,
@@ -889,7 +889,7 @@ export const SERVICE_CATALOG = [
     headline: "Structured Digital Funnels for Enterprise & Industrial Buyers",
     summary:
       "Targeted B2B outreach, LinkedIn positioning, landing pages, and inquiry workflows designed to connect your sales team with decision-makers.",
-    heroImage: MEDIA_MANIFEST.itDigital.enterprisePortal,
+    heroImage: MEDIA_MANIFEST.itDigital.b2bLeadGen,
     gallery: [
       MEDIA_MANIFEST.itDigital.enterprisePortal,
       MEDIA_MANIFEST.itDigital.digitalMarketing,
@@ -1000,7 +1000,7 @@ export const SERVICE_CATALOG = [
     headline: "Cohesive Brand Identities Built for Long-Term Recognition",
     summary:
       "Logo systems, typography, color palettes, and brand guidelines that unify your digital platforms, corporate events, and retail spaces.",
-    heroImage: MEDIA_MANIFEST.itDigital.graphicBranding,
+    heroImage: MEDIA_MANIFEST.itDigital.corporateBranding,
     gallery: [
       MEDIA_MANIFEST.itDigital.graphicBranding,
       MEDIA_MANIFEST.itDigital.brochureDesign,
@@ -1338,7 +1338,7 @@ export const SERVICE_CATALOG = [
     headline: "Architectural Wayfinding & Storefront Signage Systems",
     summary:
       "Clean, legible indoor and outdoor signage—from illuminated fascia boards and lobby directories to retail wayfinding systems.",
-    heroImage: MEDIA_MANIFEST.visualMerchandising.windowDisplay,
+    heroImage: MEDIA_MANIFEST.visualMerchandising.signage,
     gallery: [
       MEDIA_MANIFEST.visualMerchandising.windowDisplay,
       MEDIA_MANIFEST.visualMerchandising.showroom,
@@ -1375,7 +1375,7 @@ export const SERVICE_CATALOG = [
     headline: "High-Impact Counter Displays, Standees & Checkout Branding",
     summary:
       "Strategic point-of-sale (POS) materials—countertop displays, promotional danglers, shelf talkers, and checkout branding that lift last-mile visibility.",
-    heroImage: MEDIA_MANIFEST.visualMerchandising.retailDisplay,
+    heroImage: MEDIA_MANIFEST.visualMerchandising.posBranding,
     gallery: [
       MEDIA_MANIFEST.visualMerchandising.retailDisplay,
       MEDIA_MANIFEST.itDigital.ecommerce,

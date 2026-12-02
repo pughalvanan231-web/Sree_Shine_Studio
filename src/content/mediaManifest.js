@@ -137,6 +137,21 @@ export const MEDIA_MANIFEST = {
       alt: "Digital marketing performance dashboard and growth metrics",
       objectPosition: "center center",
     },
+    seo: {
+      src: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=1200&q=80",
+      alt: "Search engine optimization strategy and keyword planning",
+      objectPosition: "center center",
+    },
+    paidAds: {
+      src: "https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1200&q=80",
+      alt: "Targeted Google and Meta digital advertising campaign analytics",
+      objectPosition: "center center",
+    },
+    b2bLeadGen: {
+      src: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
+      alt: "B2B lead generation and enterprise pipeline strategy session",
+      objectPosition: "center center",
+    },
     socialMedia: {
       src: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=80",
       alt: "Social media campaign management and digital engagement",
@@ -150,6 +165,11 @@ export const MEDIA_MANIFEST = {
     graphicBranding: {
       src: "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=1200&q=80",
       alt: "Corporate branding typography and identity design desk",
+      objectPosition: "center center",
+    },
+    corporateBranding: {
+      src: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=80",
+      alt: "Brand identity guidelines, color swatches, and typography system",
       objectPosition: "center center",
     },
     brochureDesign: {
@@ -192,6 +212,16 @@ export const MEDIA_MANIFEST = {
     showroom: {
       src: "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1200&q=80",
       alt: "Modern branded retail showroom interior and product display",
+      objectPosition: "center center",
+    },
+    signage: {
+      src: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
+      alt: "Illuminated commercial signage and storefront wayfinding",
+      objectPosition: "center center",
+    },
+    posBranding: {
+      src: "https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1200&q=80",
+      alt: "Point-of-sale retail counter branding and checkout display",
       objectPosition: "center center",
     },
   },

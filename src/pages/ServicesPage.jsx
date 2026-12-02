@@ -4,14 +4,18 @@ import SeoMeta from "../components/SeoMeta";
 import ResponsiveImage from "../components/ResponsiveImage";
 import { DIVISION_META, getServicesByDivision } from "../content/serviceCatalog";
 
+const IT_DIVISION_KEYS = ["it-services", "creative-digital", "visual-merchandising"];
+
 export default function ServicesPage() {
-  const divisions = Object.entries(DIVISION_META);
+  const divisions = Object.entries(DIVISION_META).filter(([slug]) =>
+    IT_DIVISION_KEYS.includes(slug)
+  );
 
   return (
     <>
       <SeoMeta
-        title="What We Do — Services"
-        description="Explore Sunshine Corporate's integrated services: Corporate Events, Catering & Hospitality, IT Development, Digital Marketing, and Visual Merchandising."
+        title="What We Do — IT & Digital Services"
+        description="Explore Sunshine IT Services: web & mobile app engineering, cloud portals, SEO, digital marketing, branding, and visual merchandising."
         canonicalPath="/our-services"
       />
 
@@ -22,10 +26,10 @@ export default function ServicesPage() {
               What We Do
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-[#111827]">
-              Our Corporate, Catering &amp; IT Services
+              Our IT, Digital &amp; Creative Services
             </h1>
             <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-              Five integrated divisions working together under one roof—from corporate event execution and catering to web/app engineering and visual merchandising.
+              Specialized technology, digital marketing, and visual merchandising divisions working together under one roof—from custom web and app engineering to brand growth.
             </p>
           </div>
         </section>
