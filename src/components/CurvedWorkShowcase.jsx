@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import SpiralFunnel from "./SpiralFunnel";
-import BurnCarousel from "./burn-carousel/BurnCarousel";
 
 export const PREVIOUS_WORK_PHOTOS = [
   "WhatsApp Image 2026-12-02 at 12.37.06 PM.jpeg",
@@ -98,21 +97,6 @@ export default function CurvedWorkShowcase({ theme = "light" }) {
           Explore 26 real snapshots from our previous event setups, stage productions, and client celebrations.
         </p>
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => setLightboxIndex(activeIndex)}
-            className={`inline-flex items-center gap-2.5 pl-5 pr-1.5 py-1.5 rounded-full border shadow-sm hover:border-[#C8A25D] text-xs font-bold transition-all cursor-pointer ${
-              isDark
-                ? "bg-[#121212] border-white/15 text-[#ECE5D8]"
-                : "bg-white border-gray-200 text-[#111827]"
-            }`}
-          >
-            <span>View Full Gallery ({total})</span>
-            <span className="w-7 h-7 rounded-full bg-[#C8A25D] text-black flex items-center justify-center">
-              <ArrowRight className="w-3.5 h-3.5" />
-            </span>
-          </button>
-
           <div
             className={`inline-flex items-center p-1 rounded-full border ${
               isDark
@@ -156,32 +140,11 @@ export default function CurvedWorkShowcase({ theme = "light" }) {
             >
               Spiral Funnel
             </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === "burn"}
-              onClick={() => setViewMode("burn")}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                viewMode === "burn"
-                  ? isDark
-                    ? "bg-[#C8A25D] text-black"
-                    : "bg-[#111827] text-white"
-                  : isDark
-                  ? "text-[#9CA3AF] hover:text-white"
-                  : "text-gray-600 hover:text-[#111827]"
-              }`}
-            >
-              Burn Carousel
-            </button>
           </div>
         </div>
       </div>
 
-      {viewMode === "burn" ? (
-        <div className="site-container max-w-4xl">
-          <BurnCarousel images={PREVIOUS_WORK_PHOTOS} showIndicators={false} />
-        </div>
-      ) : viewMode === "spiral" ? (
+      {viewMode === "spiral" ? (
         <SpiralFunnel
           items={PREVIOUS_WORK_PHOTOS}
           onSelect={(idx) => setLightboxIndex(idx)}
