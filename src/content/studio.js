@@ -21,7 +21,7 @@ export const STUDIO_INFO = {
     phone: "+919360274030",
     formattedPhone: "+91 93602 74030",
     whatsapp: "+919360274030",
-    hours: "Monday – Friday: 9:30 AM – 6:30 PM IST",
+    hours: "24/7 (Monday – Sunday)",
   },
   socials: [
     { name: "Instagram", url: "https://www.instagram.com/sunshine_events_a2z?avpt=MXdiZ3RoajVraDEyOQ==", handle: "@sunshine_events_a2z" },

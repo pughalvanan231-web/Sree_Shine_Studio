@@ -61,7 +61,7 @@ export const COMPANY_PROFILE = {
     email: "sunshineeventscbe1@gmail.com",
     eventsEmail: "sunshineeventscbe1@gmail.com",
     website: "www.sunshinecorporate.in [PLACEHOLDER]",
-    hours: "Monday – Saturday: 9:30 AM – 6:30 PM IST [PLACEHOLDER]",
+    hours: "24/7 (Monday – Sunday)",
   },
 
   socials: [
