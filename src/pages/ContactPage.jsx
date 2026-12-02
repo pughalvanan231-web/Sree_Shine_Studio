@@ -27,14 +27,36 @@ const ARC_CARDS = [
   { src: LaunchImg, alt: "Product Launch Event", angle: 64, yOffset: 155, xOffset: 450, rotate: 34 },
 ];
 
+const SERVICE_CATEGORIES = [
+  "Corporate Event Management (Conferences, Launches, Annual Day, Outings, Festive)",
+  "Catering & Hospitality (Multi-Cuisine, Buffet, Live Counters, Gala Dining)",
+  "Corporate IT Services (Web, Mobile App, E-Commerce, Enterprise Portals, Cloud)",
+  "Digital & Creative Services (SEO, Paid Ads, UI/UX, Branding, Brochures)",
+  "Visual Merchandising (Retail Displays, Exhibition Stalls, Signage, POS)",
+  "A-to-Z Integrated Package (Multiple Divisions)",
+];
+
+const BUDGET_RANGES = [
+  "Under ₹1,00,000",
+  "₹1,00,000 – ₹3,00,000",
+  "₹3,00,000 – ₹10,00,000",
+  "₹10,00,000+",
+  "To Be Discussed",
+];
+
 export default function ContactPage() {
   const [searchParams] = useSearchParams();
-  const initialService = searchParams.get("service") || "General Inquiry";
+  const initialService = searchParams.get("service") || "";
 
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
+    name: "",
+    company: "",
     email: "",
+    phone: "",
+    service: initialService,
+    budget: "",
+    eventDate: "",
+    guestCount: "",
     message: "",
     agree: false,
   });
@@ -61,16 +83,24 @@ export default function ContactPage() {
     e.preventDefault();
     if (status === "submitting") return;
 
-    if (!formData.firstName.trim() || !formData.lastName.trim()) {
-      setErrorMsg("Please enter your first and last name.");
+    if (!formData.name.trim()) {
+      setErrorMsg("Please enter your full name.");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       setErrorMsg("Please enter a valid email address.");
       return;
     }
-    if (formData.message.trim().length < 5) {
-      setErrorMsg("Please write a short message.");
+    if (!formData.phone.trim()) {
+      setErrorMsg("Please provide a phone or WhatsApp number.");
+      return;
+    }
+    if (!formData.service) {
+      setErrorMsg("Please select a service category.");
+      return;
+    }
+    if (!formData.message.trim()) {
+      setErrorMsg("Please share a brief summary of your event or project.");
       return;
     }
     if (!formData.agree) {
@@ -81,21 +111,29 @@ export default function ContactPage() {
     setStatus("submitting");
     setErrorMsg("");
 
-    const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`;
     const result = await submitInquiry({
-      name: fullName,
+      name: formData.name.trim(),
+      company: formData.company.trim(),
       email: formData.email.trim(),
-      phone: COMPANY_PROFILE.contact.phone,
-      service: initialService,
+      phone: formData.phone.trim(),
+      service: formData.service,
+      budget: formData.budget,
+      eventDate: formData.eventDate.trim(),
+      guestCount: formData.guestCount.trim(),
       message: formData.message.trim(),
     });
 
     if (result.ok) {
       setStatus("success");
       setFormData({
-        firstName: "",
-        lastName: "",
+        name: "",
+        company: "",
         email: "",
+        phone: "",
+        service: initialService,
+        budget: "",
+        eventDate: "",
+        guestCount: "",
         message: "",
         agree: false,
       });
@@ -209,57 +247,163 @@ export default function ContactPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label
-                          htmlFor="firstName"
+                          htmlFor="name"
                           className="block text-xs font-semibold text-[#141414] mb-1.5"
                         >
-                          First name *
+                          Full name *
                         </label>
                         <input
-                          id="firstName"
-                          name="firstName"
+                          id="name"
+                          name="name"
                           type="text"
-                          value={formData.firstName}
+                          value={formData.name}
                           onChange={handleChange}
-                          placeholder="Jane"
+                          placeholder="Your full name"
                           className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
                         />
                       </div>
 
                       <div>
                         <label
-                          htmlFor="lastName"
+                          htmlFor="company"
                           className="block text-xs font-semibold text-[#141414] mb-1.5"
                         >
-                          Last name *
+                          Company / Organization
                         </label>
                         <input
-                          id="lastName"
-                          name="lastName"
+                          id="company"
+                          name="company"
                           type="text"
-                          value={formData.lastName}
+                          value={formData.company}
                           onChange={handleChange}
-                          placeholder="Smith"
+                          placeholder="Company or family name"
                           className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
                         />
                       </div>
                     </div>
 
-                    <div>
-                      <label
-                        htmlFor="email"
-                        className="block text-xs font-semibold text-[#141414] mb-1.5"
-                      >
-                        Email *
-                      </label>
-                      <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="jane@email.com"
-                        className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
-                      />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label
+                          htmlFor="email"
+                          className="block text-xs font-semibold text-[#141414] mb-1.5"
+                        >
+                          Email *
+                        </label>
+                        <input
+                          id="email"
+                          name="email"
+                          type="email"
+                          value={formData.email}
+                          onChange={handleChange}
+                          placeholder="you@email.com"
+                          className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="phone"
+                          className="block text-xs font-semibold text-[#141414] mb-1.5"
+                        >
+                          Phone / WhatsApp *
+                        </label>
+                        <input
+                          id="phone"
+                          name="phone"
+                          type="tel"
+                          value={formData.phone}
+                          onChange={handleChange}
+                          placeholder="+91 98765 43210"
+                          className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label
+                          htmlFor="service"
+                          className="block text-xs font-semibold text-[#141414] mb-1.5"
+                        >
+                          Service category *
+                        </label>
+                        <select
+                          id="service"
+                          name="service"
+                          value={formData.service}
+                          onChange={handleChange}
+                          className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
+                        >
+                          <option value="">Select a service...</option>
+                          {SERVICE_CATEGORIES.map((cat) => (
+                            <option key={cat} value={cat}>
+                              {cat}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="budget"
+                          className="block text-xs font-semibold text-[#141414] mb-1.5"
+                        >
+                          Estimated budget
+                        </label>
+                        <select
+                          id="budget"
+                          name="budget"
+                          value={formData.budget}
+                          onChange={handleChange}
+                          className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
+                        >
+                          <option value="">Select budget range...</option>
+                          {BUDGET_RANGES.map((range) => (
+                            <option key={range} value={range}>
+                              {range}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label
+                          htmlFor="eventDate"
+                          className="block text-xs font-semibold text-[#141414] mb-1.5"
+                        >
+                          Event date / Timeline
+                        </label>
+                        <input
+                          id="eventDate"
+                          name="eventDate"
+                          type="text"
+                          value={formData.eventDate}
+                          onChange={handleChange}
+                          placeholder="e.g. 15 Jan 2027 or Q1"
+                          className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="guestCount"
+                          className="block text-xs font-semibold text-[#141414] mb-1.5"
+                        >
+                          Estimated guest count
+                        </label>
+                        <input
+                          id="guestCount"
+                          name="guestCount"
+                          type="text"
+                          value={formData.guestCount}
+                          onChange={handleChange}
+                          placeholder="e.g. 300 guests (if applicable)"
+                          className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
+                        />
+                      </div>
                     </div>
 
                     <div>
@@ -267,7 +411,7 @@ export default function ContactPage() {
                         htmlFor="message"
                         className="block text-xs font-semibold text-[#141414] mb-1.5"
                       >
-                        Message *
+                        Project / Event brief *
                       </label>
                       <textarea
                         id="message"
@@ -275,7 +419,7 @@ export default function ContactPage() {
                         rows={4}
                         value={formData.message}
                         onChange={handleChange}
-                        placeholder="Leave us a message..."
+                        placeholder="Share your venue, requirements, deliverables, or questions..."
                         className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors resize-none"
                       />
                     </div>
@@ -302,9 +446,14 @@ export default function ContactPage() {
                         {status === "error" && (
                           <a
                             href={buildWhatsAppInquiryUrl({
-                              name: `${formData.firstName} ${formData.lastName}`.trim(),
+                              name: formData.name.trim(),
+                              company: formData.company.trim(),
                               email: formData.email,
-                              service: initialService,
+                              phone: formData.phone,
+                              service: formData.service,
+                              budget: formData.budget,
+                              eventDate: formData.eventDate,
+                              guestCount: formData.guestCount,
                               message: formData.message,
                             })}
                             target="_blank"
