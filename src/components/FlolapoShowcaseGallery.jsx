@@ -13,6 +13,7 @@ import ReceptionCoverImg from "../assets/images/reception-cover.jpg";
 import HousewarmingMainImg from "../assets/images/housewarming-main.jpg";
 import HousewarmingSub1Img from "../assets/images/housewarming-1.jpg";
 import HousewarmingSub2Img from "../assets/images/housewarming-2.jpg";
+import NamingCeremonyLeftImg from "../assets/images/naming-ceremony-left.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -121,7 +122,7 @@ const SHOWCASE_ITEMS = [
     accentBorder: "border-[#a78bfa]/25",
     mainImage: NamingCeremonyCoverImg,
     mainObjectClass: "object-contain bg-[#0e0a12]",
-    subImage1: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80",
+    subImage1: NamingCeremonyLeftImg,
     summary: "Memorable baby naming ceremonies centered around floral-draped cradles, soft pastel stage lighting, personalized name reveals, and warm family dining.",
     deliverables: [
       "Floral Cradle & Moon-Arch Stage Setup",
