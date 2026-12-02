@@ -32,6 +32,20 @@ import DestinationWeddingSub1Img from "../assets/images/destination-wedding-1.jp
 import DestinationWeddingSub2Img from "../assets/images/destination-wedding-2.jpg";
 import OfficeCelebrationMainImg from "../assets/images/office-celebration-main.jpg";
 import OfficeCelebrationSub1Img from "../assets/images/office-celebration-1.jpg";
+import CateringRightImg from "../assets/images/catering-right.jpg";
+import AnniversaryRightImg from "../assets/images/anniversary-right.jpg";
+import LaunchLeftImg from "../assets/images/launch-left.jpg";
+import AwardsLeftImg from "../assets/images/awards-left.jpg";
+import AwardsCentreImg from "../assets/images/awards-centre.jpg";
+import TeamOutingCentreImg from "../assets/images/team-outing-centre.jpg";
+import TeamOutingRightImg from "../assets/images/team-outing-right.jpg";
+import CelebrationRightImg from "../assets/images/celebration-right.jpg";
+import LaunchLeftImg from "../assets/images/launch-left.jpg";
+import AwardsLeftImg from "../assets/images/awards-left.jpg";
+import AwardsCentreImg from "../assets/images/awards-centre.jpg";
+import TeamOutingCentreImg from "../assets/images/team-outing-centre.jpg";
+import TeamOutingRightImg from "../assets/images/team-outing-right.jpg";
+import CelebrationRightImg from "../assets/images/celebration-right.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -198,6 +212,7 @@ const SHOWCASE_ITEMS = [
     accentBorder: "border-[#facc15]/25",
     mainImage: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80",
     subImage1: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80",
+    subImage2: AnniversaryRightImg,
     summary: "Elegant silver, golden, and milestone anniversary celebrations featuring neon script signage, marquee numbers, live acoustic music, and candlelit gala dining.",
     deliverables: [
       "Neon Script & Marquee Milestone Backdrop",
@@ -253,7 +268,7 @@ const SHOWCASE_ITEMS = [
     bgGradient: "from-[#141e26] via-[#0e161c] to-[#090f13]",
     accentBorder: "border-[#38bdf8]/20",
     mainImage: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80",
-    subImage1: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=600&q=80",
+    subImage1: LaunchLeftImg,
     subImage2: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=600&q=80",
     summary: "Grand unveiling events for new products or brand announcements—combining synchronized lighting, stage reveals, and VIP press hosting.",
     deliverables: [
@@ -271,8 +286,8 @@ const SHOWCASE_ITEMS = [
     date: "2026",
     bgGradient: "from-[#221c2b] via-[#17131e] to-[#0f0c14]",
     accentBorder: "border-[#c084fc]/20",
-    mainImage: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
-    subImage1: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=600&q=80",
+    mainImage: AwardsCentreImg,
+    subImage1: AwardsLeftImg,
     subImage2: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=600&q=80",
     summary: "Glamorous company milestone celebrations and employee recognition ceremonies with red-carpet themes, engraved trophies, and live entertainment.",
     deliverables: [
@@ -290,8 +305,9 @@ const SHOWCASE_ITEMS = [
     date: "2026",
     bgGradient: "from-[#182420] via-[#101815] to-[#0a100e]",
     accentBorder: "border-[#34d399]/20",
-    mainImage: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+    mainImage: TeamOutingCentreImg,
     subImage1: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=80",
+    subImage2: TeamOutingRightImg,
     summary: "Energizing one-day picnics, curated resort stays, and engaging team-building activities that boost morale and workplace collaboration.",
     deliverables: [
       "Resort Bookings & Travel Logistics",
@@ -311,6 +327,7 @@ const SHOWCASE_ITEMS = [
     mainImage: OfficeCelebrationMainImg,
     mainObjectClass: "object-contain bg-[#100a0d]",
     subImage1: OfficeCelebrationSub1Img,
+    subImage2: CelebrationRightImg,
     summary: "Vibrant in-office thematic decorations, cultural programs, and interactive activities tailored for Diwali, Pongal, Christmas, and Women's Day.",
     deliverables: [
       "Workplace & Lobby Festive Decor",
@@ -329,6 +346,7 @@ const SHOWCASE_ITEMS = [
     accentBorder: "border-[#C8A25D]/30",
     mainImage: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1200&q=80",
     subImage1: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80",
+    subImage2: CateringRightImg,
     summary: "Multi-cuisine corporate catering, live food counters, welcome refreshments, and uniformed hospitality service under strict hygiene standards.",
     deliverables: [
       "South, North Indian, Continental & Chinese Menus",
