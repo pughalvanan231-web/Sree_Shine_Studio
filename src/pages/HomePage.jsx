@@ -141,7 +141,7 @@ export default function HomePage() {
               Corporate IT, Digital &amp; Creative Services
             </h1>
             <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-              Scalable websites, mobile applications, UI/UX design, performance marketing, commercial visuals, and recruitment support for growing businesses.
+              Stop coordinating disconnected vendors. Get reliable web &amp; app engineering, UI/UX design, performance marketing, commercial visuals, and recruitment support under one accountable team.
             </p>
           </div>
 
@@ -288,14 +288,14 @@ export default function HomePage() {
             Ready to Scale Your Digital Presence?
           </h2>
           <p className="text-sm sm:text-base text-gray-600">
-            Reach out to our team for a custom proposal on web, mobile, branding, marketing, or recruitment support.
+            Tell us what you&apos;re building. Receive a clear technical scope, timeline, and proposal within 1 business day — zero obligation.
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-[#111827] hover:bg-[#C8A25D] hover:text-black text-white text-xs font-bold uppercase tracking-wider transition-colors"
             >
-              <span>Get a Quote</span>
+              <span>Discuss Your Project</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link

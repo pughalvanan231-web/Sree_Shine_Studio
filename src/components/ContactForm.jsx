@@ -158,9 +158,11 @@ export default function ContactForm({ initialService = "" }) {
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <div className="space-y-1">
           <h2 className="text-xl sm:text-2xl font-bold text-[#111827]">
-            Send Us an Enquiry
+            Tell Us About Your Project or Event
           </h2>
-          <p className="text-xs text-gray-500">Fields marked * are required.</p>
+          <p className="text-xs text-gray-500">
+            We review every brief and respond within 1 business day with clear scope &amp; next steps. Fields marked * are required.
+          </p>
         </div>
 
         {(status === "unconfigured" || status === "error") && (
