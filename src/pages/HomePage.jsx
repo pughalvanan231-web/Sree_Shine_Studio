@@ -4,6 +4,12 @@ import SeoMeta from "../components/SeoMeta";
 import HeroSlider from "../components/home/HeroSlider";
 import ResponsiveImage from "../components/ResponsiveImage";
 import FaqSection from "../components/FaqSection";
+import {
+  StaggerGrid,
+  StaggerCard,
+  ImageMaskReveal,
+  MagneticWrapper,
+} from "../components/motion/MotionPrimitives";
 import { MEDIA_MANIFEST } from "../content/mediaManifest";
 import { COMPANY_PROFILE } from "../content/company";
 import { METRICS_PLACEHOLDERS } from "../content/divisions";
@@ -145,37 +151,38 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {IT_DIGITAL_SERVICES.map((svc) => (
-              <Link
-                key={svc.title}
-                to={svc.href}
-                className="group light-card overflow-hidden flex flex-col"
-              >
-                <div className="aspect-[16/10] overflow-hidden bg-gray-100">
-                  <ResponsiveImage
-                    src={svc.image.src}
-                    alt={svc.image.alt}
-                    className="group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
-                  <div className="space-y-1.5">
-                    <h2 className="text-base sm:text-lg font-bold text-[#111827] group-hover:text-[#A67C1E] transition-colors">
-                      {svc.title}
-                    </h2>
-                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                      {svc.description}
-                    </p>
+              <StaggerCard key={svc.title} className="flex">
+                <Link
+                  to={svc.href}
+                  className="group light-card overflow-hidden flex flex-col w-full"
+                >
+                  <ImageMaskReveal className="aspect-[16/10] overflow-hidden bg-gray-100">
+                    <ResponsiveImage
+                      src={svc.image.src}
+                      alt={svc.image.alt}
+                      className="group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </ImageMaskReveal>
+                  <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
+                    <div className="space-y-1.5">
+                      <h2 className="text-base sm:text-lg font-bold text-[#111827] group-hover:text-[#A67C1E] transition-colors">
+                        {svc.title}
+                      </h2>
+                      <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        {svc.description}
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A67C1E]">
+                      <span>Explore Service</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-300" />
+                    </span>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A67C1E]">
-                    <span>Explore Service</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </Link>
+                </Link>
+              </StaggerCard>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
@@ -291,13 +298,15 @@ export default function HomePage() {
             Tell us what you&apos;re building. Receive a clear technical scope, timeline, and proposal within 1 business day — zero obligation.
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-3">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-[#111827] hover:bg-[#C8A25D] hover:text-black text-white text-xs font-bold uppercase tracking-wider transition-colors"
-            >
-              <span>Discuss Your Project</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <MagneticWrapper>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-[#111827] hover:bg-[#C8A25D] hover:text-black text-white text-xs font-bold uppercase tracking-wider transition-colors"
+              >
+                <span>Discuss Your Project</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </MagneticWrapper>
             <Link
               to="/our-services"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md border border-gray-300 text-[#111827] hover:border-[#C8A25D] text-xs font-bold uppercase tracking-wider transition-colors"

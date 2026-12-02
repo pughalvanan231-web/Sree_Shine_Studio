@@ -1,11 +1,12 @@
 import { useEffect } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import EventsNavbar from "../components/events/EventsNavbar";
 import EventsFooter from "../components/events/EventsFooter";
 import ScrollToTop from "../components/ScrollToTop";
+import { PageTransition } from "../components/motion/MotionPrimitives";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,6 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
  * powered by GSAP + ScrollTrigger + Lenis smooth scrolling.
  */
 export default function EventsLayout() {
+  const location = useLocation();
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -48,7 +50,9 @@ export default function EventsLayout() {
       <EventsNavbar />
 
       <main id="main-content" className="flex-1 focus:outline-none overflow-x-clip">
-        <Outlet />
+        <PageTransition routeKey={location.pathname}>
+          <Outlet />
+        </PageTransition>
       </main>
 
       <EventsFooter />

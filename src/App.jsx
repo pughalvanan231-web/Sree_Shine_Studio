@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import MainLayout from "./layouts/MainLayout";
 import EventsLayout from "./layouts/EventsLayout";
 
@@ -30,8 +31,9 @@ function RouteLoader() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Suspense fallback={<RouteLoader />}>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <Suspense fallback={<RouteLoader />}>
         <Routes>
           {/* Shared Entry: Signature Intro Video + Dual-Division Gateway */}
           <Route path="/" element={<WelcomePage />} />
@@ -71,8 +73,9 @@ export default function App() {
             <Route path="contact" element={<ContactPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
-        </Routes>
-      </Suspense>
-    </BrowserRouter>
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }

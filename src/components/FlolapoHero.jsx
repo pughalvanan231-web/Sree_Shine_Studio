@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import HeroBg from "../assets/images/download (1).jpg";
 import WaterRippleBackground from "./WaterRippleBackground";
+import { SplitCharReveal, MagneticWrapper } from "./motion/MotionPrimitives";
 import RingsImg from "../assets/images/Rings.jpg";
 import ElegantGoldRingImg from "../assets/images/Elegant Gold Wedding Ring Set_ Timeless Symbols of Love.jpg";
 import BridalScentImg from "../assets/images/Bridal Scent.jpg";
@@ -110,7 +111,7 @@ export default function FlolapoHero() {
                 fontSize: "clamp(2.3rem, 12vw, 9.5rem)",
               }}
             >
-              EVENTS
+              <SplitCharReveal text="EVENTS" delay={0.12} />
             </h1>
           </div>
 
@@ -131,13 +132,15 @@ export default function FlolapoHero() {
         </button>
 
         <div className="flex items-center gap-4">
-          <Link
-            to="/corporate-events"
-            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-black/40 hover:bg-black text-white text-xs uppercase tracking-wider font-semibold transition-all border border-white/20 pointer-events-auto"
-          >
-            <span>Explore Events</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+          <MagneticWrapper>
+            <Link
+              to="/corporate-events"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-black/40 hover:bg-black text-white text-xs uppercase tracking-wider font-semibold transition-all border border-white/20 pointer-events-auto"
+            >
+              <span>Explore Events</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </MagneticWrapper>
         </div>
       </div>
 

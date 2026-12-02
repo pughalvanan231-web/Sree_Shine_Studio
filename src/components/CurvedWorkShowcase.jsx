@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import SpiralFunnel from "./SpiralFunnel";
+import BurnCarousel from "./burn-carousel/BurnCarousel";
 
 export const PREVIOUS_WORK_PHOTOS = [
   "WhatsApp Image 2026-12-02 at 12.37.06 PM.jpeg",
@@ -134,11 +135,28 @@ export default function CurvedWorkShowcase() {
             >
               Spiral Funnel
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === "burn"}
+              onClick={() => setViewMode("burn")}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                viewMode === "burn"
+                  ? "bg-[#111827] text-white"
+                  : "text-gray-600 hover:text-[#111827]"
+              }`}
+            >
+              Burn Carousel
+            </button>
           </div>
         </div>
       </div>
 
-      {viewMode === "spiral" ? (
+      {viewMode === "burn" ? (
+        <div className="site-container max-w-4xl">
+          <BurnCarousel images={PREVIOUS_WORK_PHOTOS} showIndicators={false} />
+        </div>
+      ) : viewMode === "spiral" ? (
         <SpiralFunnel
           items={PREVIOUS_WORK_PHOTOS}
           onSelect={(idx) => setLightboxIndex(idx)}
