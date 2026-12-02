@@ -48,7 +48,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 left-0 right-0 z-50 h-20 bg-white border-b border-gray-200 text-[#111827] flex items-center shadow-xs">
+      <header className="sticky top-0 left-0 right-0 z-50 h-20 bg-[#111827]/85 backdrop-blur-md border-b border-white/10 text-gray-200 flex items-center shadow-lg">
         <div className="site-container w-full flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <Link
@@ -56,7 +56,7 @@ export default function Navbar() {
             className="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A25D] rounded-lg"
             aria-label="Sunshine IT & Digital Services — Home"
           >
-            <div className="w-11 h-11 rounded-lg bg-[#111827] flex items-center justify-center p-1.5 shrink-0">
+            <div className="w-11 h-11 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center p-1.5 shrink-0">
               <img
                 src={LogoImage}
                 alt="Sunshine Corporate Logo"
@@ -65,10 +65,10 @@ export default function Navbar() {
               />
             </div>
             <div className="leading-tight">
-              <strong className="block text-base sm:text-lg font-extrabold tracking-tight text-[#111827]">
+              <strong className="block text-base sm:text-lg font-extrabold tracking-tight text-white">
                 SUNSHINE
               </strong>
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A67C1E]">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C8A25D]">
                 IT &amp; Digital Solutions
               </span>
             </div>
@@ -80,7 +80,7 @@ export default function Navbar() {
               to="/it"
               className={({ isActive }) =>
                 `text-sm font-medium transition-colors py-2 ${
-                  isActive ? "text-[#A67C1E] font-semibold" : "text-[#111827] hover:text-[#A67C1E]"
+                  isActive ? "text-[#C8A25D] font-semibold" : "text-gray-200 hover:text-[#C8A25D]"
                 }`
               }
             >
@@ -91,7 +91,7 @@ export default function Navbar() {
               to="/about"
               className={({ isActive }) =>
                 `text-sm font-medium transition-colors py-2 ${
-                  isActive ? "text-[#A67C1E] font-semibold" : "text-[#111827] hover:text-[#A67C1E]"
+                  isActive ? "text-[#C8A25D] font-semibold" : "text-gray-200 hover:text-[#C8A25D]"
                 }`
               }
             >
@@ -109,27 +109,27 @@ export default function Navbar() {
                 aria-expanded={whatWeDoOpen}
                 className={({ isActive }) =>
                   `inline-flex items-center gap-1 text-sm font-medium transition-colors py-2 ${
-                    isActive ? "text-[#A67C1E] font-semibold" : "text-[#111827] hover:text-[#A67C1E]"
+                    isActive ? "text-[#C8A25D] font-semibold" : "text-gray-200 hover:text-[#C8A25D]"
                   }`
                 }
               >
                 <span>What We Do</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    whatWeDoOpen ? "rotate-180 text-[#A67C1E]" : ""
+                    whatWeDoOpen ? "rotate-180 text-[#C8A25D]" : ""
                   }`}
                 />
               </NavLink>
 
               {whatWeDoOpen && (
                 <div className="absolute left-0 top-full pt-2 w-72 z-50">
-                  <div className="rounded-xl bg-white border border-gray-200 shadow-xl p-2 space-y-0.5">
+                  <div className="rounded-xl bg-[#111827]/95 backdrop-blur-md border border-white/10 shadow-2xl p-2 space-y-0.5">
                     {WHAT_WE_DO_LINKS.map((item) => (
                       <Link
                         key={item.path}
                         to={item.path}
                         onClick={() => setWhatWeDoOpen(false)}
-                        className="block px-3.5 py-2 rounded-lg text-xs font-medium text-[#374151] hover:bg-[#F9FAFB] hover:text-[#A67C1E] transition-colors"
+                        className="block px-3.5 py-2 rounded-lg text-xs font-medium text-gray-200 hover:bg-white/10 hover:text-[#C8A25D] transition-colors"
                       >
                         {item.name}
                       </Link>
@@ -143,7 +143,7 @@ export default function Navbar() {
               to="/contact"
               className={({ isActive }) =>
                 `text-sm font-medium transition-colors py-2 ${
-                  isActive ? "text-[#A67C1E] font-semibold" : "text-[#111827] hover:text-[#A67C1E]"
+                  isActive ? "text-[#C8A25D] font-semibold" : "text-gray-200 hover:text-[#C8A25D]"
                 }`
               }
             >
@@ -152,13 +152,13 @@ export default function Navbar() {
 
             <Link
               to="/?skipIntro=1"
-              className="px-4 py-2 rounded-md border border-gray-300 text-gray-700 hover:border-[#A67C1E] hover:text-[#A67C1E] text-xs font-semibold uppercase tracking-wider transition-colors"
+              className="px-4 py-2 rounded-md border border-white/20 text-gray-200 hover:border-[#C8A25D] hover:text-[#C8A25D] text-xs font-semibold uppercase tracking-wider transition-colors"
             >
               Switch Division
             </Link>
             <Link
               to="/contact"
-              className="px-5 py-2.5 rounded-md bg-[#111827] hover:bg-[#C8A25D] hover:text-black text-white text-sm font-semibold transition-colors"
+              className="px-5 py-2.5 rounded-md bg-[#C8A25D] hover:bg-[#DFB873] text-black text-sm font-semibold transition-colors"
             >
               Enquiry
             </Link>
@@ -168,7 +168,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="lg:hidden p-2 rounded-lg border border-gray-200 text-[#111827] hover:bg-gray-100 transition-colors"
+            className="lg:hidden p-2 rounded-lg border border-white/15 text-gray-200 hover:bg-white/10 transition-colors"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
           >
