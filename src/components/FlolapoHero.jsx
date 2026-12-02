@@ -147,7 +147,7 @@ export default function FlolapoHero() {
                 fontSize: "clamp(1.7rem, 7.8vw, 6.2rem)",
               }}
             >
-              <SplitCharReveal text="EVENT MANAGEMENT" delay={0.12} />
+              <SplitCharReveal text="EVENT" delay={0.12} />
             </h1>
           </div>
 
