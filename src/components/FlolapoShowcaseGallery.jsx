@@ -8,6 +8,8 @@ import RingsImg from "../assets/images/Rings.jpg";
 import BabyShowerCoverImg from "../assets/images/baby-shower-cover.jpg";
 import PubertyCoverImg from "../assets/images/puberty-cover.jpg";
 import NamingCeremonyCoverImg from "../assets/images/naming-ceremony-cover.jpg";
+import WeddingCoverImg from "../assets/images/wedding-cover.jpg";
+import ReceptionCoverImg from "../assets/images/reception-cover.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,7 +22,7 @@ const SHOWCASE_ITEMS = [
     date: "2026",
     bgGradient: "from-[#261b16] via-[#1a120e] to-[#100b08]",
     accentBorder: "border-[#C8A25D]/35",
-    mainImage: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
+    mainImage: WeddingCoverImg,
     subImage1: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
     subImage2: RingsImg,
     summary: "Bespoke traditional and contemporary wedding planning with grand floral mandaps, ceremonial acoustics, guest hospitality, and authentic wedding feasts.",
@@ -39,7 +41,7 @@ const SHOWCASE_ITEMS = [
     date: "2026",
     bgGradient: "from-[#221926] via-[#17111a] to-[#0e0a10]",
     accentBorder: "border-[#e879f9]/25",
-    mainImage: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80",
+    mainImage: ReceptionCoverImg,
     subImage1: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=600&q=80",
     subImage2: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=600&q=80",
     summary: "Glamorous wedding reception evenings featuring red-carpet welcome tunnels, illuminated couple stages, live music, and multi-cuisine banquet dining.",
@@ -115,6 +117,7 @@ const SHOWCASE_ITEMS = [
     bgGradient: "from-[#211a29] via-[#16111c] to-[#0e0a12]",
     accentBorder: "border-[#a78bfa]/25",
     mainImage: NamingCeremonyCoverImg,
+    mainObjectClass: "object-contain bg-[#0e0a12]",
     subImage1: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80",
     summary: "Memorable baby naming ceremonies centered around floral-draped cradles, soft pastel stage lighting, personalized name reveals, and warm family dining.",
     deliverables: [
@@ -480,7 +483,7 @@ export default function FlolapoShowcaseGallery() {
                           <img
                             src={item.mainImage}
                             alt={item.title}
-                            className="w-full h-full object-cover filter contrast-105"
+                            className={`w-full h-full ${item.mainObjectClass || "object-cover"} filter contrast-105`}
                           />
                         </div>
 
