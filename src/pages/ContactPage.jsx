@@ -244,23 +244,37 @@ export default function ContactPage({ division = "it" }) {
         canonicalPath={isEvents ? "/events/contact" : "/contact"}
       />
 
-      {/* TOP SECTION: Warm Cream Contact Info + Write Us a Message Form */}
+      {/* TOP SECTION: Contact Info + Write Us a Message Form */}
       <section
-        className={`bg-[#EFE7DA] text-[#141414] pb-20 sm:pb-28 ${
-          isEvents ? "pt-28 sm:pt-32" : "pt-16 sm:pt-24"
+        className={`pb-20 sm:pb-28 ${
+          isEvents
+            ? "bg-[#0a0a0a] text-[#ECE5D8] pt-28 sm:pt-32 border-b border-white/10"
+            : "bg-[#EFE7DA] text-[#141414] pt-16 sm:pt-24"
         }`}
       >
         <div className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
             {/* Left Column: Heading + 2x2 Direct Contact Info */}
             <div className="lg:col-span-6 lg:pt-4">
-              <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#9C7741] mb-3">
+              <span
+                className={`inline-block text-[11px] font-bold uppercase tracking-[0.2em] mb-3 ${
+                  isEvents ? "text-[#C8A25D]" : "text-[#9C7741]"
+                }`}
+              >
                 {isEvents ? "Sunshine Event Management" : "Sunshine IT & Digital"}
               </span>
-              <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#141414]">
+              <h1
+                className={`text-4xl sm:text-5xl font-bold tracking-tight ${
+                  isEvents ? "text-[#ECE5D8]" : "text-[#141414]"
+                }`}
+              >
                 Contact us
               </h1>
-              <p className="mt-3 text-sm sm:text-base text-[#5E574D] max-w-md leading-relaxed">
+              <p
+                className={`mt-3 text-sm sm:text-base max-w-md leading-relaxed ${
+                  isEvents ? "text-[#9CA3AF]" : "text-[#5E574D]"
+                }`}
+              >
                 {isEvents
                   ? "Planning a wedding, corporate gala, catering spread, or photography shoot? Fill out this form and our event desk will reply soon."
                   : "Looking to build a website, mobile app, enterprise portal, or digital campaign? Fill out this form and our IT team will reply soon."}
@@ -268,34 +282,50 @@ export default function ContactPage({ division = "it" }) {
 
               <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10 max-w-lg">
                 <div>
-                  <h2 className="text-base font-bold text-[#141414]">Email</h2>
-                  <p className="mt-1.5 text-xs text-[#6B6359] leading-relaxed">
+                  <h2 className={`text-base font-bold ${isEvents ? "text-[#ECE5D8]" : "text-[#141414]"}`}>
+                    Email
+                  </h2>
+                  <p className={`mt-1.5 text-xs leading-relaxed ${isEvents ? "text-[#9CA3AF]" : "text-[#6B6359]"}`}>
                     Contact us by email, and we will respond shortly.
                   </p>
                   <a
                     href={`mailto:${COMPANY_PROFILE.contact.email}`}
-                    className="mt-2 inline-block text-xs sm:text-sm font-semibold text-[#141414] hover:text-[#9C7741] transition-colors break-all"
+                    className={`mt-2 inline-block text-xs sm:text-sm font-semibold transition-colors break-all ${
+                      isEvents
+                        ? "text-[#ECE5D8] hover:text-[#C8A25D]"
+                        : "text-[#141414] hover:text-[#9C7741]"
+                    }`}
                   >
                     {COMPANY_PROFILE.contact.email}
                   </a>
                 </div>
 
                 <div>
-                  <h2 className="text-base font-bold text-[#141414]">Phone</h2>
-                  <p className="mt-1.5 text-xs text-[#6B6359] leading-relaxed">
+                  <h2 className={`text-base font-bold ${isEvents ? "text-[#ECE5D8]" : "text-[#141414]"}`}>
+                    Phone
+                  </h2>
+                  <p className={`mt-1.5 text-xs leading-relaxed ${isEvents ? "text-[#9CA3AF]" : "text-[#6B6359]"}`}>
                     Call us {COMPANY_PROFILE.contact.hours}.
                   </p>
                   <div className="mt-2 flex flex-col gap-1">
                     <a
                       href={`tel:${COMPANY_PROFILE.contact.phone.replace(/\s+/g, "")}`}
-                      className="inline-block text-xs sm:text-sm font-semibold text-[#141414] hover:text-[#9C7741] transition-colors"
+                      className={`inline-block text-xs sm:text-sm font-semibold transition-colors ${
+                        isEvents
+                          ? "text-[#ECE5D8] hover:text-[#C8A25D]"
+                          : "text-[#141414] hover:text-[#9C7741]"
+                      }`}
                     >
                       {COMPANY_PROFILE.contact.phone}
                     </a>
                     {COMPANY_PROFILE.contact.secondaryPhone && (
                       <a
                         href={`tel:${COMPANY_PROFILE.contact.secondaryPhone.replace(/\s+/g, "")}`}
-                        className="inline-block text-xs sm:text-sm font-semibold text-[#141414] hover:text-[#9C7741] transition-colors"
+                        className={`inline-block text-xs sm:text-sm font-semibold transition-colors ${
+                          isEvents
+                            ? "text-[#ECE5D8] hover:text-[#C8A25D]"
+                            : "text-[#141414] hover:text-[#9C7741]"
+                        }`}
                       >
                         {COMPANY_PROFILE.contact.secondaryPhone}
                       </a>
@@ -304,8 +334,10 @@ export default function ContactPage({ division = "it" }) {
                 </div>
 
                 <div>
-                  <h2 className="text-base font-bold text-[#141414]">WhatsApp</h2>
-                  <p className="mt-1.5 text-xs text-[#6B6359] leading-relaxed">
+                  <h2 className={`text-base font-bold ${isEvents ? "text-[#ECE5D8]" : "text-[#141414]"}`}>
+                    WhatsApp
+                  </h2>
+                  <p className={`mt-1.5 text-xs leading-relaxed ${isEvents ? "text-[#9CA3AF]" : "text-[#6B6359]"}`}>
                     {isEvents
                       ? "Message our event coordination desk directly."
                       : "Message our IT & digital project desk directly."}
@@ -315,7 +347,11 @@ export default function ContactPage({ division = "it" }) {
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-block text-xs sm:text-sm font-semibold text-[#141414] hover:text-[#9C7741] transition-colors"
+                      className={`mt-2 inline-block text-xs sm:text-sm font-semibold transition-colors ${
+                        isEvents
+                          ? "text-[#ECE5D8] hover:text-[#C8A25D]"
+                          : "text-[#141414] hover:text-[#9C7741]"
+                      }`}
                     >
                       {COMPANY_PROFILE.contact.phone}
                     </a>
@@ -323,11 +359,17 @@ export default function ContactPage({ division = "it" }) {
                 </div>
 
                 <div>
-                  <h2 className="text-base font-bold text-[#141414]">Office</h2>
-                  <p className="mt-1.5 text-xs text-[#6B6359] leading-relaxed">
+                  <h2 className={`text-base font-bold ${isEvents ? "text-[#ECE5D8]" : "text-[#141414]"}`}>
+                    Office
+                  </h2>
+                  <p className={`mt-1.5 text-xs leading-relaxed ${isEvents ? "text-[#9CA3AF]" : "text-[#6B6359]"}`}>
                     Serving clients across the region.
                   </p>
-                  <p className="mt-2 text-xs sm:text-sm font-semibold text-[#141414] leading-snug">
+                  <p
+                    className={`mt-2 text-xs sm:text-sm font-semibold leading-snug ${
+                      isEvents ? "text-[#ECE5D8]" : "text-[#141414]"
+                    }`}
+                  >
                     {COMPANY_PROFILE.contact.address}
                   </p>
                 </div>
@@ -336,22 +378,38 @@ export default function ContactPage({ division = "it" }) {
 
             {/* Right Column: Write us a message Card */}
             <div className="lg:col-span-6">
-              <div className="bg-[#FAF7F2] rounded-3xl p-7 sm:p-10 shadow-[0_20px_50px_rgba(20,20,20,0.06)] border border-[#E5DDD0]">
-                <h2 className="text-xl sm:text-2xl font-bold text-[#141414] mb-6">
+              <div
+                className={`rounded-3xl p-7 sm:p-10 border ${
+                  isEvents
+                    ? "bg-[#121212] border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
+                    : "bg-[#FAF7F2] border-[#E5DDD0] shadow-[0_20px_50px_rgba(20,20,20,0.06)]"
+                }`}
+              >
+                <h2
+                  className={`text-xl sm:text-2xl font-bold mb-6 ${
+                    isEvents ? "text-[#ECE5D8]" : "text-[#141414]"
+                  }`}
+                >
                   Write us a message
                 </h2>
 
                 {status === "success" ? (
                   <div className="py-10 text-center space-y-4">
-                    <CheckCircle2 className="w-11 h-11 text-emerald-600 mx-auto" />
-                    <h3 className="text-lg font-bold text-[#141414]">Message Sent!</h3>
-                    <p className="text-sm text-[#5E574D] max-w-sm mx-auto">
+                    <CheckCircle2 className="w-11 h-11 text-emerald-500 mx-auto" />
+                    <h3 className={`text-lg font-bold ${isEvents ? "text-[#ECE5D8]" : "text-[#141414]"}`}>
+                      Message Sent!
+                    </h3>
+                    <p className={`text-sm max-w-sm mx-auto ${isEvents ? "text-[#9CA3AF]" : "text-[#5E574D]"}`}>
                       Thank you for reaching out. Our team will get back to you shortly.
                     </p>
                     <button
                       type="button"
                       onClick={() => setStatus("idle")}
-                      className="mt-2 px-6 py-2.5 rounded-full bg-[#0B0B0B] text-white text-xs font-semibold hover:bg-[#262626] transition-colors cursor-pointer"
+                      className={`mt-2 px-6 py-2.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                        isEvents
+                          ? "bg-[#C8A25D] text-black hover:bg-[#DFB873]"
+                          : "bg-[#0B0B0B] text-white hover:bg-[#262626]"
+                      }`}
                     >
                       Send another message
                     </button>
@@ -361,7 +419,9 @@ export default function ContactPage({ division = "it" }) {
                     <div>
                       <label
                         htmlFor="name"
-                        className="block text-xs font-semibold text-[#141414] mb-1.5"
+                        className={`block text-xs font-semibold mb-1.5 ${
+                          isEvents ? "text-[#ECE5D8]" : "text-[#141414]"
+                        }`}
                       >
                         Full name *
                       </label>
@@ -372,7 +432,11 @@ export default function ContactPage({ division = "it" }) {
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="Your full name"
-                        className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
+                        className={`w-full rounded-xl px-4 py-3 text-sm border focus:outline-none transition-colors ${
+                          isEvents
+                            ? "bg-[#1A1A1A] text-[#ECE5D8] placeholder:text-[#6B7280] border-white/10 focus:border-[#C8A25D]"
+                            : "bg-[#EAE2D6] text-[#141414] placeholder:text-[#8E867B] border-transparent focus:border-[#C8A25D] focus:bg-white"
+                        }`}
                       />
                     </div>
 
@@ -380,7 +444,9 @@ export default function ContactPage({ division = "it" }) {
                       <div>
                         <label
                           htmlFor="email"
-                          className="block text-xs font-semibold text-[#141414] mb-1.5"
+                          className={`block text-xs font-semibold mb-1.5 ${
+                            isEvents ? "text-[#ECE5D8]" : "text-[#141414]"
+                          }`}
                         >
                           Email *
                         </label>
@@ -391,14 +457,20 @@ export default function ContactPage({ division = "it" }) {
                           value={formData.email}
                           onChange={handleChange}
                           placeholder="you@email.com"
-                          className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
+                          className={`w-full rounded-xl px-4 py-3 text-sm border focus:outline-none transition-colors ${
+                            isEvents
+                              ? "bg-[#1A1A1A] text-[#ECE5D8] placeholder:text-[#6B7280] border-white/10 focus:border-[#C8A25D]"
+                              : "bg-[#EAE2D6] text-[#141414] placeholder:text-[#8E867B] border-transparent focus:border-[#C8A25D] focus:bg-white"
+                          }`}
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="phone"
-                          className="block text-xs font-semibold text-[#141414] mb-1.5"
+                          className={`block text-xs font-semibold mb-1.5 ${
+                            isEvents ? "text-[#ECE5D8]" : "text-[#141414]"
+                          }`}
                         >
                           Phone / WhatsApp *
                         </label>
@@ -409,13 +481,21 @@ export default function ContactPage({ division = "it" }) {
                           value={formData.phone}
                           onChange={handleChange}
                           placeholder="+91 98765 43210"
-                          className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
+                          className={`w-full rounded-xl px-4 py-3 text-sm border focus:outline-none transition-colors ${
+                            isEvents
+                              ? "bg-[#1A1A1A] text-[#ECE5D8] placeholder:text-[#6B7280] border-white/10 focus:border-[#C8A25D]"
+                              : "bg-[#EAE2D6] text-[#141414] placeholder:text-[#8E867B] border-transparent focus:border-[#C8A25D] focus:bg-white"
+                          }`}
                         />
                       </div>
                     </div>
 
                     <div className="relative" ref={serviceDropdownRef}>
-                      <label className="block text-xs font-semibold text-[#141414] mb-1.5">
+                      <label
+                        className={`block text-xs font-semibold mb-1.5 ${
+                          isEvents ? "text-[#ECE5D8]" : "text-[#141414]"
+                        }`}
+                      >
                         Service category *
                       </label>
                       <button
@@ -424,34 +504,56 @@ export default function ContactPage({ division = "it" }) {
                         aria-expanded={serviceMenuOpen}
                         onClick={() => setServiceMenuOpen((prev) => !prev)}
                         className={`w-full rounded-xl px-4 py-3 text-left text-sm border transition-all flex items-center justify-between gap-3 cursor-pointer ${
-                          serviceMenuOpen
+                          isEvents
+                            ? serviceMenuOpen
+                              ? "bg-[#1F1F1F] border-[#C8A25D] shadow-[0_0_0_3px_rgba(200,162,93,0.18)]"
+                              : "bg-[#1A1A1A] border-white/10 hover:border-white/25"
+                            : serviceMenuOpen
                             ? "bg-white border-[#C8A25D] shadow-[0_0_0_3px_rgba(200,162,93,0.18)]"
                             : "bg-[#EAE2D6] border-transparent hover:bg-[#E4DACB]"
                         }`}
                       >
                         {selectedServiceObj ? (
                           <span className="flex items-center gap-3 min-w-0">
-                            <span className="w-7 h-7 rounded-lg bg-[#141414] text-[#C8A25D] flex items-center justify-center shrink-0">
+                            <span
+                              className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+                                isEvents
+                                  ? "bg-[#C8A25D] text-black"
+                                  : "bg-[#141414] text-[#C8A25D]"
+                              }`}
+                            >
                               <selectedServiceObj.icon className="w-3.5 h-3.5" />
                             </span>
-                            <span className="truncate font-semibold text-[#141414]">
+                            <span
+                              className={`truncate font-semibold ${
+                                isEvents ? "text-[#ECE5D8]" : "text-[#141414]"
+                              }`}
+                            >
                               {selectedServiceObj.label}
                             </span>
                           </span>
                         ) : formData.service ? (
-                          <span className="truncate font-semibold text-[#141414]">
+                          <span
+                            className={`truncate font-semibold ${
+                              isEvents ? "text-[#ECE5D8]" : "text-[#141414]"
+                            }`}
+                          >
                             {formData.service}
                           </span>
                         ) : (
-                          <span className="text-[#8E867B]">
+                          <span className={isEvents ? "text-[#6B7280]" : "text-[#8E867B]"}>
                             {isEvents
                               ? "Choose an event service..."
                               : "Choose an IT or digital service..."}
                           </span>
                         )}
                         <ChevronDown
-                          className={`w-4 h-4 text-[#5E574D] shrink-0 transition-transform duration-200 ${
-                            serviceMenuOpen ? "rotate-180 text-[#9C7741]" : ""
+                          className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                            serviceMenuOpen
+                              ? "rotate-180 text-[#C8A25D]"
+                              : isEvents
+                              ? "text-[#9CA3AF]"
+                              : "text-[#5E574D]"
                           }`}
                         />
                       </button>
@@ -464,7 +566,11 @@ export default function ContactPage({ division = "it" }) {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: -6, scale: 0.98 }}
                             transition={{ duration: 0.16, ease: "easeOut" }}
-                            className="absolute left-0 right-0 z-30 mt-2 rounded-2xl bg-[#FAF7F2] border border-[#DFD5C5] shadow-[0_24px_60px_rgba(20,20,20,0.16)] p-2 space-y-1 max-h-72 overflow-y-auto"
+                            className={`absolute left-0 right-0 z-30 mt-2 rounded-2xl border p-2 space-y-1 max-h-72 overflow-y-auto ${
+                              isEvents
+                                ? "bg-[#161616] border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.75)]"
+                                : "bg-[#FAF7F2] border-[#DFD5C5] shadow-[0_24px_60px_rgba(20,20,20,0.16)]"
+                            }`}
                           >
                             {categories.map((cat) => {
                               const Icon = cat.icon;
@@ -486,14 +592,22 @@ export default function ContactPage({ division = "it" }) {
                                     if (errorMsg) setErrorMsg("");
                                   }}
                                   className={`w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all cursor-pointer ${
-                                    isSelected
+                                    isEvents
+                                      ? isSelected
+                                        ? "bg-[#C8A25D] text-black shadow-sm"
+                                        : "hover:bg-white/5 text-[#ECE5D8]"
+                                      : isSelected
                                       ? "bg-[#141414] text-white shadow-sm"
                                       : "hover:bg-[#EFE7DA] text-[#141414]"
                                   }`}
                                 >
                                   <span
                                     className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                                      isSelected
+                                      isEvents
+                                        ? isSelected
+                                          ? "bg-black text-[#C8A25D]"
+                                          : "bg-white/10 text-[#C8A25D]"
+                                        : isSelected
                                         ? "bg-[#C8A25D] text-[#141414]"
                                         : "bg-[#EAE2D6] text-[#9C7741]"
                                     }`}
@@ -506,7 +620,11 @@ export default function ContactPage({ division = "it" }) {
                                     </div>
                                     <div
                                       className={`text-[11px] truncate mt-0.5 ${
-                                        isSelected
+                                        isEvents
+                                          ? isSelected
+                                            ? "text-black/75"
+                                            : "text-[#9CA3AF]"
+                                          : isSelected
                                           ? "text-white/70"
                                           : "text-[#787066]"
                                       }`}
@@ -515,7 +633,13 @@ export default function ContactPage({ division = "it" }) {
                                     </div>
                                   </div>
                                   {isSelected && (
-                                    <span className="w-5 h-5 rounded-full bg-[#C8A25D] text-[#141414] flex items-center justify-center shrink-0">
+                                    <span
+                                      className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
+                                        isEvents
+                                          ? "bg-black text-[#C8A25D]"
+                                          : "bg-[#C8A25D] text-[#141414]"
+                                      }`}
+                                    >
                                       <Check className="w-3 h-3 stroke-[3]" />
                                     </span>
                                   )}
@@ -530,7 +654,9 @@ export default function ContactPage({ division = "it" }) {
                     <div>
                       <label
                         htmlFor="message"
-                        className="block text-xs font-semibold text-[#141414] mb-1.5"
+                        className={`block text-xs font-semibold mb-1.5 ${
+                          isEvents ? "text-[#ECE5D8]" : "text-[#141414]"
+                        }`}
                       >
                         Project / brief talk *
                       </label>
@@ -545,7 +671,11 @@ export default function ContactPage({ division = "it" }) {
                             ? "Share your event date, venue, guest count, or questions..."
                             : "Share your website, app, timeline, or project goals..."
                         }
-                        className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] placeholder:text-[#8E867B] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors resize-none"
+                        className={`w-full rounded-xl px-4 py-3 text-sm border focus:outline-none transition-colors resize-none ${
+                          isEvents
+                            ? "bg-[#1A1A1A] text-[#ECE5D8] placeholder:text-[#6B7280] border-white/10 focus:border-[#C8A25D]"
+                            : "bg-[#EAE2D6] text-[#141414] placeholder:text-[#8E867B] border-transparent focus:border-[#C8A25D] focus:bg-white"
+                        }`}
                       />
                     </div>
 
@@ -555,15 +685,23 @@ export default function ContactPage({ division = "it" }) {
                         name="agree"
                         checked={formData.agree}
                         onChange={handleChange}
-                        className="w-4 h-4 rounded-full accent-[#141414] cursor-pointer"
+                        className={`w-4 h-4 rounded-full cursor-pointer ${
+                          isEvents ? "accent-[#C8A25D]" : "accent-[#141414]"
+                        }`}
                       />
-                      <span className="text-xs text-[#5E574D]">
+                      <span className={`text-xs ${isEvents ? "text-[#9CA3AF]" : "text-[#5E574D]"}`}>
                         I agree to the Privacy Policy
                       </span>
                     </label>
 
                     {errorMsg && (
-                      <div className="flex items-center justify-between gap-3 rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs text-red-700">
+                      <div
+                        className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-xs ${
+                          isEvents
+                            ? "bg-red-950/60 border-red-500/40 text-red-200"
+                            : "bg-red-50 border-red-200 text-red-700"
+                        }`}
+                      >
                         <span className="flex items-center gap-2">
                           <AlertCircle className="w-4 h-4 shrink-0" />
                           {errorMsg}
@@ -590,7 +728,11 @@ export default function ContactPage({ division = "it" }) {
                     <button
                       type="submit"
                       disabled={status === "submitting"}
-                      className="w-full mt-2 py-3.5 px-6 rounded-full bg-[#0B0B0B] text-white text-sm font-semibold hover:bg-[#242424] transition-colors flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                      className={`w-full mt-2 py-3.5 px-6 rounded-full text-sm font-semibold transition-colors flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer ${
+                        isEvents
+                          ? "bg-[#C8A25D] text-black hover:bg-[#DFB873]"
+                          : "bg-[#0B0B0B] text-white hover:bg-[#242424]"
+                      }`}
                     >
                       {status === "submitting" ? (
                         <>
@@ -610,14 +752,22 @@ export default function ContactPage({ division = "it" }) {
       </section>
 
       {/* MIDDLE SECTION: Radial Arc of Tilted Event Cards + Central 4.1 Rating & CTA */}
-      <section className="relative bg-[#FAF7F2] text-[#141414] pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden">
+      <section
+        className={`relative pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden ${
+          isEvents ? "bg-[#050505] text-[#ECE5D8]" : "bg-[#FAF7F2] text-[#141414]"
+        }`}
+      >
         <div className="site-container relative">
           {/* Desktop Radial Arc */}
           <div className="hidden lg:block relative h-[290px] w-full max-w-5xl mx-auto pointer-events-none select-none">
             {ARC_CARDS.map((card, idx) => (
               <div
                 key={idx}
-                className="absolute left-1/2 top-4 w-[138px] h-[148px] rounded-2xl overflow-hidden shadow-[0_14px_34px_rgba(20,20,20,0.16)] border-2 border-white bg-[#EDE6DC]"
+                className={`absolute left-1/2 top-4 w-[138px] h-[148px] rounded-2xl overflow-hidden border-2 ${
+                  isEvents
+                    ? "border-[#C8A25D]/40 bg-[#121212] shadow-[0_14px_34px_rgba(0,0,0,0.65)]"
+                    : "border-white bg-[#EDE6DC] shadow-[0_14px_34px_rgba(20,20,20,0.16)]"
+                }`}
                 style={{
                   transform: `translate(calc(-50% + ${card.xOffset}px), ${card.yOffset}px) rotate(${card.rotate}deg)`,
                 }}
@@ -637,7 +787,9 @@ export default function ContactPage({ division = "it" }) {
             {ARC_CARDS.slice(1, 8).map((card, idx) => (
               <div
                 key={idx}
-                className="w-24 h-28 sm:w-28 sm:h-32 shrink-0 rounded-2xl overflow-hidden shadow-md border-2 border-white"
+                className={`w-24 h-28 sm:w-28 sm:h-32 shrink-0 rounded-2xl overflow-hidden shadow-md border-2 ${
+                  isEvents ? "border-[#C8A25D]/40" : "border-white"
+                }`}
                 style={{
                   transform: `rotate(${(idx - 3) * 4}deg) translateY(${Math.abs(idx - 3) * 4}px)`,
                 }}
@@ -663,19 +815,29 @@ export default function ContactPage({ division = "it" }) {
               ))}
               <Star className="w-4 h-4 text-[#F5B335]/40" />
             </div>
-            <p className="text-xs font-bold text-[#141414]">4.1 ratings</p>
-            <p className="text-[11px] text-[#787066] mb-6">
+            <p className={`text-xs font-bold ${isEvents ? "text-[#ECE5D8]" : "text-[#141414]"}`}>
+              4.1 ratings
+            </p>
+            <p className={`text-[11px] mb-6 ${isEvents ? "text-[#9CA3AF]" : "text-[#787066]"}`}>
               Trusted by 1,000+ families &amp; enterprises
             </p>
 
-            <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#141414] leading-[1.1]">
+            <h2
+              className={`text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1] ${
+                isEvents ? "text-[#ECE5D8]" : "text-[#141414]"
+              }`}
+            >
               {isEvents ? "Ready to Plan" : "Ready to Build"}
               <span className="block font-serif italic font-normal mt-1">
                 {isEvents ? "Your Next Event?" : "Your Next Project?"}
               </span>
             </h2>
 
-            <p className="mt-4 text-xs sm:text-sm text-[#5E574D] max-w-md mx-auto leading-relaxed">
+            <p
+              className={`mt-4 text-xs sm:text-sm max-w-md mx-auto leading-relaxed ${
+                isEvents ? "text-[#9CA3AF]" : "text-[#5E574D]"
+              }`}
+            >
               {isEvents
                 ? "Partner with Sunshine for seamless celebrations, corporate galas, catering, and photography from start to finish."
                 : "Partner with Sunshine for scalable web platforms, mobile apps, digital marketing, and brand experiences."}
@@ -684,11 +846,19 @@ export default function ContactPage({ division = "it" }) {
             <div className="mt-7 flex justify-center">
               <Link
                 to={isEvents ? "/events" : "/it"}
-                className="inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#0B0B0B] text-white text-xs sm:text-sm font-semibold hover:bg-[#242424] transition-colors shadow-lg"
+                className={`inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors shadow-lg ${
+                  isEvents
+                    ? "bg-[#C8A25D] text-black hover:bg-[#DFB873]"
+                    : "bg-[#0B0B0B] text-white hover:bg-[#242424]"
+                }`}
               >
                 <span>{isEvents ? "Explore Our Events" : "Explore IT Services"}</span>
-                <span className="w-7 h-7 rounded-full bg-[#2A2A2A] flex items-center justify-center">
-                  <ArrowRight className="w-3.5 h-3.5 text-white" />
+                <span
+                  className={`w-7 h-7 rounded-full flex items-center justify-center ${
+                    isEvents ? "bg-black/15" : "bg-[#2A2A2A]"
+                  }`}
+                >
+                  <ArrowRight className={`w-3.5 h-3.5 ${isEvents ? "text-black" : "text-white"}`} />
                 </span>
               </Link>
             </div>
