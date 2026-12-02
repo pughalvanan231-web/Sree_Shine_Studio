@@ -144,7 +144,7 @@ export default function BurnCarousel({
     const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
 
-    const particles = new BurnParticles(isMobile ? 95 : 220);
+    const particles = new BurnParticles(isMobile ? 65 : 140);
     scene.add(particles.points);
 
     threeRef.current.renderer = renderer;
@@ -210,7 +210,8 @@ export default function BurnCarousel({
           dt,
           eased,
           material.uniforms.uIgnition.value,
-          material.uniforms.uSeed.value
+          material.uniforms.uSeed.value,
+          material.uniforms.uContainerAspect.value
         );
 
         if (rawProgress >= 1) {
