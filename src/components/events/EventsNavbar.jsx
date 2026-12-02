@@ -42,7 +42,7 @@ export default function EventsNavbar() {
             />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-7" aria-label="Event Management Navigation">
+          <nav className="hidden md:flex items-center gap-10 lg:gap-14" aria-label="Event Management Navigation">
             {EVENT_NAV_LINKS.map((link) => (
               <NavLink
                 key={link.path}
