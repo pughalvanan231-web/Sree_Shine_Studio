@@ -142,8 +142,8 @@ const SHOWCASE_ITEMS = [
     date: "2026",
     bgGradient: "from-[#211a29] via-[#16111c] to-[#0e0a12]",
     accentBorder: "border-[#a78bfa]/25",
-    mainImage: NamingCeremonyMainImg,
-    subImage1: NamingCeremonySub1Img,
+    mainImage: NamingCeremonySub1Img,
+    subImage1: NamingCeremonyMainImg,
     subImage2: NamingCeremonySub2Img,
     summary: "Memorable baby naming ceremonies centered around floral-draped cradles, soft pastel stage lighting, personalized name reveals, and warm family dining.",
     deliverables: [
