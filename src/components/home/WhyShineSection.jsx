@@ -27,7 +27,7 @@ const WHY_PILLARS = [
   {
     code: "06",
     title: "Regional Service Coverage",
-    detail: "Serving businesses, industries, and institutions across Coimbatore, Tiruppur, Erode, and Tamil Nadu.",
+    detail: "Coimbatore, Tiruppur, Erode, and Tamil Nadu.",
   },
 ];
 

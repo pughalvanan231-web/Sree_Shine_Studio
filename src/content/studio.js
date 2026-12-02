@@ -10,7 +10,7 @@ export const STUDIO_INFO = {
   location: {
     city: "Coimbatore, Tiruppur & Erode",
     operatingLocations: ["Coimbatore", "Tiruppur", "Erode"],
-    serviceArea: "Serving businesses, industries, and institutions across Coimbatore, Tiruppur, Erode, and Tamil Nadu",
+    serviceArea: " Coimbatore, Tiruppur, Erode, and Tamil Nadu",
     state: "Tamil Nadu",
     country: "India",
     address: "Coimbatore, Tirupur & Erode",
