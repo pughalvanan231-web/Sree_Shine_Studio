@@ -151,7 +151,7 @@ export default function FlolapoHero() {
             </h1>
           </div>
 
-        </div>
+        </div>l̥
 
       </div>
 
