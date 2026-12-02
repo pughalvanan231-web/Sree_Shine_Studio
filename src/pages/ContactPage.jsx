@@ -1,6 +1,21 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useSearchParams, Link } from "react-router-dom";
-import { ArrowRight, Star, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import {
+  ArrowRight,
+  Star,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  ChevronDown,
+  Check,
+  Sparkles,
+  Utensils,
+  Code2,
+  Palette,
+  Store,
+  Layers,
+} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import SeoMeta from "../components/SeoMeta";
 import { COMPANY_PROFILE } from "../content/company";
 import { submitInquiry, buildWhatsAppInquiryUrl } from "../utils/inquiryService";
@@ -28,12 +43,42 @@ const ARC_CARDS = [
 ];
 
 const SERVICE_CATEGORIES = [
-  "Corporate Event Management (Conferences, Launches, Annual Day, Outings, Festive)",
-  "Catering & Hospitality (Multi-Cuisine, Buffet, Live Counters, Gala Dining)",
-  "Corporate IT Services (Web, Mobile App, E-Commerce, Enterprise Portals, Cloud)",
-  "Digital & Creative Services (SEO, Paid Ads, UI/UX, Branding, Brochures)",
-  "Visual Merchandising (Retail Displays, Exhibition Stalls, Signage, POS)",
-  "A-to-Z Integrated Package (Multiple Divisions)",
+  {
+    value: "Corporate Event Management (Conferences, Launches, Annual Day, Outings, Festive)",
+    label: "Corporate Event Management",
+    subtitle: "Conferences, Launches, Annual Day, Outings, Festive",
+    icon: Sparkles,
+  },
+  {
+    value: "Catering & Hospitality (Multi-Cuisine, Buffet, Live Counters, Gala Dining)",
+    label: "Catering & Hospitality",
+    subtitle: "Multi-Cuisine, Buffet, Live Counters, Gala Dining",
+    icon: Utensils,
+  },
+  {
+    value: "Corporate IT Services (Web, Mobile App, E-Commerce, Enterprise Portals, Cloud)",
+    label: "Corporate IT Services",
+    subtitle: "Web, Mobile App, E-Commerce, Enterprise Portals, Cloud",
+    icon: Code2,
+  },
+  {
+    value: "Digital & Creative Services (SEO, Paid Ads, UI/UX, Branding, Brochures)",
+    label: "Digital & Creative Services",
+    subtitle: "SEO, Paid Ads, UI/UX, Branding, Brochures",
+    icon: Palette,
+  },
+  {
+    value: "Visual Merchandising (Retail Displays, Exhibition Stalls, Signage, POS)",
+    label: "Visual Merchandising",
+    subtitle: "Retail Displays, Exhibition Stalls, Signage, POS",
+    icon: Store,
+  },
+  {
+    value: "A-to-Z Integrated Package (Multiple Divisions)",
+    label: "A-to-Z Integrated Package",
+    subtitle: "Multiple Divisions — End-to-End Execution",
+    icon: Layers,
+  },
 ];
 
 export default function ContactPage() {
@@ -48,8 +93,34 @@ export default function ContactPage() {
     message: "",
     agree: false,
   });
+  const [serviceMenuOpen, setServiceMenuOpen] = useState(false);
+  const serviceDropdownRef = useRef(null);
   const [status, setStatus] = useState("idle");
   const [errorMsg, setErrorMsg] = useState("");
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        serviceDropdownRef.current &&
+        !serviceDropdownRef.current.contains(event.target)
+      ) {
+        setServiceMenuOpen(false);
+      }
+    };
+    const handleEscape = (event) => {
+      if (event.key === "Escape") setServiceMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  const selectedServiceObj = SERVICE_CATEGORIES.find(
+    (item) => item.value === formData.service || item.label === formData.service
+  );
 
   const cleanPhone = COMPANY_PROFILE.contact.phone.replace(/\D/g, "");
   const whatsappHref = cleanPhone
@@ -280,27 +351,115 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div>
-                      <label
-                        htmlFor="service"
-                        className="block text-xs font-semibold text-[#141414] mb-1.5"
-                      >
+                    <div className="relative" ref={serviceDropdownRef}>
+                      <label className="block text-xs font-semibold text-[#141414] mb-1.5">
                         Service category *
                       </label>
-                      <select
-                        id="service"
-                        name="service"
-                        value={formData.service}
-                        onChange={handleChange}
-                        className="w-full rounded-xl bg-[#EAE2D6] px-4 py-3 text-sm text-[#141414] border border-transparent focus:border-[#C8A25D] focus:bg-white focus:outline-none transition-colors"
+                      <button
+                        type="button"
+                        aria-haspopup="listbox"
+                        aria-expanded={serviceMenuOpen}
+                        onClick={() => setServiceMenuOpen((prev) => !prev)}
+                        className={`w-full rounded-xl px-4 py-3 text-left text-sm border transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                          serviceMenuOpen
+                            ? "bg-white border-[#C8A25D] shadow-[0_0_0_3px_rgba(200,162,93,0.18)]"
+                            : "bg-[#EAE2D6] border-transparent hover:bg-[#E4DACB]"
+                        }`}
                       >
-                        <option value="">Select a service...</option>
-                        {SERVICE_CATEGORIES.map((cat) => (
-                          <option key={cat} value={cat}>
-                            {cat}
-                          </option>
-                        ))}
-                      </select>
+                        {selectedServiceObj ? (
+                          <span className="flex items-center gap-3 min-w-0">
+                            <span className="w-7 h-7 rounded-lg bg-[#141414] text-[#C8A25D] flex items-center justify-center shrink-0">
+                              <selectedServiceObj.icon className="w-3.5 h-3.5" />
+                            </span>
+                            <span className="truncate font-semibold text-[#141414]">
+                              {selectedServiceObj.label}
+                            </span>
+                          </span>
+                        ) : formData.service ? (
+                          <span className="truncate font-semibold text-[#141414]">
+                            {formData.service}
+                          </span>
+                        ) : (
+                          <span className="text-[#8E867B]">
+                            Choose a division or service...
+                          </span>
+                        )}
+                        <ChevronDown
+                          className={`w-4 h-4 text-[#5E574D] shrink-0 transition-transform duration-200 ${
+                            serviceMenuOpen ? "rotate-180 text-[#9C7741]" : ""
+                          }`}
+                        />
+                      </button>
+
+                      <AnimatePresence>
+                        {serviceMenuOpen && (
+                          <motion.div
+                            role="listbox"
+                            initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                            transition={{ duration: 0.16, ease: "easeOut" }}
+                            className="absolute left-0 right-0 z-30 mt-2 rounded-2xl bg-[#FAF7F2] border border-[#DFD5C5] shadow-[0_24px_60px_rgba(20,20,20,0.16)] p-2 space-y-1 max-h-72 overflow-y-auto"
+                          >
+                            {SERVICE_CATEGORIES.map((cat) => {
+                              const Icon = cat.icon;
+                              const isSelected =
+                                formData.service === cat.value ||
+                                formData.service === cat.label;
+                              return (
+                                <button
+                                  key={cat.value}
+                                  type="button"
+                                  role="option"
+                                  aria-selected={isSelected}
+                                  onClick={() => {
+                                    setFormData((prev) => ({
+                                      ...prev,
+                                      service: cat.value,
+                                    }));
+                                    setServiceMenuOpen(false);
+                                    if (errorMsg) setErrorMsg("");
+                                  }}
+                                  className={`w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all cursor-pointer ${
+                                    isSelected
+                                      ? "bg-[#141414] text-white shadow-sm"
+                                      : "hover:bg-[#EFE7DA] text-[#141414]"
+                                  }`}
+                                >
+                                  <span
+                                    className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                                      isSelected
+                                        ? "bg-[#C8A25D] text-[#141414]"
+                                        : "bg-[#EAE2D6] text-[#9C7741]"
+                                    }`}
+                                  >
+                                    <Icon className="w-4 h-4" />
+                                  </span>
+                                  <div className="min-w-0 flex-1">
+                                    <div className="text-xs sm:text-sm font-semibold leading-tight">
+                                      {cat.label}
+                                    </div>
+                                    <div
+                                      className={`text-[11px] truncate mt-0.5 ${
+                                        isSelected
+                                          ? "text-white/70"
+                                          : "text-[#787066]"
+                                      }`}
+                                    >
+                                      {cat.subtitle}
+                                    </div>
+                                  </div>
+                                  {isSelected && (
+                                    <span className="w-5 h-5 rounded-full bg-[#C8A25D] text-[#141414] flex items-center justify-center shrink-0">
+                                      <Check className="w-3 h-3 stroke-[3]" />
+                                    </span>
+                                  )}
+                                </button>
+                              );
+                            })}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
 
                     <div>
