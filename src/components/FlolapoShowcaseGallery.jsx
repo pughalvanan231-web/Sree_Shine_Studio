@@ -5,6 +5,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import DetailModal from "./DetailModal";
 import RingsImg from "../assets/images/Rings.jpg";
+import BabyShowerCoverImg from "../assets/images/baby-shower-cover.jpg";
+import PubertyCoverImg from "../assets/images/puberty-cover.jpg";
+import NamingCeremonyCoverImg from "../assets/images/naming-ceremony-cover.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -93,7 +96,7 @@ const SHOWCASE_ITEMS = [
     date: "2026",
     bgGradient: "from-[#182226] via-[#10171a] to-[#0a0e10]",
     accentBorder: "border-[#38bdf8]/25",
-    mainImage: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
+    mainImage: BabyShowerCoverImg,
     subImage1: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80",
     summary: "Warm Seemantham and baby shower celebrations styled with pastel floral arches, themed photo corners, interactive family games, and curated treats.",
     deliverables: [
@@ -111,7 +114,7 @@ const SHOWCASE_ITEMS = [
     date: "2026",
     bgGradient: "from-[#211a29] via-[#16111c] to-[#0e0a12]",
     accentBorder: "border-[#a78bfa]/25",
-    mainImage: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1200&q=80",
+    mainImage: NamingCeremonyCoverImg,
     subImage1: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80",
     summary: "Memorable baby naming ceremonies centered around floral-draped cradles, soft pastel stage lighting, personalized name reveals, and warm family dining.",
     deliverables: [
@@ -129,7 +132,7 @@ const SHOWCASE_ITEMS = [
     date: "2026",
     bgGradient: "from-[#261822] via-[#1a1017] to-[#100a0e]",
     accentBorder: "border-[#ec4899]/25",
-    mainImage: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
+    mainImage: PubertyCoverImg,
     subImage1: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80",
     summary: "Graceful traditional puberty ceremony planning with heritage floral mandaps, ceremonial seating, Nadaswaram acoustics, and authentic banana-leaf dining.",
     deliverables: [
