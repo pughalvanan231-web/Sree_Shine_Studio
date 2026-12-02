@@ -751,12 +751,9 @@ export default function ContactPage({ division = "it" }) {
         </div>
       </section>
 
-      {/* MIDDLE SECTION: Radial Arc of Tilted Event Cards + Central 4.1 Rating & CTA */}
-      <section
-        className={`relative pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden ${
-          isEvents ? "bg-[#050505] text-[#ECE5D8]" : "bg-[#FAF7F2] text-[#141414]"
-        }`}
-      >
+      {/* MIDDLE SECTION: Radial Arc of Tilted Event Cards + Central 4.1 Rating & CTA (Events Only) */}
+      {isEvents && (
+      <section className="relative pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden bg-[#050505] text-[#ECE5D8]">
         <div className="site-container relative">
           {/* Desktop Radial Arc */}
           <div className="hidden lg:block relative h-[290px] w-full max-w-5xl mx-auto pointer-events-none select-none">
@@ -865,6 +862,7 @@ export default function ContactPage({ division = "it" }) {
           </div>
         </div>
       </section>
+      )}
     </>
   );
 }
