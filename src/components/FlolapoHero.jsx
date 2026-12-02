@@ -138,16 +138,16 @@ export default function FlolapoHero() {
             />
           </div>
 
-          {/* Sized "EVENTS" Title Overlay (100% Contained on all Viewports) */}
+          {/* Sized "EVENT MANAGEMENT" Title Overlay (100% Contained on all Viewports) */}
           <div className="relative z-30 -mt-6 sm:-mt-12 md:-mt-16 text-center pointer-events-none w-full max-w-full px-1">
             <h1
-              className="font-bold uppercase text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.75)] leading-none select-none tracking-normal sm:tracking-[0.04em]"
+              className="font-bold uppercase text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.75)] leading-none select-none tracking-normal sm:tracking-[0.04em] whitespace-nowrap"
               style={{
                 fontFamily: "'Bebas Neue', 'Oswald', 'Six Caps', sans-serif",
-                fontSize: "clamp(2.3rem, 12vw, 9.5rem)",
+                fontSize: "clamp(1.7rem, 7.8vw, 6.2rem)",
               }}
             >
-              <SplitCharReveal text="EVENTS" delay={0.12} />
+              <SplitCharReveal text="EVENT MANAGEMENT" delay={0.12} />
             </h1>
           </div>
 
