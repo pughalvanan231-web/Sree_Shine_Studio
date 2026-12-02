@@ -280,10 +280,30 @@ export default function FlolapoShowcaseGallery() {
       ScrollTrigger.refresh();
     }, 250);
 
+    const isMobile = window.innerWidth < 768;
+
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray(".editorial-showcase-canvas");
 
       cards.forEach((card, i) => {
+        const cardImg = card.querySelector("img");
+        if (cardImg) {
+          gsap.fromTo(
+            cardImg,
+            { scale: 1.0 },
+            {
+              scale: isMobile ? 1.06 : 1.12,
+              ease: "none",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 90%",
+                end: "center 35%",
+                scrub: 0.7,
+              },
+            }
+          );
+        }
+
         if (i < cards.length - 1) {
           const nextCard = cards[i + 1];
           const innerContent = card.querySelector(".editorial-canvas-inner");

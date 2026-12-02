@@ -1,5 +1,8 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowRight } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HeroBg from "../assets/images/download (1).jpg";
 import WaterRippleBackground from "./WaterRippleBackground";
 import { SplitCharReveal, MagneticWrapper } from "./motion/MotionPrimitives";
@@ -8,7 +11,46 @@ import ElegantGoldRingImg from "../assets/images/Elegant Gold Wedding Ring Set_ 
 import BridalScentImg from "../assets/images/Bridal Scent.jpg";
 import Download2Img from "../assets/images/download (2).jpg";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function FlolapoHero() {
+  const sectionRef = useRef(null);
+  const bgLayerRef = useRef(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      if (bgLayerRef.current) {
+        gsap.fromTo(
+          bgLayerRef.current,
+          { scale: 1.18 },
+          {
+            scale: 1.0,
+            duration: 3.2,
+            ease: "power2.out",
+            clearProps: "willChange",
+          }
+        );
+      }
+
+      gsap.to(".hero-collage-stage", {
+        yPercent: -6,
+        scale: 0.97,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.6,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   const handleScrollToExplore = () => {
     const el = document.getElementById("selected-works");
     if (el) {
@@ -17,11 +59,14 @@ export default function FlolapoHero() {
   };
 
   return (
-    <section className="relative min-h-[92svh] sm:min-h-screen w-full flex flex-col justify-between pt-24 sm:pt-28 pb-8 sm:pb-10 bg-[#0a0a0a] text-white overflow-hidden select-none">
+    <section
+      ref={sectionRef}
+      className="relative min-h-[92svh] sm:min-h-screen w-full flex flex-col justify-between pt-24 sm:pt-28 pb-8 sm:pb-10 bg-[#0a0a0a] text-white overflow-hidden select-none"
+    >
 
 
-      {/* Premium Water Ripple Background */}
-      <div className="absolute inset-0 z-0">
+      {/* Premium Water Ripple Background with Cinematic Camera Pull-Back */}
+      <div ref={bgLayerRef} className="absolute inset-0 z-0 will-change-transform">
         <WaterRippleBackground
           imageUrl={HeroBg}
           dropRadius={10}
@@ -48,7 +93,7 @@ export default function FlolapoHero() {
       <div className="absolute inset-0 z-[1] pointer-events-none backdrop-blur-sm bg-black/00" />
 
       {/* Main Photographic Collage Stage */}
-      <div className="site-container relative z-10 my-auto flex flex-col items-center justify-center py-4 sm:py-8 pointer-events-none">
+      <div className="hero-collage-stage site-container relative z-10 my-auto flex flex-col items-center justify-center py-4 sm:py-8 pointer-events-none">
 
         {/* Collage Wrapper */}
         <div className="relative w-full max-w-3xl sm:max-w-4xl mx-auto flex flex-col items-center">

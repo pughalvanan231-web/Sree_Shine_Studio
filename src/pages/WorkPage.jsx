@@ -77,7 +77,7 @@ export default function WorkPage() {
                     <ResponsiveImage
                       src={project.thumbnail}
                       alt={project.title}
-                      className="group-hover:scale-105 transition-transform duration-500"
+                      className="group-hover:scale-[1.08] transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                     />
                   </div>
                   <div className="p-5 flex-1 flex flex-col justify-between space-y-3">

@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import gsap from "gsap";
 import ResponsiveImage from "../ResponsiveImage";
 import { MEDIA_MANIFEST } from "../../content/mediaManifest";
 
@@ -23,6 +24,7 @@ const SLIDES = [
 
 export default function HeroSlider() {
   const [index, setIndex] = useState(0);
+  const imageWrapRef = useRef(null);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -30,6 +32,26 @@ export default function HeroSlider() {
     }, 5500);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion || !imageWrapRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        imageWrapRef.current,
+        { scale: 1.18 },
+        {
+          scale: 1.0,
+          duration: 3.0,
+          ease: "power2.out",
+          clearProps: "willChange",
+        }
+      );
+    }, imageWrapRef);
+
+    return () => ctx.revert();
+  }, [index]);
 
   const prevSlide = () =>
     setIndex((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
@@ -39,12 +61,14 @@ export default function HeroSlider() {
 
   return (
     <section className="relative w-full h-[55vh] sm:h-[68vh] lg:h-[76vh] bg-slate-900 overflow-hidden">
-      <ResponsiveImage
-        src={current.src}
-        alt={current.alt}
-        priority={true}
-        className="w-full h-full object-cover"
-      />
+      <div ref={imageWrapRef} className="w-full h-full will-change-transform">
+        <ResponsiveImage
+          src={current.src}
+          alt={current.alt}
+          priority={true}
+          className="w-full h-full object-cover"
+        />
+      </div>
       <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent pointer-events-none" />
 
       <button
