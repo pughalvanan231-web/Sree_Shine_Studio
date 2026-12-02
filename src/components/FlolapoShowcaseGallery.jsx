@@ -6,16 +6,32 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import DetailModal from "./DetailModal";
 import RingsImg from "../assets/images/Rings.jpg";
 import BabyShowerCoverImg from "../assets/images/baby-shower-cover.jpg";
+import BabyShowerLeftImg from "../assets/images/baby-shower-left.jpg";
+import BabyShowerRightImg from "../assets/images/baby-shower-right.jpg";
 import PubertyCoverImg from "../assets/images/puberty-cover.jpg";
+import PubertyLeftImg from "../assets/images/puberty-left.jpg";
+import PubertyRightImg from "../assets/images/puberty-right.jpg";
 import NamingCeremonyMainImg from "../assets/images/naming-ceremony-main.jpg";
 import NamingCeremonySub1Img from "../assets/images/naming-ceremony-1.jpg";
 import NamingCeremonySub2Img from "../assets/images/naming-ceremony-2.jpg";
 import WeddingCoverImg from "../assets/images/wedding-cover.jpg";
 import ReceptionCoverImg from "../assets/images/reception-cover.jpg";
 import ReceptionLeftImg from "../assets/images/reception-left.jpg";
+import ReceptionRightImg from "../assets/images/reception-right.jpg";
 import HousewarmingMainImg from "../assets/images/housewarming-main.jpg";
 import HousewarmingSub1Img from "../assets/images/housewarming-1.jpg";
 import HousewarmingSub2Img from "../assets/images/housewarming-2.jpg";
+import EngagementMainImg from "../assets/images/engagement-main.jpg";
+import EngagementSub1Img from "../assets/images/engagement-1.jpg";
+import EngagementSub2Img from "../assets/images/engagement-2.jpg";
+import BirthdayMainImg from "../assets/images/birthday-main.jpg";
+import BirthdaySub1Img from "../assets/images/birthday-1.jpg";
+import BirthdaySub2Img from "../assets/images/birthday-2.jpg";
+import DestinationWeddingMainImg from "../assets/images/destination-wedding-main.jpg";
+import DestinationWeddingSub1Img from "../assets/images/destination-wedding-1.jpg";
+import DestinationWeddingSub2Img from "../assets/images/destination-wedding-2.jpg";
+import OfficeCelebrationMainImg from "../assets/images/office-celebration-main.jpg";
+import OfficeCelebrationSub1Img from "../assets/images/office-celebration-1.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,7 +65,7 @@ const SHOWCASE_ITEMS = [
     accentBorder: "border-[#e879f9]/25",
     mainImage: ReceptionCoverImg,
     subImage1: ReceptionLeftImg,
-    subImage2: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=600&q=80",
+    subImage2: ReceptionRightImg,
     summary: "Glamorous wedding reception evenings featuring red-carpet welcome tunnels, illuminated couple stages, live music, and multi-cuisine banquet dining.",
     deliverables: [
       "Grand Couple Stage & Floral Chandeliers",
@@ -66,9 +82,9 @@ const SHOWCASE_ITEMS = [
     date: "2026",
     bgGradient: "from-[#251f14] via-[#19150d] to-[#100d08]",
     accentBorder: "border-[#C8A25D]/30",
-    mainImage: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
-    subImage1: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80",
-    subImage2: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80",
+    mainImage: DestinationWeddingMainImg,
+    subImage1: DestinationWeddingSub1Img,
+    subImage2: DestinationWeddingSub2Img,
     summary: "Complete destination wedding planning—from venue scouting, mandap architecture, and Sangeet nights to guest travel and multi-day traditional feasts.",
     deliverables: [
       "Resort & Heritage Venue Management",
@@ -85,9 +101,9 @@ const SHOWCASE_ITEMS = [
     date: "2026",
     bgGradient: "from-[#261a1d] via-[#1a1113] to-[#100a0b]",
     accentBorder: "border-[#f43f5e]/25",
-    mainImage: RingsImg,
-    subImage1: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
-    subImage2: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
+    mainImage: EngagementMainImg,
+    subImage1: EngagementSub1Img,
+    subImage2: EngagementSub2Img,
     summary: "Intimate and grand engagement ceremonies featuring custom floral backdrops, ring-exchange staging, ambient lighting, and guest hospitality.",
     deliverables: [
       "Floral Stage & Ring-Exchange Backdrop",
@@ -105,7 +121,8 @@ const SHOWCASE_ITEMS = [
     bgGradient: "from-[#182226] via-[#10171a] to-[#0a0e10]",
     accentBorder: "border-[#38bdf8]/25",
     mainImage: BabyShowerCoverImg,
-    subImage1: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80",
+    subImage1: BabyShowerLeftImg,
+    subImage2: BabyShowerRightImg,
     summary: "Warm Seemantham and baby shower celebrations styled with pastel floral arches, themed photo corners, interactive family games, and curated treats.",
     deliverables: [
       "Pastel Floral & Swing Stage Backdrop",
@@ -142,7 +159,8 @@ const SHOWCASE_ITEMS = [
     bgGradient: "from-[#261822] via-[#1a1017] to-[#100a0e]",
     accentBorder: "border-[#ec4899]/25",
     mainImage: PubertyCoverImg,
-    subImage1: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80",
+    subImage1: PubertyLeftImg,
+    subImage2: PubertyRightImg,
     summary: "Graceful traditional puberty ceremony planning with heritage floral mandaps, ceremonial seating, Nadaswaram acoustics, and authentic banana-leaf dining.",
     deliverables: [
       "Traditional Lotus & Garland Stage Decor",
@@ -159,8 +177,9 @@ const SHOWCASE_ITEMS = [
     date: "2026",
     bgGradient: "from-[#161e29] via-[#0f141c] to-[#090c11]",
     accentBorder: "border-[#60a5fa]/25",
-    mainImage: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80",
-    subImage1: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80",
+    mainImage: BirthdayMainImg,
+    subImage1: BirthdaySub1Img,
+    subImage2: BirthdaySub2Img,
     summary: "Vibrant milestone and kids' birthday parties featuring bespoke 3D backdrops, organic balloon garlands, marquee lights, magicians, and live food stations.",
     deliverables: [
       "Custom Theme Arch & Marquee Number Lights",
@@ -289,8 +308,9 @@ const SHOWCASE_ITEMS = [
     date: "2026",
     bgGradient: "from-[#261820] via-[#1a1015] to-[#100a0d]",
     accentBorder: "border-[#f472b6]/20",
-    mainImage: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80",
-    subImage1: "https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&w=600&q=80",
+    mainImage: OfficeCelebrationMainImg,
+    mainObjectClass: "object-contain bg-[#100a0d]",
+    subImage1: OfficeCelebrationSub1Img,
     summary: "Vibrant in-office thematic decorations, cultural programs, and interactive activities tailored for Diwali, Pongal, Christmas, and Women's Day.",
     deliverables: [
       "Workplace & Lobby Festive Decor",

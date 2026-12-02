@@ -43,7 +43,8 @@ const PILLARS = [
   { num: "#04", label: "Ongoing Support" },
 ];
 
-export default function CurvedWorkShowcase() {
+export default function CurvedWorkShowcase({ theme = "light" }) {
+  const isDark = theme === "dark";
   const [activeIndex, setActiveIndex] = useState(3);
   const [isPaused, setIsPaused] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(null);
@@ -78,25 +79,33 @@ export default function CurvedWorkShowcase() {
 
   return (
     <section
-      className="py-16 sm:py-24 bg-white border-t border-gray-200 overflow-hidden"
+      className={`py-16 sm:py-24 border-t overflow-hidden ${
+        isDark
+          ? "bg-[#0a0a0a] text-[#ECE5D8] border-white/10"
+          : "bg-white text-[#111827] border-gray-200"
+      }`}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       <div className="site-container text-center space-y-4 mb-10 sm:mb-14">
-        <span className="text-xs sm:text-sm font-bold tracking-wide text-[#A67C1E] block">
+        <span className={`text-xs sm:text-sm font-bold tracking-wide block ${isDark ? "text-[#C8A25D]" : "text-[#A67C1E]"}`}>
           Behind the Executions
         </span>
-        <h2 className="text-3xl sm:text-5xl font-extrabold text-[#111827] tracking-tight leading-[1.1] max-w-2xl mx-auto">
+        <h2 className={`text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] max-w-2xl mx-auto ${isDark ? "text-[#ECE5D8]" : "text-[#111827]"}`}>
           Curious What Else We&apos;ve Created?
         </h2>
-        <p className="text-xs sm:text-sm text-gray-500 max-w-md mx-auto leading-relaxed">
+        <p className={`text-xs sm:text-sm max-w-md mx-auto leading-relaxed ${isDark ? "text-[#9CA3AF]" : "text-gray-500"}`}>
           Explore 26 real snapshots from our previous event setups, stage productions, and client celebrations.
         </p>
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             onClick={() => setLightboxIndex(activeIndex)}
-            className="inline-flex items-center gap-2.5 pl-5 pr-1.5 py-1.5 rounded-full bg-white border border-gray-200 shadow-sm hover:border-[#C8A25D] text-xs font-bold text-[#111827] transition-all cursor-pointer"
+            className={`inline-flex items-center gap-2.5 pl-5 pr-1.5 py-1.5 rounded-full border shadow-sm hover:border-[#C8A25D] text-xs font-bold transition-all cursor-pointer ${
+              isDark
+                ? "bg-[#121212] border-white/15 text-[#ECE5D8]"
+                : "bg-white border-gray-200 text-[#111827]"
+            }`}
           >
             <span>View Full Gallery ({total})</span>
             <span className="w-7 h-7 rounded-full bg-[#C8A25D] text-black flex items-center justify-center">
@@ -105,7 +114,11 @@ export default function CurvedWorkShowcase() {
           </button>
 
           <div
-            className="inline-flex items-center p-1 rounded-full bg-[#F9FAFB] border border-gray-200"
+            className={`inline-flex items-center p-1 rounded-full border ${
+              isDark
+                ? "bg-[#121212] border-white/15"
+                : "bg-[#F9FAFB] border-gray-200"
+            }`}
             role="tablist"
             aria-label="Gallery view mode"
           >
@@ -116,7 +129,11 @@ export default function CurvedWorkShowcase() {
               onClick={() => setViewMode("panoramic")}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === "panoramic"
-                  ? "bg-[#111827] text-white"
+                  ? isDark
+                    ? "bg-[#C8A25D] text-black"
+                    : "bg-[#111827] text-white"
+                  : isDark
+                  ? "text-[#9CA3AF] hover:text-white"
                   : "text-gray-600 hover:text-[#111827]"
               }`}
             >
@@ -129,7 +146,11 @@ export default function CurvedWorkShowcase() {
               onClick={() => setViewMode("spiral")}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === "spiral"
-                  ? "bg-[#111827] text-white"
+                  ? isDark
+                    ? "bg-[#C8A25D] text-black"
+                    : "bg-[#111827] text-white"
+                  : isDark
+                  ? "text-[#9CA3AF] hover:text-white"
                   : "text-gray-600 hover:text-[#111827]"
               }`}
             >
@@ -142,7 +163,11 @@ export default function CurvedWorkShowcase() {
               onClick={() => setViewMode("burn")}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === "burn"
-                  ? "bg-[#111827] text-white"
+                  ? isDark
+                    ? "bg-[#C8A25D] text-black"
+                    : "bg-[#111827] text-white"
+                  : isDark
+                  ? "text-[#9CA3AF] hover:text-white"
                   : "text-gray-600 hover:text-[#111827]"
               }`}
             >
@@ -241,10 +266,10 @@ export default function CurvedWorkShowcase() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
           {PILLARS.map((item) => (
             <div key={item.num} className="space-y-1">
-              <span className="text-xs font-extrabold text-[#A67C1E] block">
+              <span className={`text-xs font-extrabold block ${isDark ? "text-[#C8A25D]" : "text-[#A67C1E]"}`}>
                 {item.num}
               </span>
-              <span className="text-xs sm:text-sm font-medium text-gray-700 block">
+              <span className={`text-xs sm:text-sm font-medium block ${isDark ? "text-[#9CA3AF]" : "text-gray-700"}`}>
                 {item.label}
               </span>
             </div>

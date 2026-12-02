@@ -138,16 +138,7 @@ export default function FlolapoHero() {
             />
           </div>
 
-          {/* Bottom Peeking Photo: Silk Drape Saree */}
-          <div className="relative z-10 w-20 xs:w-24 sm:w-32 md:w-36 aspect-[3/4] bg-black border-2 sm:border-4 border-white rounded-xs overflow-hidden shadow-xl -mt-4 sm:-mt-10 hover:scale-105 transition-transform duration-300 pointer-events-auto">
-            <img
-              src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop"
-              alt="Silk and Product Photography"
-              className="w-full h-full object-cover"
-            />
-          </div>
-
-          {/* Sized "PHOTOGRAPHY" Title Overlay (100% Contained on all Viewports) */}
+          {/* Sized "EVENTS" Title Overlay (100% Contained on all Viewports) */}
           <div className="relative z-30 -mt-6 sm:-mt-12 md:-mt-16 text-center pointer-events-none w-full max-w-full px-1">
             <h1
               className="font-bold uppercase text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.75)] leading-none select-none tracking-normal sm:tracking-[0.04em]"

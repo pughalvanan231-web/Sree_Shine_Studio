@@ -17,7 +17,6 @@ const IT_COMPANY_LINKS = [
   { name: "IT Home", path: "/it" },
   { name: "About Us", path: "/about" },
   { name: "All IT & Digital Services", path: "/it-services" },
-  { name: "Portfolio", path: "/work" },
   { name: "Contact / Enquiry", path: "/contact" },
 ];
 

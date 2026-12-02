@@ -140,17 +140,6 @@ export default function Navbar() {
             </div>
 
             <NavLink
-              to="/work"
-              className={({ isActive }) =>
-                `text-sm font-medium transition-colors py-2 ${
-                  isActive ? "text-[#A67C1E] font-semibold" : "text-[#111827] hover:text-[#A67C1E]"
-                }`
-              }
-            >
-              Gallery
-            </NavLink>
-
-            <NavLink
               to="/contact"
               className={({ isActive }) =>
                 `text-sm font-medium transition-colors py-2 ${
@@ -246,13 +235,6 @@ export default function Navbar() {
               )}
             </div>
 
-            <NavLink
-              to="/work"
-              onClick={() => setMenuOpen(false)}
-              className="py-3 border-b border-gray-100 text-base font-semibold"
-            >
-              Gallery
-            </NavLink>
             <NavLink
               to="/contact"
               onClick={() => setMenuOpen(false)}

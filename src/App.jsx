@@ -45,6 +45,9 @@ export default function App() {
             <Route path="corporate-events/:serviceSlug" element={<ServiceTemplatePage divisionSlug="corporate-events" theme="dark" />} />
             <Route path="catering-hospitality" element={<DivisionPage divisionSlug="catering-hospitality" theme="dark" />} />
             <Route path="catering-hospitality/:serviceSlug" element={<ServiceTemplatePage divisionSlug="catering-hospitality" theme="dark" />} />
+            <Route path="work" element={<WorkPage />} />
+            <Route path="work/:slug" element={<ProjectDetailPage />} />
+            <Route path="work-category/:slug" element={<WorkCategoryPage />} />
           </Route>
 
           {/* WORLD 2: IT & Digital Services (Isolated Light Corporate Experience) */}
@@ -65,10 +68,6 @@ export default function App() {
 
             <Route path="visual-merchandising" element={<DivisionPage divisionSlug="visual-merchandising" />} />
             <Route path="visual-merchandising/:serviceSlug" element={<ServiceTemplatePage divisionSlug="visual-merchandising" />} />
-
-            <Route path="work" element={<WorkPage />} />
-            <Route path="work/:slug" element={<ProjectDetailPage />} />
-            <Route path="work-category/:slug" element={<WorkCategoryPage />} />
 
             <Route path="contact" element={<ContactPage />} />
             <Route path="*" element={<NotFoundPage />} />

@@ -274,12 +274,12 @@ export default function WelcomePage() {
           {/* Entry Actions: Dual Gateway */}
           <div
             ref={actionsRef}
-            className="mt-5 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 w-full px-4"
+            className="mt-5 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full px-4"
           >
             <Link
               to="/events"
               id="explore-event-management-btn"
-              className="w-full sm:w-auto min-h-[42px] px-6 py-2.5 bg-[#C8A25D] text-black hover:bg-[#DFB873] border border-[#C8A25D] font-syne font-bold text-xs uppercase tracking-widest cursor-pointer shadow-lg hover:shadow-xl transition-all inline-flex items-center justify-center gap-2 rounded-full active:scale-95"
+              className="w-full sm:w-auto min-h-[44px] px-7 py-3 bg-[#C8A25D] text-black hover:bg-[#DFB873] border border-[#C8A25D] font-syne font-bold text-xs uppercase tracking-widest cursor-pointer shadow-lg hover:shadow-xl transition-all inline-flex items-center justify-center gap-2.5 rounded-full active:scale-95"
               aria-label="Event Management — Open Event Management Experience"
             >
               <span>Event Management</span>
@@ -289,11 +289,11 @@ export default function WelcomePage() {
             <Link
               to="/it"
               id="explore-it-services-btn"
-              className="w-full sm:w-auto min-h-[42px] px-6 py-2.5 text-[#ECE5D8] hover:text-white hover:bg-white/10 rounded-full border border-white/20 text-xs uppercase tracking-widest font-medium cursor-pointer transition-all inline-flex items-center justify-center gap-2"
+              className="w-full sm:w-auto min-h-[44px] px-7 py-3 bg-[#ECE5D8] text-[#0a0a0a] hover:bg-white border border-[#ECE5D8] font-syne font-bold text-xs uppercase tracking-widest cursor-pointer shadow-lg hover:shadow-xl transition-all inline-flex items-center justify-center gap-2.5 rounded-full active:scale-95"
               aria-label="IT Services — Open IT & Corporate Services Experience"
             >
-              <Compass className="w-3.5 h-3.5 text-[#C8A25D]" />
               <span>IT Services</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#0a0a0a]" />
             </Link>
           </div>
         </main>
