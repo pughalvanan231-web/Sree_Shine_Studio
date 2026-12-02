@@ -32,6 +32,7 @@ import DestinationWeddingSub1Img from "../assets/images/destination-wedding-1.jp
 import DestinationWeddingSub2Img from "../assets/images/destination-wedding-2.jpg";
 import CateringRightImg from "../assets/images/catering-right.jpg";
 import LaunchLeftImg from "../assets/images/launch-left.jpg";
+import LaunchRightImg from "../assets/images/launch-right.jpg";
 import AwardsLeftImg from "../assets/images/awards-left.jpg";
 import AwardsCentreImg from "../assets/images/awards-centre.jpg";
 
@@ -238,7 +239,7 @@ const SHOWCASE_ITEMS = [
     accentBorder: "border-[#38bdf8]/20",
     mainImage: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80",
     subImage1: LaunchLeftImg,
-    subImage2: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=600&q=80",
+    subImage2: LaunchRightImg,
     summary: "Grand unveiling events for new products or brand announcements—combining synchronized lighting, stage reveals, and VIP press hosting.",
     deliverables: [
       "Dramatic Product Reveal Choreography",
