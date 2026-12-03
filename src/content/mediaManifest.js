@@ -6,6 +6,7 @@ import ItEditingImg from "../assets/images/it-editing.jpg";
 import ItDigitalMarketingImg from "../assets/images/it-digital-marketing.jpg";
 import ItUiUxImg from "../assets/images/it-ui-ux.jpg";
 import ItGraphicDesignImg from "../assets/images/it-graphic-design.jpg";
+import HrRecruitmentImg from "../assets/images/hr-recruitment.jpg";
 
 /**
  * Centralized Media & Image Manifest
@@ -195,8 +196,8 @@ export const MEDIA_MANIFEST = {
       objectPosition: "center center",
     },
     hrRecruitment: {
-      src: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80",
-      alt: "Corporate HR recruitment consultation and talent acquisition meeting",
+      src: HrRecruitmentImg,
+      alt: "Corporate HR recruitment interview and talent acquisition",
       objectPosition: "center center",
     },
   },
