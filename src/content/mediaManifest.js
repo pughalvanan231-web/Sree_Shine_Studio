@@ -1,9 +1,11 @@
 import OfficeCelebrationHookImg from "../assets/images/office-celebration-1.jpg";
 import WebDevLocalImg from "../assets/images/download (3).jpg";
-import VideoEditingLocalImg from "../assets/images/Editing 💻.jpg";
 import AppDevLocalImg from "../assets/images/Phantom.jpg";
-import DigitalMarketingLocalImg from "../assets/images/Premium Creative Agency Website Mockup _ Modern UI Presentation by Omnix Studio.jpg";
 import ProductPhotoLocalImg from "../assets/images/Top 5 Slideshow Video Creators for Stunning Visuals.jpg";
+import ItEditingImg from "../assets/images/it-editing.jpg";
+import ItDigitalMarketingImg from "../assets/images/it-digital-marketing.jpg";
+import ItUiUxImg from "../assets/images/it-ui-ux.jpg";
+import ItGraphicDesignImg from "../assets/images/it-graphic-design.jpg";
 
 /**
  * Centralized Media & Image Manifest
@@ -138,8 +140,8 @@ export const MEDIA_MANIFEST = {
       objectPosition: "center center",
     },
     digitalMarketing: {
-      src: DigitalMarketingLocalImg,
-      alt: "Digital marketing campaign presentation and creative UI mockup",
+      src: ItDigitalMarketingImg,
+      alt: "Digital marketing ecosystem and multi-channel growth strategy",
       objectPosition: "center center",
     },
     seo: {
@@ -163,13 +165,13 @@ export const MEDIA_MANIFEST = {
       objectPosition: "center center",
     },
     uiUxDesign: {
-      src: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=80",
-      alt: "UI/UX wireframing and brand design workspace",
+      src: ItUiUxImg,
+      alt: "UI/UX interface architecture and user journey design",
       objectPosition: "center center",
     },
     graphicBranding: {
-      src: "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=1200&q=80",
-      alt: "Corporate branding typography and identity design desk",
+      src: ItGraphicDesignImg,
+      alt: "Graphic design studio and creative brand illustration",
       objectPosition: "center center",
     },
     corporateBranding: {
@@ -183,8 +185,8 @@ export const MEDIA_MANIFEST = {
       objectPosition: "center center",
     },
     videoProduction: {
-      src: VideoEditingLocalImg,
-      alt: "Video editing timeline and promotional film production workspace",
+      src: ItEditingImg,
+      alt: "Video editing sequence timeline and color grading workspace",
       objectPosition: "center center",
     },
     productPhotography: {

@@ -4,11 +4,17 @@ import SeoMeta from "../components/SeoMeta";
 import ResponsiveImage from "../components/ResponsiveImage";
 import { DIVISION_META, getServicesByDivision } from "../content/serviceCatalog";
 
-const IT_DIVISION_KEYS = ["it-services", "creative-digital", "visual-merchandising"];
+const IT_DIVISION_KEYS = ["creative-digital", "it-services", "visual-merchandising"];
+const PRIORITY_SERVICE_ORDER = [
+  "video-production",
+  "digital-marketing",
+  "ui-ux-design",
+  "graphic-design",
+];
 
 export default function ServicesPage() {
-  const divisions = Object.entries(DIVISION_META).filter(([slug]) =>
-    IT_DIVISION_KEYS.includes(slug)
+  const divisions = IT_DIVISION_KEYS.map((key) => [key, DIVISION_META[key]]).filter(
+    ([, meta]) => Boolean(meta)
   );
 
   return (
@@ -37,7 +43,15 @@ export default function ServicesPage() {
         <section className="py-16 sm:py-20">
           <div className="site-container space-y-16">
             {divisions.map(([slug, meta]) => {
-              const items = getServicesByDivision(slug);
+              const rawItems = getServicesByDivision(slug);
+              const items = [...rawItems].sort((a, b) => {
+                const ia = PRIORITY_SERVICE_ORDER.indexOf(a.slug);
+                const ib = PRIORITY_SERVICE_ORDER.indexOf(b.slug);
+                if (ia === -1 && ib === -1) return 0;
+                if (ia === -1) return 1;
+                if (ib === -1) return -1;
+                return ia - ib;
+              });
               return (
                 <div key={slug} className="space-y-6">
                   <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-gray-200">
