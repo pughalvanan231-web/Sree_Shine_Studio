@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import gsap from "gsap";
 import ResponsiveImage from "../ResponsiveImage";
 import { MEDIA_MANIFEST } from "../../content/mediaManifest";
+import ItHeroDeskImg from "../../assets/images/it-hero-desk.jpg";
 
 const SLIDES = [
   {
@@ -11,8 +12,8 @@ const SLIDES = [
     caption: "Web Development · Enterprise Portals · Cloud Support",
   },
   {
-    src: MEDIA_MANIFEST.itDigital.uiUxDesign.src,
-    alt: MEDIA_MANIFEST.itDigital.uiUxDesign.alt,
+    src: ItHeroDeskImg,
+    alt: "Modern creative studio and IT workstation setup",
     caption: "UI/UX Design · App Development · Digital Products",
   },
   {
