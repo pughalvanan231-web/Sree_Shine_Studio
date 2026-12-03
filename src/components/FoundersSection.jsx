@@ -1,96 +1,154 @@
-import { User } from "lucide-react";
+import { Link } from "react-router-dom";
+import { User, Star, MessageSquare, Heart, Building2 } from "lucide-react";
 import { motion } from "framer-motion";
 
 const FOUNDERS = [
   {
     id: "founder-1",
-    badge: "Founder 01",
-    name: "FOUNDER NAME",
+    experience: "8+ yrs",
+    name: "Founder Name",
     role: "Co-Founder & Managing Director",
-    bio: "Leading Sunshine's vision across enterprise technology, creative production, and client partnerships.",
+    location: "Sunshine Corporate · Coimbatore",
+    rating: "4.1",
+    reviews: "Leadership",
     image: null, // Replace null with imported founder photo 1
-    pillBg: "bg-[#EFE7DA]",
-    textColor: "text-[#141414]",
-    roleColor: "text-[#6B5D4D]",
-    staggerClass: "md:-translate-y-4",
   },
   {
     id: "founder-2",
-    badge: "Founder 02",
-    name: "CO-FOUNDER NAME",
+    experience: "6+ yrs",
+    name: "Co-Founder Name",
     role: "Co-Founder & Creative Head",
-    bio: "Driving design systems, digital growth, and end-to-end execution across Tamil Nadu and beyond.",
+    location: "Sunshine IT & Events · Tamil Nadu",
+    rating: "4.1",
+    reviews: "Strategy & Design",
     image: null, // Replace null with imported founder photo 2
-    pillBg: "bg-[#E8C97A]",
-    textColor: "text-[#141414]",
-    roleColor: "text-[#4F3F1B]",
-    staggerClass: "md:translate-y-6",
   },
 ];
 
 export default function FoundersSection() {
   return (
-    <section className="py-20 sm:py-28 bg-[#0B0F17] text-[#ECE5D8] border-t border-white/10 overflow-hidden">
-      <div className="site-container">
-        <div className="text-center max-w-2xl mx-auto space-y-3 mb-16 sm:mb-20">
-          <span className="text-xs uppercase tracking-[0.22em] text-[#C8A25D] font-bold block">
-            Leadership
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Meet Our Founders
-          </h2>
-          <p className="text-xs sm:text-sm text-gray-400">
-            The leadership team behind Sunshine IT Services and Digital Solutions.
+    <section className="relative py-20 sm:py-28 bg-[#F6F8FB] text-[#111827] border-t border-gray-200/70 overflow-hidden">
+      {/* Subtle decorative background circles */}
+      <div
+        className="pointer-events-none absolute -right-24 -bottom-24 w-[460px] h-[460px] rounded-full border-[36px] border-white/70"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute left-1/3 top-10 w-[260px] h-[260px] rounded-full border-[24px] border-white/60"
+        aria-hidden="true"
+      />
+
+      <div className="site-container relative z-10">
+        {/* Header matching reference: small index + clean light-weight title */}
+        <div className="max-w-4xl mx-auto mb-12 sm:mb-14">
+          <div className="flex items-start gap-2">
+            <span className="text-xs font-bold text-[#C8A25D] mt-2">01</span>
+            <h2 className="text-4xl sm:text-5xl font-light tracking-tight text-[#111827]">
+              Founders
+            </h2>
+          </div>
+          <p className="mt-2 text-xs sm:text-sm text-gray-500 pl-6">
+            The leadership team behind Sunshine IT Services and Event Management.
           </p>
         </div>
 
-        {/* Staggered Capsule / Pill Founder Cards */}
-        <div className="flex flex-col md:flex-row items-center justify-center gap-10 md:gap-14 max-w-3xl mx-auto pb-6">
+        {/* Floating White Cards with Stacked Edge & Right-Side Action Pills */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 max-w-4xl mx-auto">
           {FOUNDERS.map((founder, idx) => (
             <motion.div
               key={founder.id}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5, delay: idx * 0.12 }}
-              whileHover={{ y: -8 }}
-              className={`group relative w-full max-w-[270px] sm:max-w-[285px] h-[470px] sm:h-[500px] rounded-full ${founder.pillBg} ${founder.staggerClass} flex flex-col justify-between overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45)] border border-white/15 transition-shadow`}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: idx * 0.1 }}
+              className="relative pr-5"
             >
-              {/* Top Header inside Pill */}
-              <div className="pt-12 sm:pt-14 px-6 text-center z-10">
-                <span className={`block text-[10px] font-bold uppercase tracking-[0.2em] ${founder.roleColor} opacity-80 mb-1.5`}>
-                  {founder.badge}
-                </span>
-                <h3 className={`text-lg sm:text-xl font-extrabold tracking-wide uppercase ${founder.textColor}`}>
+              {/* Subtle stacked card layers underneath */}
+              <div className="absolute inset-x-4 -bottom-2.5 h-6 rounded-2xl bg-white/75 border border-gray-200/60 shadow-sm" />
+              <div className="absolute inset-x-7 -bottom-4 h-6 rounded-2xl bg-white/50 border border-gray-200/40" />
+
+              {/* Main White Card */}
+              <div className="relative rounded-2xl bg-white border border-gray-100 shadow-[0_18px_45px_rgba(15,23,42,0.06)] px-7 pt-7 pb-8 text-center">
+                {/* Top-Left Experience Badge */}
+                <div className="absolute top-5 left-5 w-11 h-11 rounded-full bg-[#F8FAFC] border border-gray-100 flex items-center justify-center shadow-xs">
+                  <span className="text-[11px] font-bold text-[#111827]">
+                    {founder.experience}
+                  </span>
+                </div>
+
+                {/* Top-Right Online/Active Dot */}
+                <div className="absolute top-5 right-5 flex flex-col items-center gap-1">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  <span className="text-[9px] font-semibold uppercase tracking-widest text-gray-400 [writing-mode:vertical-rl]">
+                    Active
+                  </span>
+                </div>
+
+                {/* Circular Portrait Placeholder */}
+                <div className="relative w-28 h-28 mx-auto mt-2 mb-5 rounded-full bg-gradient-to-b from-[#F3F4F6] to-[#E5E7EB] border-4 border-white shadow-[0_8px_24px_rgba(15,23,42,0.08)] overflow-hidden flex items-center justify-center">
+                  {founder.image ? (
+                    <img
+                      src={founder.image}
+                      alt={founder.name}
+                      className="w-full h-full object-cover object-top"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center text-gray-400">
+                      <User className="w-10 h-10 text-[#9CA3AF]" />
+                      <span className="text-[9px] font-bold uppercase tracking-wider text-[#A67C1E] mt-1">
+                        Add Photo
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Serif Name & Role */}
+                <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#111827] leading-snug">
                   {founder.name}
                 </h3>
-                <p className={`text-xs font-medium mt-0.5 ${founder.roleColor}`}>
+                <p className="text-xs text-gray-400 mt-1">
                   {founder.role}
                 </p>
+
+                {/* Rating Row */}
+                <div className="flex items-center justify-center gap-2 mt-4">
+                  <div className="flex items-center gap-0.5">
+                    {[...Array(4)].map((_, i) => (
+                      <Star
+                        key={i}
+                        className="w-3.5 h-3.5 fill-[#F5B335] text-[#F5B335]"
+                      />
+                    ))}
+                    <Star className="w-3.5 h-3.5 text-[#F5B335]/40" />
+                  </div>
+                  <span className="text-[11px] font-semibold text-[#A67C1E]">
+                    {founder.rating} · {founder.reviews}
+                  </span>
+                </div>
+
+                {/* Location / Company Footer */}
+                <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-center gap-2 text-xs text-gray-500">
+                  <Building2 className="w-3.5 h-3.5 text-[#A67C1E]" />
+                  <span>{founder.location}</span>
+                </div>
               </div>
 
-              {/* Bottom Portrait Area inside Pill */}
-              <div className="relative w-full h-[64%] mt-auto flex items-end justify-center overflow-hidden">
-                {founder.image ? (
-                  <img
-                    src={founder.image}
-                    alt={founder.name}
-                    className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="w-[82%] h-[88%] mb-5 rounded-t-full rounded-b-full border-2 border-dashed border-[#141414]/25 bg-black/5 flex flex-col items-center justify-center p-5 text-center">
-                    <div className="w-16 h-16 rounded-full bg-[#141414] text-[#C8A25D] flex items-center justify-center shadow-lg mb-3 group-hover:scale-110 transition-transform">
-                      <User className="w-8 h-8" />
-                    </div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#141414]">
-                      Add Founder Photo
-                    </p>
-                    <p className="text-[11px] text-[#141414]/65 mt-1 leading-snug">
-                      Portrait fits seamlessly inside capsule
-                    </p>
-                  </div>
-                )}
+              {/* Right-Side Floating Circular Action Pills */}
+              <div className="absolute right-0 bottom-10 flex flex-col gap-2.5 z-20">
+                <Link
+                  to="/contact"
+                  aria-label={`Message ${founder.name}`}
+                  className="w-10 h-10 rounded-full bg-white border border-gray-100 shadow-md hover:shadow-lg flex items-center justify-center text-[#C8A25D] hover:scale-105 transition-transform"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                </Link>
+                <span
+                  aria-hidden="true"
+                  className="w-10 h-10 rounded-full bg-white border border-gray-100 shadow-md flex items-center justify-center text-rose-500"
+                >
+                  <Heart className="w-4 h-4" />
+                </span>
               </div>
             </motion.div>
           ))}
