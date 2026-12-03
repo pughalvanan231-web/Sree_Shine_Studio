@@ -273,6 +273,60 @@ export const SERVICE_CATALOG = [
     ],
     relatedSlugs: ["catering-hospitality-services", "product-launches", "annual-day-award-nights"],
   },
+  {
+    division: "corporate-events",
+    slug: "a-z-events",
+    title: "A-Z Events",
+    headline: "Complete A-Z Wedding, Cultural & Celebration Management",
+    summary:
+      "End-to-end event coordination covering decor, flowers, lighting, catering, photography, traditional music, guest hospitality, return gifts, and live streaming.",
+    heroImage: MEDIA_MANIFEST.corporateEvents.stageLighting,
+    gallery: [
+      MEDIA_MANIFEST.corporateEvents.stageLighting,
+      MEDIA_MANIFEST.corporateEvents.awardCeremony,
+      MEDIA_MANIFEST.catering.galaDining,
+    ],
+    deliverables: [
+      "Decoration",
+      "Flowers & Malai",
+      "Home Lights & Panthal",
+      "Catering",
+      "Buffet stall",
+      "Photography",
+      "DJ & Audio Setups",
+      "Vehicle Arrangements",
+      "Mehandi",
+      "Makeup & Jewels",
+      "Nadaswaram & Thavil",
+      "Seer Plates & Pooja Items",
+      "Invitation & E-Invitation",
+      "Welcome Girls (if needed)",
+      "Return Gifts",
+      "Valet Parking & Security",
+      "Kids Entertainment: Cartoon / Toy Entertainment",
+      "Room Bookings for Guests",
+      "LED Screen & Live Streaming",
+    ],
+    components: [
+      { title: "Decor, Flowers & Lighting", detail: "Stage decoration, fresh flowers & malai, and home lights & panthal setups." },
+      { title: "Catering, Buffet & Photography", detail: "Full-service catering, live buffet stalls, and candid & traditional photography." },
+      { title: "Music, Rituals & Styling", detail: "Nadaswaram & Thavil, DJ & audio setups, mehandi, makeup & jewels, and seer plates & pooja items." },
+      { title: "Hospitality, Logistics & Tech", detail: "Invitations & e-invitations, welcome girls, return gifts, vehicle & room bookings, valet & security, kids entertainment, and LED screen & live streaming." },
+    ],
+    process: [
+      { step: "01", title: "A-Z Requirement Checklist", detail: "Select the exact services needed across decor, rituals, catering, and logistics." },
+      { step: "02", title: "Vendor & Schedule Alignment", detail: "Coordinate timings for panthal, flowers, nadaswaram, makeup, and catering." },
+      { step: "03", title: "Venue & Guest Readiness", detail: "Prepare stage decor, buffet stalls, valet parking, guest rooms, and LED feeds." },
+      { step: "04", title: "Full-Day Execution", detail: "On-site coordinators manage every detail from welcome to return gifts." },
+    ],
+    faqs: [
+      {
+        question: "Can we customize and pick only specific services from the A-Z list?",
+        answer: "Yes. You can book the complete A-Z package or choose individual services like decoration, catering, photography, or hospitality.",
+      },
+    ],
+    relatedSlugs: ["event-photography-videography", "catering-hospitality-services", "annual-day-award-nights"],
+  },
 
   // ========================
   // B. CATERING & HOSPITALITY (7)

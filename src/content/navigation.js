@@ -15,6 +15,7 @@ export const PRIMARY_NAV = [
       { name: "Annual Day & Award Nights", path: "/corporate-events/annual-day-award-nights" },
       { name: "Catering & Hospitality", path: "/corporate-events/catering-hospitality-services" },
       { name: "Event Photography & Videography", path: "/corporate-events/event-photography-videography" },
+      { name: "A-Z Events", path: "/corporate-events/a-z-events" },
       { name: "Catering & Hospitality Overview", path: "/catering-hospitality" },
     ],
   },
