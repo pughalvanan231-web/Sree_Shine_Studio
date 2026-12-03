@@ -1,38 +1,13 @@
 import { useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import SpiralFunnel from "./SpiralFunnel";
+import { DRIVE_GALLERY_PHOTOS } from "../content/driveGallery";
 
-export const PREVIOUS_WORK_PHOTOS = [
-  "WhatsApp Image 2026-12-02 at 12.37.06 PM.jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.06 PM (1).jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.07 PM.jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.07 PM (1).jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.07 PM (2).jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.08 PM.jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.08 PM (1).jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.09 PM.jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.09 PM (1).jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.09 PM (2).jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.10 PM.jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.10 PM (1).jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.10 PM (2).jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.31 PM.jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.31 PM (1).jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.31 PM (2).jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.33 PM.jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.33 PM (1).jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.34 PM.jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.34 PM (1).jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.34 PM (2).jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.35 PM.jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.35 PM (1).jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.35 PM (2).jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.36 PM.jpeg",
-  "WhatsApp Image 2026-12-02 at 12.37.36 PM (1).jpeg",
-].map((file, idx) => ({
-  id: idx + 1,
-  src: encodeURI(`/reference image/${file}`),
-  alt: `Sunshine Previous Work Showcase ${idx + 1}`,
+export const PREVIOUS_WORK_PHOTOS = DRIVE_GALLERY_PHOTOS.slice(0, 20).map((photo, idx) => ({
+  id: photo.id,
+  src: photo.thumb,
+  full: photo.full,
+  alt: `Sunshine Event Showcase ${idx + 1}`,
 }));
 
 const PILLARS = [
@@ -94,7 +69,7 @@ export default function CurvedWorkShowcase({ theme = "light" }) {
           Curious What Else We&apos;ve Created?
         </h2>
         <p className={`text-xs sm:text-sm max-w-md mx-auto leading-relaxed ${isDark ? "text-[#9CA3AF]" : "text-gray-500"}`}>
-          Explore 26 real snapshots from our previous event setups, stage productions, and client celebrations.
+          Explore curated snapshots from our Google Drive event showcases, stage productions, and client celebrations.
         </p>
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <div

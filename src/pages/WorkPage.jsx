@@ -1,6 +1,7 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Play, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import SeoMeta from "../components/SeoMeta";
 import CurvedWorkShowcase from "../components/CurvedWorkShowcase";
 import {
@@ -9,50 +10,79 @@ import {
 } from "../content/driveGallery";
 import { cn } from "../utils/cn";
 
-const PAGE_SIZE = 24;
+const ALBUM_DEFS = [
+  { id: "wedding", label: "Wedding", start: 0, end: 38 },
+  { id: "reception", label: "Reception", start: 38, end: 76 },
+  { id: "pre-wedding", label: "Pre-Wedding", start: 76, end: 112 },
+  { id: "engagement", label: "Engagement", start: 112, end: 148 },
+  { id: "ceremonies", label: "Traditional Ceremonies", start: 148, end: 185 },
+  { id: "celebrations", label: "Celebrations", start: 185, end: 223 },
+];
 
 export default function WorkPage() {
   const [activeTab, setActiveTab] = useState("photos"); // "photos" | "videos"
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [activeAlbumId, setActiveAlbumId] = useState(null);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [activeVideo, setActiveVideo] = useState(null);
 
-  const visiblePhotos = DRIVE_GALLERY_PHOTOS.slice(0, visibleCount);
-  const hasMorePhotos = visibleCount < DRIVE_GALLERY_PHOTOS.length;
+  const albums = useMemo(
+    () =>
+      ALBUM_DEFS.map((def) => {
+        const photos = DRIVE_GALLERY_PHOTOS.slice(def.start, def.end);
+        return {
+          ...def,
+          cover: photos[0],
+          photos,
+        };
+      }).filter((a) => a.photos.length > 0),
+    []
+  );
 
-  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
-  const showPrev = useCallback(
-    () =>
-      setLightboxIndex((prev) =>
-        prev === null
-          ? null
-          : (prev - 1 + DRIVE_GALLERY_PHOTOS.length) % DRIVE_GALLERY_PHOTOS.length
-      ),
-    []
+  const activeAlbum = useMemo(
+    () => albums.find((a) => a.id === activeAlbumId) || null,
+    [albums, activeAlbumId]
   );
-  const showNext = useCallback(
-    () =>
-      setLightboxIndex((prev) =>
-        prev === null ? null : (prev + 1) % DRIVE_GALLERY_PHOTOS.length
-      ),
-    []
-  );
+
+  const openAlbum = (albumId) => {
+    setActiveAlbumId(albumId);
+    setSlideIndex(0);
+    setDirection(1);
+  };
+
+  const closeAlbum = useCallback(() => {
+    setActiveAlbumId(null);
+  }, []);
+
+  const showPrev = useCallback(() => {
+    if (!activeAlbum) return;
+    setDirection(-1);
+    setSlideIndex(
+      (prev) => (prev - 1 + activeAlbum.photos.length) % activeAlbum.photos.length
+    );
+  }, [activeAlbum]);
+
+  const showNext = useCallback(() => {
+    if (!activeAlbum) return;
+    setDirection(1);
+    setSlideIndex((prev) => (prev + 1) % activeAlbum.photos.length);
+  }, [activeAlbum]);
 
   useEffect(() => {
-    if (lightboxIndex === null && !activeVideo) return;
+    if (!activeAlbum && !activeVideo) return;
     const onKeyDown = (e) => {
       if (e.key === "Escape") {
-        closeLightbox();
+        closeAlbum();
         setActiveVideo(null);
       }
-      if (lightboxIndex !== null) {
+      if (activeAlbum) {
         if (e.key === "ArrowLeft") showPrev();
         if (e.key === "ArrowRight") showNext();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxIndex, activeVideo, closeLightbox, showPrev, showNext]);
+  }, [activeAlbum, activeVideo, closeAlbum, showPrev, showNext]);
 
   return (
     <>
@@ -72,7 +102,7 @@ export default function WorkPage() {
               Event Moments &amp; Highlight Films
             </h1>
             <p className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed">
-              Browse real moments captured across our weddings, receptions, traditional ceremonies, and corporate celebrations.
+              Select any collection below to view the full animated photo gallery or watch our highlight films.
             </p>
           </div>
         </section>
@@ -96,7 +126,7 @@ export default function WorkPage() {
                     : "bg-[#121212] text-[#9CA3AF] hover:text-white border border-white/15"
                 )}
               >
-                Event Photos ({DRIVE_GALLERY_PHOTOS.length})
+                Event Collections ({albums.length})
               </button>
               <button
                 type="button"
@@ -115,43 +145,39 @@ export default function WorkPage() {
             </div>
 
             {activeTab === "photos" ? (
-              <>
-                {/* Pure Image-Only Gallery Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                  {visiblePhotos.map((photo, idx) => (
-                    <button
-                      key={photo.id}
-                      type="button"
-                      onClick={() => setLightboxIndex(idx)}
-                      aria-label={`View event photo ${idx + 1}`}
-                      className="group rounded-2xl bg-[#121212] border border-white/10 hover:border-[#C8A25D]/50 overflow-hidden aspect-[4/3] block w-full cursor-pointer transition-colors"
-                    >
-                      <img
-                        src={photo.thumb}
-                        alt={`Sunshine event moment ${idx + 1}`}
-                        loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-                      />
-                    </button>
-                  ))}
-                </div>
-
-                {hasMorePhotos && (
-                  <div className="mt-12 text-center">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setVisibleCount((prev) =>
-                          Math.min(prev + PAGE_SIZE, DRIVE_GALLERY_PHOTOS.length)
-                        )
-                      }
-                      className="px-7 py-3.5 rounded-full bg-[#121212] hover:bg-[#C8A25D] text-[#ECE5D8] hover:text-black border border-white/15 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
-                    >
-                      Load More Photos ({DRIVE_GALLERY_PHOTOS.length - visibleCount} remaining)
-                    </button>
-                  </div>
-                )}
-              </>
+              /* Minimum 6 Clean Album Cover Cards (Click to open animated gallery) */
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {albums.map((album, idx) => (
+                  <motion.button
+                    key={album.id}
+                    type="button"
+                    onClick={() => openAlbum(album.id)}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: idx * 0.06 }}
+                    whileHover={{ y: -6 }}
+                    aria-label={`Open ${album.label} gallery`}
+                    className="group relative rounded-2xl bg-[#121212] border border-white/10 hover:border-[#C8A25D]/60 overflow-hidden aspect-[4/3] block w-full cursor-pointer shadow-xl"
+                  >
+                    <img
+                      src={album.cover.thumb}
+                      alt={album.label}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.08] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
+                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                      <span className="px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-xs font-bold tracking-wide text-[#ECE5D8] group-hover:border-[#C8A25D]/60 group-hover:text-[#C8A25D] transition-colors">
+                        {album.label}
+                      </span>
+                      <span className="text-[11px] font-semibold text-white/75">
+                        {album.photos.length} photos →
+                      </span>
+                    </div>
+                  </motion.button>
+                ))}
+              </div>
             ) : (
               /* Event Highlight Films Grid */
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
@@ -199,56 +225,112 @@ export default function WorkPage() {
         </section>
       </div>
 
-      {/* Image-Only Lightbox Modal */}
-      {lightboxIndex !== null && DRIVE_GALLERY_PHOTOS[lightboxIndex] && (
-        <div
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
-          onClick={closeLightbox}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Gallery image viewer"
-        >
-          <button
-            type="button"
-            onClick={closeLightbox}
-            aria-label="Close image"
-            className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+      {/* Animated Album Lightbox Viewer */}
+      <AnimatePresence>
+        {activeAlbum && activeAlbum.photos[slideIndex] && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6"
+            onClick={closeAlbum}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${activeAlbum.label} gallery`}
           >
-            <X className="w-5 h-5" />
-          </button>
+            {/* Top Bar */}
+            <div
+              className="flex items-center justify-between max-w-6xl w-full mx-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className="px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-[#C8A25D]">
+                {activeAlbum.label} · {slideIndex + 1} / {activeAlbum.photos.length}
+              </span>
+              <button
+                type="button"
+                onClick={closeAlbum}
+                aria-label="Close gallery"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
 
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              showPrev();
-            }}
-            aria-label="Previous image"
-            className="absolute left-4 sm:left-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
+            {/* Animated Center Stage */}
+            <div className="relative flex-1 flex items-center justify-center my-4 overflow-hidden">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showPrev();
+                }}
+                aria-label="Previous photo"
+                className="absolute left-2 sm:left-6 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-[#C8A25D] text-white hover:text-black flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
 
-          <img
-            src={DRIVE_GALLERY_PHOTOS[lightboxIndex].full}
-            alt={`Sunshine event moment ${lightboxIndex + 1}`}
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[88vh] max-w-[90vw] rounded-2xl object-contain shadow-2xl select-none"
-          />
+              <AnimatePresence mode="wait" custom={direction}>
+                <motion.img
+                  key={activeAlbum.photos[slideIndex].id}
+                  src={activeAlbum.photos[slideIndex].full}
+                  alt={`${activeAlbum.label} ${slideIndex + 1}`}
+                  custom={direction}
+                  initial={{ opacity: 0, x: direction * 60, scale: 0.96 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: direction * -60, scale: 0.96 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="max-h-[68vh] max-w-[88vw] rounded-2xl object-contain shadow-2xl select-none"
+                />
+              </AnimatePresence>
 
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              showNext();
-            }}
-            aria-label="Next image"
-            className="absolute right-4 sm:right-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
-        </div>
-      )}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showNext();
+                }}
+                aria-label="Next photo"
+                className="absolute right-2 sm:right-6 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-[#C8A25D] text-white hover:text-black flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Interactive Thumbnail Strip */}
+            <div
+              className="max-w-5xl w-full mx-auto flex items-center gap-2 overflow-x-auto py-2 px-1 no-scrollbar"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {activeAlbum.photos.map((photo, idx) => (
+                <button
+                  key={photo.id}
+                  type="button"
+                  onClick={() => {
+                    setDirection(idx >= slideIndex ? 1 : -1);
+                    setSlideIndex(idx);
+                  }}
+                  aria-label={`Select photo ${idx + 1}`}
+                  className={`w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                    idx === slideIndex
+                      ? "border-[#C8A25D] scale-105 opacity-100"
+                      : "border-transparent opacity-50 hover:opacity-85"
+                  }`}
+                >
+                  <img
+                    src={photo.thumb}
+                    alt=""
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Video Player Lightbox Modal */}
       {activeVideo && (
