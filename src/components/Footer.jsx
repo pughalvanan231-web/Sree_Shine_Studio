@@ -123,8 +123,7 @@ export default function Footer() {
                 <span className="text-white font-medium">Regions:</span> Coimbatore · Tiruppur · Erode
               </li>
               <li className="text-[11px] text-gray-500 pt-1">
-                Privacy Policy [PLACEHOLDER] · Terms [PLACEHOLDER]
-              </li>
+                Privacy Policy  </li>
             </ul>
           </div>
         </div>
