@@ -43,13 +43,13 @@ export default function CurvedWorkShowcase({ theme = "light" }) {
     setActiveIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
-  // Smooth auto-scroll (accelerates smoothly while mouse hovers over the showcase)
+  // Move only on mouse hover over the showcase (no automatic scrolling)
   useEffect(() => {
-    if (lightboxIndex !== null) return;
+    if (!isHovering || lightboxIndex !== null) return;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
 
-    const timer = setInterval(next, isHovering ? 900 : 2600);
+    const timer = setInterval(next, 900);
     return () => clearInterval(timer);
   }, [isHovering, lightboxIndex, next]);
 
@@ -68,8 +68,6 @@ export default function CurvedWorkShowcase({ theme = "light" }) {
           ? "bg-[#0a0a0a] text-[#ECE5D8] border-white/10"
           : "bg-white text-[#111827] border-gray-200"
       }`}
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
     >
       <div className="site-container text-center space-y-4 mb-10 sm:mb-14">
         <span className={`text-xs sm:text-sm font-bold tracking-wide block ${isDark ? "text-[#C8A25D]" : "text-[#A67C1E]"}`}>
@@ -135,7 +133,17 @@ export default function CurvedWorkShowcase({ theme = "light" }) {
           onSelect={(idx) => setLightboxIndex(idx)}
         />
       ) : (
-        <div className="relative w-full h-[300px] sm:h-[380px] md:h-[420px] flex items-center justify-center select-none">
+        <div
+          className="relative w-full h-[300px] sm:h-[380px] md:h-[420px] flex items-center justify-center select-none"
+          onMouseEnter={() => setIsHovering(true)}
+          onMouseLeave={() => setIsHovering(false)}
+          onWheel={(e) => {
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 10) {
+              if (e.deltaX > 0) next();
+              else prev();
+            }
+          }}
+        >
         <div
           className="relative w-full h-full flex items-center justify-center"
           style={{ perspective: "1200px" }}
