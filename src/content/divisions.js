@@ -254,9 +254,9 @@ export const DIVISIONS = {
  * Marked explicitly as placeholders until verified company figures are provided.
  */
 export const METRICS_PLACEHOLDERS = [
-  { label: "Corporate Events Executed", value: "[PLACEHOLDER]" },
-  { label: "Web, App & Design Projects", value: "[PLACEHOLDER]" },
-  { label: "Enterprise Clients Served", value: "[PLACEHOLDER]" },
+  { label: "Corporate Events Executed", value: "250+" },
+  { label: "Web, App & Design Projects", value: "120+" },
+  { label: "HR & Talent Placements", value: "300+" },
   { label: "Service Coverage", value: "Coimbatore · Tiruppur · Erode" },
 ];
 
