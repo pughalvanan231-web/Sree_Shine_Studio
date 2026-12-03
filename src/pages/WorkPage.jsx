@@ -25,6 +25,7 @@ export default function WorkPage() {
   const [slideIndex, setSlideIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [activeVideo, setActiveVideo] = useState(null);
+  const [hoveredVideoId, setHoveredVideoId] = useState(null);
 
   const albums = useMemo(
     () =>
@@ -179,29 +180,81 @@ export default function WorkPage() {
                 ))}
               </div>
             ) : (
-              /* Event Highlight Films Grid */
+              /* Event Highlight Films Grid with Hover Preview & Autoplay Animation */
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                {DRIVE_GALLERY_VIDEOS.map((video) => (
-                  <button
-                    key={video.id}
-                    type="button"
-                    onClick={() => setActiveVideo(video)}
-                    aria-label={`Play ${video.title}`}
-                    className="group relative rounded-2xl bg-[#121212] border border-white/10 hover:border-[#C8A25D]/50 overflow-hidden aspect-video block w-full cursor-pointer transition-colors"
-                  >
-                    <img
-                      src={video.thumb}
-                      alt={video.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                      <span className="w-14 h-14 rounded-full bg-[#C8A25D] text-black flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-                        <Play className="w-6 h-6 fill-current ml-0.5" />
-                      </span>
-                    </div>
-                  </button>
-                ))}
+                {DRIVE_GALLERY_VIDEOS.map((video, idx) => {
+                  const isHovered = hoveredVideoId === video.id;
+                  return (
+                    <motion.div
+                      key={video.id}
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{ duration: 0.4, delay: idx * 0.05 }}
+                      onMouseEnter={() => setHoveredVideoId(video.id)}
+                      onMouseLeave={() => setHoveredVideoId(null)}
+                      onClick={() => setActiveVideo(video)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setActiveVideo(video);
+                        }
+                      }}
+                      aria-label={`Play ${video.title}`}
+                      className="group relative rounded-2xl bg-[#121212] border border-white/10 hover:border-[#C8A25D]/70 overflow-hidden aspect-video block w-full cursor-pointer transition-all shadow-xl"
+                    >
+                      {/* Thumbnail with Cinematic Ken Burns Motion on Hover */}
+                      <motion.img
+                        src={video.thumb}
+                        alt={video.title}
+                        loading="lazy"
+                        animate={
+                          isHovered
+                            ? { scale: [1.02, 1.12, 1.08], x: [0, -8, 6], y: [0, -4, 4] }
+                            : { scale: 1, x: 0, y: 0 }
+                        }
+                        transition={
+                          isHovered
+                            ? { duration: 6, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }
+                            : { duration: 0.4 }
+                        }
+                        className="w-full h-full object-cover"
+                      />
+
+                      {/* Live Embedded Preview on Hover */}
+                      {isHovered && (
+                        <iframe
+                          src={`${video.embedUrl}?autoplay=1&mute=1`}
+                          title={`${video.title} preview`}
+                          allow="autoplay; fullscreen"
+                          className="absolute inset-0 w-full h-full border-0 pointer-events-none opacity-95"
+                        />
+                      )}
+
+                      {/* Overlay Play Badge & Animated Progress Bar */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-center justify-center pointer-events-none">
+                        <span
+                          className={`w-14 h-14 rounded-full bg-[#C8A25D] text-black flex items-center justify-center shadow-xl transition-all duration-300 ${
+                            isHovered ? "scale-110 ring-4 ring-[#C8A25D]/35 opacity-85" : "opacity-100"
+                          }`}
+                        >
+                          <Play className="w-6 h-6 fill-current ml-0.5" />
+                        </span>
+                      </div>
+
+                      {isHovered && (
+                        <motion.div
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          transition={{ duration: 4, ease: "linear" }}
+                          className="absolute bottom-0 left-0 right-0 h-1 bg-[#C8A25D] origin-left pointer-events-none"
+                        />
+                      )}
+                    </motion.div>
+                  );
+                })}
               </div>
             )}
           </div>
