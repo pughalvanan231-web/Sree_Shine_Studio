@@ -11,13 +11,158 @@ import {
 import { cn } from "../utils/cn";
 
 const ALBUM_DEFS = [
-  { id: "wedding", label: "Wedding", start: 0, end: 38 },
-  { id: "reception", label: "Reception", start: 38, end: 76 },
-  { id: "pre-wedding", label: "Pre-Wedding", start: 76, end: 112 },
-  { id: "engagement", label: "Engagement", start: 112, end: 148 },
-  { id: "ceremonies", label: "Traditional Ceremonies", start: 148, end: 185 },
-  { id: "celebrations", label: "Celebrations", start: 185, end: 223 },
+  { id: "wedding", label: "Wedding", layout: "circle-mosaic", start: 0, end: 38 },
+  { id: "reception", label: "Reception", layout: "prism-beams", start: 38, end: 76 },
+  { id: "pre-wedding", label: "Pre-Wedding", layout: "diagonal-inset", start: 76, end: 112 },
+  { id: "engagement", label: "Engagement", layout: "radial-arc", start: 112, end: 148 },
+  { id: "ceremonies", label: "Traditional Ceremonies", layout: "ribbon-flow", start: 148, end: 185 },
+  { id: "celebrations", label: "Celebrations", layout: "diamond-cluster", start: 185, end: 223 },
 ];
+
+function AlbumEditorialCollage({ album }) {
+  const imgs = album.photos.slice(0, 4);
+  const p0 = imgs[0]?.thumb;
+  const p1 = imgs[1]?.thumb || p0;
+  const p2 = imgs[2]?.thumb || p0;
+  const p3 = imgs[3]?.thumb || p1;
+
+  if (album.layout === "circle-mosaic") {
+    // Inspired by Image 2: Large Circle + Tilted Mosaic Tiles
+    return (
+      <div className="relative w-full h-full bg-[#101010] overflow-hidden p-3">
+        <div className="absolute right-3 top-3 w-[44%] h-[46%] rounded-2xl overflow-hidden rotate-6 border-2 border-white/20 shadow-lg group-hover:rotate-12 group-hover:scale-105 transition-all duration-500">
+          <img src={p1} alt="" loading="lazy" className="w-full h-full object-cover" />
+        </div>
+        <div className="absolute right-5 bottom-4 w-[42%] h-[42%] rounded-2xl overflow-hidden -rotate-6 border-2 border-white/20 shadow-lg group-hover:-rotate-12 group-hover:scale-105 transition-all duration-500">
+          <img src={p2} alt="" loading="lazy" className="w-full h-full object-cover" />
+        </div>
+        <div className="absolute left-3 top-1/2 -translate-y-1/2 w-[58%] aspect-square rounded-full overflow-hidden border-[3px] border-[#C8A25D]/80 shadow-2xl z-10 group-hover:scale-105 transition-transform duration-500">
+          <img src={p0} alt={album.label} loading="lazy" className="w-full h-full object-cover" />
+        </div>
+      </div>
+    );
+  }
+
+  if (album.layout === "prism-beams") {
+    // Inspired by Image 4: Diagonal Prism Fan Slices
+    return (
+      <div className="relative w-full h-full bg-[#0d0d0d] overflow-hidden">
+        <div
+          className="absolute inset-0 transition-transform duration-500 group-hover:-translate-x-1"
+          style={{ clipPath: "polygon(0 0, 38% 0, 26% 100%, 0 100%)" }}
+        >
+          <img src={p0} alt="" loading="lazy" className="w-full h-full object-cover" />
+        </div>
+        <div
+          className="absolute inset-0 transition-transform duration-500 group-hover:-translate-y-1"
+          style={{ clipPath: "polygon(40% 0, 70% 0, 56% 100%, 28% 100%)" }}
+        >
+          <img src={p1} alt="" loading="lazy" className="w-full h-full object-cover" />
+        </div>
+        <div
+          className="absolute inset-0 transition-transform duration-500 group-hover:translate-x-1"
+          style={{ clipPath: "polygon(72% 0, 100% 0, 100% 100%, 58% 100%)" }}
+        >
+          <img src={p2} alt="" loading="lazy" className="w-full h-full object-cover" />
+        </div>
+      </div>
+    );
+  }
+
+  if (album.layout === "diagonal-inset") {
+    // Inspired by Image 5: Angled Split Collage + Circular Inset
+    return (
+      <div className="relative w-full h-full bg-[#121212] overflow-hidden">
+        <div
+          className="absolute inset-0 transition-transform duration-500 group-hover:scale-105"
+          style={{ clipPath: "polygon(0 0, 62% 0, 44% 100%, 0 100%)" }}
+        >
+          <img src={p0} alt="" loading="lazy" className="w-full h-full object-cover" />
+        </div>
+        <div
+          className="absolute inset-0 transition-transform duration-500 group-hover:scale-105"
+          style={{ clipPath: "polygon(64% 0, 100% 0, 100% 100%, 46% 100%)" }}
+        >
+          <img src={p1} alt="" loading="lazy" className="w-full h-full object-cover" />
+        </div>
+        <div className="absolute right-5 bottom-5 w-[38%] aspect-square rounded-full overflow-hidden border-[3px] border-[#C8A25D] shadow-2xl z-10 group-hover:scale-110 transition-transform duration-500">
+          <img src={p2} alt="" loading="lazy" className="w-full h-full object-cover" />
+        </div>
+      </div>
+    );
+  }
+
+  if (album.layout === "radial-arc") {
+    // Inspired by Image 1: Sweeping Curved Arc Wedges
+    return (
+      <div className="relative w-full h-full bg-[#0f0f0f] overflow-hidden">
+        <div
+          className="absolute inset-0 group-hover:scale-105 transition-transform duration-500"
+          style={{ clipPath: "polygon(0 0, 56% 0, 34% 62%, 0 46%)" }}
+        >
+          <img src={p0} alt="" loading="lazy" className="w-full h-full object-cover" />
+        </div>
+        <div
+          className="absolute inset-0 group-hover:scale-105 transition-transform duration-500"
+          style={{ clipPath: "polygon(58% 0, 100% 0, 100% 52%, 36% 64%)" }}
+        >
+          <img src={p1} alt="" loading="lazy" className="w-full h-full object-cover" />
+        </div>
+        <div
+          className="absolute inset-0 group-hover:scale-105 transition-transform duration-500"
+          style={{ clipPath: "polygon(0 48%, 35% 65%, 52% 100%, 0 100%)" }}
+        >
+          <img src={p2} alt="" loading="lazy" className="w-full h-full object-cover" />
+        </div>
+        <div
+          className="absolute inset-0 group-hover:scale-105 transition-transform duration-500"
+          style={{ clipPath: "polygon(37% 66%, 100% 54%, 100% 100%, 54% 100%)" }}
+        >
+          <img src={p3} alt="" loading="lazy" className="w-full h-full object-cover" />
+        </div>
+      </div>
+    );
+  }
+
+  if (album.layout === "ribbon-flow") {
+    // Inspired by Image 3: Layered Winding Ribbon Strips
+    return (
+      <div className="relative w-full h-full bg-[#111111] overflow-hidden p-3 flex flex-col gap-2">
+        <div className="flex-1 grid grid-cols-2 gap-2 -skew-x-6 scale-[1.03]">
+          <div className="rounded-xl overflow-hidden border border-white/15 group-hover:scale-105 transition-transform duration-500">
+            <img src={p0} alt="" loading="lazy" className="w-full h-full object-cover" />
+          </div>
+          <div className="rounded-xl overflow-hidden border border-white/15 group-hover:scale-105 transition-transform duration-500">
+            <img src={p1} alt="" loading="lazy" className="w-full h-full object-cover" />
+          </div>
+        </div>
+        <div className="flex-1 grid grid-cols-2 gap-2 skew-x-6 scale-[1.03]">
+          <div className="rounded-xl overflow-hidden border border-white/15 group-hover:scale-105 transition-transform duration-500">
+            <img src={p2} alt="" loading="lazy" className="w-full h-full object-cover" />
+          </div>
+          <div className="rounded-xl overflow-hidden border border-white/15 group-hover:scale-105 transition-transform duration-500">
+            <img src={p3} alt="" loading="lazy" className="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // diamond-cluster (Celebrations)
+  return (
+    <div className="relative w-full h-full bg-[#101010] overflow-hidden p-3">
+      <div className="absolute left-3 top-3 w-[48%] h-[54%] rounded-2xl overflow-hidden -rotate-6 border-2 border-white/20 shadow-lg group-hover:-rotate-12 transition-transform duration-500">
+        <img src={p0} alt="" loading="lazy" className="w-full h-full object-cover" />
+      </div>
+      <div className="absolute right-3 top-5 w-[46%] h-[52%] rounded-2xl overflow-hidden rotate-6 border-2 border-white/20 shadow-lg group-hover:rotate-12 transition-transform duration-500">
+        <img src={p1} alt="" loading="lazy" className="w-full h-full object-cover" />
+      </div>
+      <div className="absolute left-1/2 -translate-x-1/2 bottom-3 w-[44%] aspect-square rounded-full overflow-hidden border-[3px] border-[#C8A25D]/85 shadow-2xl z-10 group-hover:scale-110 transition-transform duration-500">
+        <img src={p2} alt="" loading="lazy" className="w-full h-full object-cover" />
+      </div>
+    </div>
+  );
+}
 
 export default function WorkPage() {
   const [activeTab, setActiveTab] = useState("photos"); // "photos" | "videos"
@@ -85,6 +230,9 @@ export default function WorkPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [activeAlbum, activeVideo, closeAlbum, showPrev, showNext]);
 
+  const featuredFilm = DRIVE_GALLERY_VIDEOS[0];
+  const restFilms = DRIVE_GALLERY_VIDEOS.slice(1);
+
   return (
     <>
       <SeoMeta
@@ -103,7 +251,7 @@ export default function WorkPage() {
               Event Moments &amp; Highlight Films
             </h1>
             <p className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed">
-              Select any collection below to view the full animated photo gallery or watch our highlight films.
+              Select any collection below to view the full animated photo gallery or hover to preview our highlight films.
             </p>
           </div>
         </section>
@@ -146,7 +294,7 @@ export default function WorkPage() {
             </div>
 
             {activeTab === "photos" ? (
-              /* Minimum 6 Clean Album Cover Cards (Click to open animated gallery) */
+              /* Unique Editorial Collage Cards (Click to open animated gallery) */
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {albums.map((album, idx) => (
                   <motion.button
@@ -159,20 +307,15 @@ export default function WorkPage() {
                     transition={{ duration: 0.45, delay: idx * 0.06 }}
                     whileHover={{ y: -6 }}
                     aria-label={`Open ${album.label} gallery`}
-                    className="group relative rounded-2xl bg-[#121212] border border-white/10 hover:border-[#C8A25D]/60 overflow-hidden aspect-[4/3] block w-full cursor-pointer shadow-xl"
+                    className="group relative rounded-3xl bg-[#121212] border border-white/10 hover:border-[#C8A25D]/70 overflow-hidden aspect-[4/3] block w-full cursor-pointer shadow-2xl"
                   >
-                    <img
-                      src={album.cover.thumb}
-                      alt={album.label}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-[1.08] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
-                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                      <span className="px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-xs font-bold tracking-wide text-[#ECE5D8] group-hover:border-[#C8A25D]/60 group-hover:text-[#C8A25D] transition-colors">
+                    <AlbumEditorialCollage album={album} />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between z-20">
+                      <span className="px-3.5 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-xs font-bold tracking-wide text-[#ECE5D8] group-hover:border-[#C8A25D]/60 group-hover:text-[#C8A25D] transition-colors">
                         {album.label}
                       </span>
-                      <span className="text-[11px] font-semibold text-white/75">
+                      <span className="text-[11px] font-semibold text-white/80">
                         {album.photos.length} photos →
                       </span>
                     </div>
@@ -180,81 +323,170 @@ export default function WorkPage() {
                 ))}
               </div>
             ) : (
-              /* Event Highlight Films Grid with Hover Preview & Autoplay Animation */
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                {DRIVE_GALLERY_VIDEOS.map((video, idx) => {
-                  const isHovered = hoveredVideoId === video.id;
-                  return (
-                    <motion.div
-                      key={video.id}
-                      initial={{ opacity: 0, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.15 }}
-                      transition={{ duration: 0.4, delay: idx * 0.05 }}
-                      onMouseEnter={() => setHoveredVideoId(video.id)}
-                      onMouseLeave={() => setHoveredVideoId(null)}
-                      onClick={() => setActiveVideo(video)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          setActiveVideo(video);
-                        }
-                      }}
-                      aria-label={`Play ${video.title}`}
-                      className="group relative rounded-2xl bg-[#121212] border border-white/10 hover:border-[#C8A25D]/70 overflow-hidden aspect-video block w-full cursor-pointer transition-all shadow-xl"
-                    >
-                      {/* Thumbnail with Cinematic Ken Burns Motion on Hover */}
-                      <motion.img
-                        src={video.thumb}
-                        alt={video.title}
-                        loading="lazy"
-                        animate={
-                          isHovered
-                            ? { scale: [1.02, 1.12, 1.08], x: [0, -8, 6], y: [0, -4, 4] }
-                            : { scale: 1, x: 0, y: 0 }
-                        }
-                        transition={
-                          isHovered
-                            ? { duration: 6, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }
-                            : { duration: 0.4 }
-                        }
-                        className="w-full h-full object-cover"
-                      />
-
-                      {/* Live Embedded Preview on Hover */}
-                      {isHovered && (
-                        <iframe
-                          src={`${video.embedUrl}?autoplay=1&mute=1`}
-                          title={`${video.title} preview`}
-                          allow="autoplay; fullscreen"
-                          className="absolute inset-0 w-full h-full border-0 pointer-events-none opacity-95"
-                        />
-                      )}
-
-                      {/* Overlay Play Badge & Animated Progress Bar */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-center justify-center pointer-events-none">
-                        <span
-                          className={`w-14 h-14 rounded-full bg-[#C8A25D] text-black flex items-center justify-center shadow-xl transition-all duration-300 ${
-                            isHovered ? "scale-110 ring-4 ring-[#C8A25D]/35 opacity-85" : "opacity-100"
-                          }`}
-                        >
-                          <Play className="w-6 h-6 fill-current ml-0.5" />
+              /* Unique Cinema Editorial Showcase for Highlight Films */
+              <div className="space-y-8">
+                {/* Featured Launchpad-Style Curved Arc Film Showcase */}
+                {featuredFilm && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    onMouseEnter={() => setHoveredVideoId(featuredFilm.id)}
+                    onMouseLeave={() => setHoveredVideoId(null)}
+                    onClick={() => setActiveVideo(featuredFilm)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setActiveVideo(featuredFilm);
+                      }
+                    }}
+                    className="group relative rounded-3xl bg-gradient-to-br from-[#161412] via-[#100e0c] to-[#080706] border border-white/10 hover:border-[#C8A25D]/70 overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[320px] sm:min-h-[360px] cursor-pointer shadow-2xl"
+                  >
+                    <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between z-10">
+                      <div>
+                        <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#C8A25D]">
+                          Featured Cinema Highlight
+                        </span>
+                        <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold text-[#ECE5D8] leading-tight">
+                          {featuredFilm.title}
+                        </h2>
+                        <p className="mt-3 text-xs sm:text-sm text-[#9CA3AF]">
+                          Hover to preview live motion or click to watch the full highlight film in cinema mode.
+                        </p>
+                      </div>
+                      <div className="pt-6">
+                        <span className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-[#C8A25D] text-black text-xs font-bold uppercase tracking-wider group-hover:bg-[#DFB873] transition-colors">
+                          <Play className="w-4 h-4 fill-current" />
+                          <span>Watch Highlight</span>
                         </span>
                       </div>
+                    </div>
 
-                      {isHovered && (
-                        <motion.div
-                          initial={{ scaleX: 0 }}
-                          animate={{ scaleX: 1 }}
-                          transition={{ duration: 4, ease: "linear" }}
-                          className="absolute bottom-0 left-0 right-0 h-1 bg-[#C8A25D] origin-left pointer-events-none"
+                    <div className="lg:col-span-7 relative min-h-[240px] overflow-hidden">
+                      {/* Sweeping Diagonal Arc Frames */}
+                      <div
+                        className="absolute inset-0"
+                        style={{ clipPath: "polygon(14% 0, 100% 0, 100% 100%, 0 100%)" }}
+                      >
+                        <motion.img
+                          src={featuredFilm.thumb}
+                          alt={featuredFilm.title}
+                          animate={
+                            hoveredVideoId === featuredFilm.id
+                              ? { scale: [1.02, 1.1, 1.06], x: [0, -10, 6] }
+                              : { scale: 1, x: 0 }
+                          }
+                          transition={
+                            hoveredVideoId === featuredFilm.id
+                              ? { duration: 6, repeat: Infinity, repeatType: "mirror" }
+                              : { duration: 0.4 }
+                          }
+                          className="w-full h-full object-cover"
                         />
-                      )}
-                    </motion.div>
-                  );
-                })}
+                        {hoveredVideoId === featuredFilm.id && (
+                          <iframe
+                            src={`${featuredFilm.embedUrl}?autoplay=1&mute=1`}
+                            title={`${featuredFilm.title} preview`}
+                            allow="autoplay; fullscreen"
+                            className="absolute inset-0 w-full h-full border-0 pointer-events-none"
+                          />
+                        )}
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* Remaining Films in Tilted Mosaic & Prism Frames */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {restFilms.map((video, idx) => {
+                    const isHovered = hoveredVideoId === video.id;
+                    const frameVariant = idx % 3;
+                    return (
+                      <motion.div
+                        key={video.id}
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{ duration: 0.4, delay: idx * 0.05 }}
+                        onMouseEnter={() => setHoveredVideoId(video.id)}
+                        onMouseLeave={() => setHoveredVideoId(null)}
+                        onClick={() => setActiveVideo(video)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setActiveVideo(video);
+                          }
+                        }}
+                        aria-label={`Play ${video.title}`}
+                        className="group relative rounded-3xl bg-[#121212] border border-white/10 hover:border-[#C8A25D]/70 overflow-hidden aspect-[4/3] block w-full cursor-pointer transition-all shadow-xl p-2.5"
+                      >
+                        <div
+                          className={cn(
+                            "relative w-full h-full overflow-hidden rounded-2xl transition-transform duration-500",
+                            frameVariant === 0 && "group-hover:scale-[1.02]",
+                            frameVariant === 1 && "group-hover:-rotate-1",
+                            frameVariant === 2 && "group-hover:rotate-1"
+                          )}
+                          style={
+                            frameVariant === 1
+                              ? { clipPath: "polygon(0 0, 100% 4%, 100% 100%, 0 96%)" }
+                              : frameVariant === 2
+                              ? { clipPath: "polygon(0 4%, 100% 0, 100% 96%, 0 100%)" }
+                              : undefined
+                          }
+                        >
+                          <motion.img
+                            src={video.thumb}
+                            alt={video.title}
+                            loading="lazy"
+                            animate={
+                              isHovered
+                                ? { scale: [1.02, 1.12, 1.08], x: [0, -8, 6], y: [0, -4, 4] }
+                                : { scale: 1, x: 0, y: 0 }
+                            }
+                            transition={
+                              isHovered
+                                ? { duration: 6, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }
+                                : { duration: 0.4 }
+                            }
+                            className="w-full h-full object-cover"
+                          />
+
+                          {isHovered && (
+                            <iframe
+                              src={`${video.embedUrl}?autoplay=1&mute=1`}
+                              title={`${video.title} preview`}
+                              allow="autoplay; fullscreen"
+                              className="absolute inset-0 w-full h-full border-0 pointer-events-none opacity-95"
+                            />
+                          )}
+
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-center justify-center pointer-events-none">
+                            <span
+                              className={`w-14 h-14 rounded-full bg-[#C8A25D] text-black flex items-center justify-center shadow-xl transition-all duration-300 ${
+                                isHovered ? "scale-110 ring-4 ring-[#C8A25D]/35 opacity-85" : "opacity-100"
+                              }`}
+                            >
+                              <Play className="w-6 h-6 fill-current ml-0.5" />
+                            </span>
+                          </div>
+                        </div>
+
+                        {isHovered && (
+                          <motion.div
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: 1 }}
+                            transition={{ duration: 4, ease: "linear" }}
+                            className="absolute bottom-0 left-0 right-0 h-1 bg-[#C8A25D] origin-left pointer-events-none"
+                          />
+                        )}
+                      </motion.div>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>
