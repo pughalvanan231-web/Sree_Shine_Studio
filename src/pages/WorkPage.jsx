@@ -9,11 +9,12 @@ import {
   DRIVE_GALLERY_VIDEOS,
   PREWEDDING_DRIVE_PHOTOS,
   RECEPTION_DRIVE_PHOTOS,
+  WEDDING_DRIVE_PHOTOS,
 } from "../content/driveGallery";
 import { cn } from "../utils/cn";
 
 const ALBUM_DEFS = [
-  { id: "wedding", label: "Wedding", layout: "circle-mosaic", start: 0, end: 38 },
+  { id: "wedding", label: "Wedding", layout: "circle-mosaic", customPhotos: WEDDING_DRIVE_PHOTOS },
   { id: "reception", label: "Reception", layout: "prism-beams", customPhotos: RECEPTION_DRIVE_PHOTOS },
   { id: "pre-wedding", label: "Pre-Wedding", layout: "diagonal-inset", customPhotos: PREWEDDING_DRIVE_PHOTOS },
   { id: "engagement", label: "Engagement", layout: "radial-arc", start: 112, end: 148 },
