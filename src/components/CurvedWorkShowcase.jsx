@@ -3,12 +3,22 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import SpiralFunnel from "./SpiralFunnel";
 import { DRIVE_GALLERY_PHOTOS } from "../content/driveGallery";
 
-export const PREVIOUS_WORK_PHOTOS = DRIVE_GALLERY_PHOTOS.slice(0, 20).map((photo, idx) => ({
-  id: photo.id,
-  src: photo.thumb,
-  full: photo.full,
-  alt: `Sunshine Event Showcase ${idx + 1}`,
-}));
+const UNIQUE_DRIVE_POOL = DRIVE_GALLERY_PHOTOS.filter((photo, idx, arr) => {
+  if (/\(\d+\)|copy/i.test(photo.name)) return false;
+  const base = photo.name.replace(/\.[^.]+$/, "").toLowerCase();
+  return arr.findIndex((p) => p.name.replace(/\.[^.]+$/, "").toLowerCase() === base) === idx;
+});
+
+const STEP = Math.max(1, Math.floor(UNIQUE_DRIVE_POOL.length / 20));
+export const PREVIOUS_WORK_PHOTOS = Array.from({ length: 20 }, (_, i) => {
+  const photo = UNIQUE_DRIVE_POOL[(i * STEP) % UNIQUE_DRIVE_POOL.length];
+  return {
+    id: photo.id,
+    src: photo.thumb,
+    full: photo.full,
+    alt: `Sunshine Event Showcase ${i + 1}`,
+  };
+});
 
 const PILLARS = [
   { num: "#01", label: "Strategy & Planning" },
