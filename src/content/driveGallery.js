@@ -1507,3 +1507,96 @@ export const PREWEDDING_DRIVE_PHOTOS = [
     "full": "https://lh3.googleusercontent.com/d/1IJiQsScv9TtaFX7aQoPmLT2ywK6ajkjG=w1600"
   }
 ];
+
+export const RECEPTION_DRIVE_PHOTOS = [
+  {
+    "id": "1l86y6sA2TabRPqgvLRVoY7NyZ080yPA4",
+    "name": "2V8A9164.JPG",
+    "thumb": "https://lh3.googleusercontent.com/d/1l86y6sA2TabRPqgvLRVoY7NyZ080yPA4=w800",
+    "full": "https://lh3.googleusercontent.com/d/1l86y6sA2TabRPqgvLRVoY7NyZ080yPA4=w1600"
+  },
+  {
+    "id": "1HHGhtr7gwMwdFvj4L8f6sKnDoEVuqui9",
+    "name": "2V8A9192.JPG",
+    "thumb": "https://lh3.googleusercontent.com/d/1HHGhtr7gwMwdFvj4L8f6sKnDoEVuqui9=w800",
+    "full": "https://lh3.googleusercontent.com/d/1HHGhtr7gwMwdFvj4L8f6sKnDoEVuqui9=w1600"
+  },
+  {
+    "id": "19_J2uS5wCIFcaHgQpffBHXtqbo9WeYFz",
+    "name": "2V8A9403.JPG",
+    "thumb": "https://lh3.googleusercontent.com/d/19_J2uS5wCIFcaHgQpffBHXtqbo9WeYFz=w800",
+    "full": "https://lh3.googleusercontent.com/d/19_J2uS5wCIFcaHgQpffBHXtqbo9WeYFz=w1600"
+  },
+  {
+    "id": "13L5Mxpjd9YDw5S_DXlOTqYkoA1sV28Gu",
+    "name": "IMG_8210.jpg",
+    "thumb": "https://lh3.googleusercontent.com/d/13L5Mxpjd9YDw5S_DXlOTqYkoA1sV28Gu=w800",
+    "full": "https://lh3.googleusercontent.com/d/13L5Mxpjd9YDw5S_DXlOTqYkoA1sV28Gu=w1600"
+  },
+  {
+    "id": "1oD3QuzoRRAisIe4nK2lR7JOLd3mYU66e",
+    "name": "NNK_7406.JPG",
+    "thumb": "https://lh3.googleusercontent.com/d/1oD3QuzoRRAisIe4nK2lR7JOLd3mYU66e=w800",
+    "full": "https://lh3.googleusercontent.com/d/1oD3QuzoRRAisIe4nK2lR7JOLd3mYU66e=w1600"
+  },
+  {
+    "id": "1hrrwDxpMAXdnzzN-w70lqsVzpjrvwcdr",
+    "name": "NNK_7427.JPG",
+    "thumb": "https://lh3.googleusercontent.com/d/1hrrwDxpMAXdnzzN-w70lqsVzpjrvwcdr=w800",
+    "full": "https://lh3.googleusercontent.com/d/1hrrwDxpMAXdnzzN-w70lqsVzpjrvwcdr=w1600"
+  },
+  {
+    "id": "16EaBUOP98qdQbCUruC9WRiWd8hzE6KFX",
+    "name": "NNK_8181.JPG",
+    "thumb": "https://lh3.googleusercontent.com/d/16EaBUOP98qdQbCUruC9WRiWd8hzE6KFX=w800",
+    "full": "https://lh3.googleusercontent.com/d/16EaBUOP98qdQbCUruC9WRiWd8hzE6KFX=w1600"
+  },
+  {
+    "id": "1SVkJL_-AUzaDX0fsG2J92g42rAktM67O",
+    "name": "NNK_8186.JPG",
+    "thumb": "https://lh3.googleusercontent.com/d/1SVkJL_-AUzaDX0fsG2J92g42rAktM67O=w800",
+    "full": "https://lh3.googleusercontent.com/d/1SVkJL_-AUzaDX0fsG2J92g42rAktM67O=w1600"
+  },
+  {
+    "id": "1qN4QxSrn_t4z6RzpiQUoAGV6-afr8Oi1",
+    "name": "NNK_8209.JPG",
+    "thumb": "https://lh3.googleusercontent.com/d/1qN4QxSrn_t4z6RzpiQUoAGV6-afr8Oi1=w800",
+    "full": "https://lh3.googleusercontent.com/d/1qN4QxSrn_t4z6RzpiQUoAGV6-afr8Oi1=w1600"
+  },
+  {
+    "id": "1WB0JK9WTP_WgVODT42NItrfqmA2EnIZr",
+    "name": "NNK_8234.JPG",
+    "thumb": "https://lh3.googleusercontent.com/d/1WB0JK9WTP_WgVODT42NItrfqmA2EnIZr=w800",
+    "full": "https://lh3.googleusercontent.com/d/1WB0JK9WTP_WgVODT42NItrfqmA2EnIZr=w1600"
+  },
+  {
+    "id": "19sj8aQYkMb-FDNyXzs9P45PbNaVMDLM7",
+    "name": "WhatsApp Image 2026-05-13 at 11.43.49.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/19sj8aQYkMb-FDNyXzs9P45PbNaVMDLM7=w800",
+    "full": "https://lh3.googleusercontent.com/d/19sj8aQYkMb-FDNyXzs9P45PbNaVMDLM7=w1600"
+  },
+  {
+    "id": "134yV5NpPV0K3Z_zz6pnrFIbR4iuEil2M",
+    "name": "WhatsApp Image 2026-05-13 at 11.46.10.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/134yV5NpPV0K3Z_zz6pnrFIbR4iuEil2M=w800",
+    "full": "https://lh3.googleusercontent.com/d/134yV5NpPV0K3Z_zz6pnrFIbR4iuEil2M=w1600"
+  },
+  {
+    "id": "1MXLY5Qcz7MFEs-jaRMKdzqSAuuogZ59C",
+    "name": "WhatsApp Image 2026-05-17 at 08.09.18.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/1MXLY5Qcz7MFEs-jaRMKdzqSAuuogZ59C=w800",
+    "full": "https://lh3.googleusercontent.com/d/1MXLY5Qcz7MFEs-jaRMKdzqSAuuogZ59C=w1600"
+  },
+  {
+    "id": "1sKeDaHXXiA8Y-TK1rAKh4CXdu733jsWy",
+    "name": "WhatsApp Image 2026-05-17 at 08.09.22.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/1sKeDaHXXiA8Y-TK1rAKh4CXdu733jsWy=w800",
+    "full": "https://lh3.googleusercontent.com/d/1sKeDaHXXiA8Y-TK1rAKh4CXdu733jsWy=w1600"
+  },
+  {
+    "id": "1t62_i77PDPa1T620GbIXU0H-ZMipxoZ2",
+    "name": "WhatsApp Image 2026-05-17 at 08.09.23 (1).jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/1t62_i77PDPa1T620GbIXU0H-ZMipxoZ2=w800",
+    "full": "https://lh3.googleusercontent.com/d/1t62_i77PDPa1T620GbIXU0H-ZMipxoZ2=w1600"
+  }
+];
