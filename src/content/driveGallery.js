@@ -1424,5 +1424,11 @@ export const DRIVE_GALLERY_VIDEOS = [
     "title": "Wedding Highlight",
     "thumb": "https://lh3.googleusercontent.com/d/1J4s_uGpiTXZlZ-r8J6RRXK-b97riQd46=w800",
     "embedUrl": "https://drive.google.com/file/d/1J4s_uGpiTXZlZ-r8J6RRXK-b97riQd46/preview"
+  },
+  {
+    "id": "local-celebration-video",
+    "title": "Celebration Highlight",
+    "isLocal": true,
+    "videoUrl": "/videos/WhatsApp%20Video%202026-12-03%20at%2012.58.25%20PM.mp4"
   }
 ];

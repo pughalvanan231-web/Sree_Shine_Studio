@@ -438,30 +438,44 @@ export default function WorkPage() {
                               : undefined
                           }
                         >
-                          <motion.img
-                            src={video.thumb}
-                            alt={video.title}
-                            loading="lazy"
-                            animate={
-                              isHovered
-                                ? { scale: [1.02, 1.12, 1.08], x: [0, -8, 6], y: [0, -4, 4] }
-                                : { scale: 1, x: 0, y: 0 }
-                            }
-                            transition={
-                              isHovered
-                                ? { duration: 6, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }
-                                : { duration: 0.4 }
-                            }
-                            className="w-full h-full object-cover"
-                          />
-
-                          {isHovered && (
-                            <iframe
-                              src={`${video.embedUrl}?autoplay=1&mute=1`}
-                              title={`${video.title} preview`}
-                              allow="autoplay; fullscreen"
-                              className="absolute inset-0 w-full h-full border-0 pointer-events-none opacity-95"
+                          {video.isLocal ? (
+                            <video
+                              src={video.videoUrl}
+                              muted
+                              loop
+                              playsInline
+                              preload="metadata"
+                              autoPlay={isHovered}
+                              className="w-full h-full object-cover"
                             />
+                          ) : (
+                            <>
+                              <motion.img
+                                src={video.thumb}
+                                alt={video.title}
+                                loading="lazy"
+                                animate={
+                                  isHovered
+                                    ? { scale: [1.02, 1.12, 1.08], x: [0, -8, 6], y: [0, -4, 4] }
+                                    : { scale: 1, x: 0, y: 0 }
+                                }
+                                transition={
+                                  isHovered
+                                    ? { duration: 6, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }
+                                    : { duration: 0.4 }
+                                }
+                                className="w-full h-full object-cover"
+                              />
+
+                              {isHovered && (
+                                <iframe
+                                  src={`${video.embedUrl}?autoplay=1&mute=1`}
+                                  title={`${video.title} preview`}
+                                  allow="autoplay; fullscreen"
+                                  className="absolute inset-0 w-full h-full border-0 pointer-events-none opacity-95"
+                                />
+                              )}
+                            </>
                           )}
 
                           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-center justify-center pointer-events-none">
@@ -639,13 +653,23 @@ export default function WorkPage() {
             className="w-full max-w-4xl aspect-video rounded-2xl overflow-hidden bg-black border border-white/15 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <iframe
-              src={activeVideo.embedUrl}
-              title={activeVideo.title}
-              allow="autoplay; fullscreen"
-              allowFullScreen
-              className="w-full h-full border-0"
-            />
+            {activeVideo.isLocal ? (
+              <video
+                src={activeVideo.videoUrl}
+                controls
+                autoPlay
+                playsInline
+                className="w-full h-full object-contain bg-black"
+              />
+            ) : (
+              <iframe
+                src={activeVideo.embedUrl}
+                title={activeVideo.title}
+                allow="autoplay; fullscreen"
+                allowFullScreen
+                className="w-full h-full border-0"
+              />
+            )}
           </div>
         </div>
       )}
