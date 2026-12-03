@@ -5,9 +5,9 @@ import { motion } from "framer-motion";
 const FOUNDERS = [
   {
     id: "founder-1",
-    experience: "8+ yrs",
+    experience: "3+ yrs",
     name: "Founder Name",
-    role: "Co-Founder & Managing Director",
+    role: "Founder & Managing Director",
     location: "Sunshine Corporate · Coimbatore",
     rating: "4.1",
     reviews: "Leadership",
@@ -15,9 +15,9 @@ const FOUNDERS = [
   },
   {
     id: "founder-2",
-    experience: "6+ yrs",
-    name: "Co-Founder Name",
-    role: "Co-Founder & Creative Head",
+    experience: "3+ yrs",
+    name: "Founder Name",
+    role: "Founder & Creative Head",
     location: "Sunshine IT & Events · Tamil Nadu",
     rating: "4.1",
     reviews: "Strategy & Design",
