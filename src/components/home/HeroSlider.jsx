@@ -15,6 +15,7 @@ const SLIDES = [
     src: ItHeroDeskImg,
     alt: "Modern creative studio and IT workstation setup",
     caption: "UI/UX Design · App Development · Digital Products",
+    objectPosition: "center 42%",
   },
   {
     src: MEDIA_MANIFEST.itDigital.digitalMarketing.src,
@@ -66,6 +67,7 @@ export default function HeroSlider() {
         <ResponsiveImage
           src={current.src}
           alt={current.alt}
+          objectPosition={current.objectPosition || "center center"}
           priority={true}
           className="w-full h-full object-cover"
         />
