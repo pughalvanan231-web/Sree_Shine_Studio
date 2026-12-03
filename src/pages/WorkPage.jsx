@@ -7,13 +7,14 @@ import CurvedWorkShowcase from "../components/CurvedWorkShowcase";
 import {
   DRIVE_GALLERY_PHOTOS,
   DRIVE_GALLERY_VIDEOS,
+  PREWEDDING_DRIVE_PHOTOS,
 } from "../content/driveGallery";
 import { cn } from "../utils/cn";
 
 const ALBUM_DEFS = [
   { id: "wedding", label: "Wedding", layout: "circle-mosaic", start: 0, end: 38 },
   { id: "reception", label: "Reception", layout: "prism-beams", start: 38, end: 76 },
-  { id: "pre-wedding", label: "Pre-Wedding", layout: "diagonal-inset", start: 76, end: 112 },
+  { id: "pre-wedding", label: "Pre-Wedding", layout: "diagonal-inset", customPhotos: PREWEDDING_DRIVE_PHOTOS },
   { id: "engagement", label: "Engagement", layout: "radial-arc", start: 112, end: 148 },
   { id: "ceremonies", label: "Traditional Ceremonies", layout: "ribbon-flow", start: 148, end: 185 },
   { id: "celebrations", label: "Celebrations", layout: "diamond-cluster", start: 185, end: 223 },
@@ -175,7 +176,7 @@ export default function WorkPage() {
   const albums = useMemo(
     () =>
       ALBUM_DEFS.map((def) => {
-        const photos = DRIVE_GALLERY_PHOTOS.slice(def.start, def.end);
+        const photos = def.customPhotos || DRIVE_GALLERY_PHOTOS.slice(def.start, def.end);
         return {
           ...def,
           cover: photos[0],

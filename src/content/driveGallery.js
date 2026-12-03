@@ -1414,3 +1414,96 @@ export const DRIVE_GALLERY_VIDEOS = [
     "videoUrl": "/videos/WhatsApp%20Video%202026-12-03%20at%2012.58.25%20PM.mp4"
   }
 ];
+
+export const PREWEDDING_DRIVE_PHOTOS = [
+  {
+    "id": "1iglLTh6qJ_n5hIy96YmDeVwmrKTRYe27",
+    "name": "IMG-20240327-WA0054.jpg",
+    "thumb": "https://lh3.googleusercontent.com/d/1iglLTh6qJ_n5hIy96YmDeVwmrKTRYe27=w800",
+    "full": "https://lh3.googleusercontent.com/d/1iglLTh6qJ_n5hIy96YmDeVwmrKTRYe27=w1600"
+  },
+  {
+    "id": "1EAMmj21_U9DnJaeLs5DNrfD6FgIsyIfy",
+    "name": "IMG-20240327-WA0066.jpg",
+    "thumb": "https://lh3.googleusercontent.com/d/1EAMmj21_U9DnJaeLs5DNrfD6FgIsyIfy=w800",
+    "full": "https://lh3.googleusercontent.com/d/1EAMmj21_U9DnJaeLs5DNrfD6FgIsyIfy=w1600"
+  },
+  {
+    "id": "1Q4GIGta6SyhGdHF4DCEfKznkgdEyfzNO",
+    "name": "IMG-20250119-WA0019.jpg",
+    "thumb": "https://lh3.googleusercontent.com/d/1Q4GIGta6SyhGdHF4DCEfKznkgdEyfzNO=w800",
+    "full": "https://lh3.googleusercontent.com/d/1Q4GIGta6SyhGdHF4DCEfKznkgdEyfzNO=w1600"
+  },
+  {
+    "id": "18LA3CN3L20nQhkE0vj-1dlS1tnRURg7m",
+    "name": "IMG_2417.JPG.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/18LA3CN3L20nQhkE0vj-1dlS1tnRURg7m=w800",
+    "full": "https://lh3.googleusercontent.com/d/18LA3CN3L20nQhkE0vj-1dlS1tnRURg7m=w1600"
+  },
+  {
+    "id": "1zjGzt0IX2K1msXzivZmBpbXZv3-Oxp07",
+    "name": "IMG_2418.JPG.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/1zjGzt0IX2K1msXzivZmBpbXZv3-Oxp07=w800",
+    "full": "https://lh3.googleusercontent.com/d/1zjGzt0IX2K1msXzivZmBpbXZv3-Oxp07=w1600"
+  },
+  {
+    "id": "1-Dwh7a5Pcu7UB5zN5L7OVbJd4p0r8k1j",
+    "name": "IMG_2419.JPG.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/1-Dwh7a5Pcu7UB5zN5L7OVbJd4p0r8k1j=w800",
+    "full": "https://lh3.googleusercontent.com/d/1-Dwh7a5Pcu7UB5zN5L7OVbJd4p0r8k1j=w1600"
+  },
+  {
+    "id": "1OYPg4PrKMKF6BuFSKgEGnKbb2qag4ZTv",
+    "name": "IMG_2420.JPG.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/1OYPg4PrKMKF6BuFSKgEGnKbb2qag4ZTv=w800",
+    "full": "https://lh3.googleusercontent.com/d/1OYPg4PrKMKF6BuFSKgEGnKbb2qag4ZTv=w1600"
+  },
+  {
+    "id": "1k0_Ndur93x_AbIXaYJ3nleUh7RfRfZsx",
+    "name": "IMG_2421.JPG.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/1k0_Ndur93x_AbIXaYJ3nleUh7RfRfZsx=w800",
+    "full": "https://lh3.googleusercontent.com/d/1k0_Ndur93x_AbIXaYJ3nleUh7RfRfZsx=w1600"
+  },
+  {
+    "id": "1sqZAZAUlvd3IhQHyX7iDtyybkzWke5D4",
+    "name": "IMG_2422.JPG.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/1sqZAZAUlvd3IhQHyX7iDtyybkzWke5D4=w800",
+    "full": "https://lh3.googleusercontent.com/d/1sqZAZAUlvd3IhQHyX7iDtyybkzWke5D4=w1600"
+  },
+  {
+    "id": "1OKgAVxXZGYWa37hvZ-anp0CfmttUvqUI",
+    "name": "IMG_2423.JPG.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/1OKgAVxXZGYWa37hvZ-anp0CfmttUvqUI=w800",
+    "full": "https://lh3.googleusercontent.com/d/1OKgAVxXZGYWa37hvZ-anp0CfmttUvqUI=w1600"
+  },
+  {
+    "id": "1h9rYQWksRULM0UoBcsuWnkluWf8Dgh0d",
+    "name": "IMG_2424.JPG.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/1h9rYQWksRULM0UoBcsuWnkluWf8Dgh0d=w800",
+    "full": "https://lh3.googleusercontent.com/d/1h9rYQWksRULM0UoBcsuWnkluWf8Dgh0d=w1600"
+  },
+  {
+    "id": "1aMDDlbG7h5NESI7Yv1RTJfFH82SA_Q_v",
+    "name": "IMG_2425.JPG.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/1aMDDlbG7h5NESI7Yv1RTJfFH82SA_Q_v=w800",
+    "full": "https://lh3.googleusercontent.com/d/1aMDDlbG7h5NESI7Yv1RTJfFH82SA_Q_v=w1600"
+  },
+  {
+    "id": "14NGpMuwzaQIN6rDrKrMruzeF3HggaFjc",
+    "name": "IMG_2426.JPG.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/14NGpMuwzaQIN6rDrKrMruzeF3HggaFjc=w800",
+    "full": "https://lh3.googleusercontent.com/d/14NGpMuwzaQIN6rDrKrMruzeF3HggaFjc=w1600"
+  },
+  {
+    "id": "1qh09U4RJeEsFdODT2DEsLIu1RsDTXjuw",
+    "name": "IMG_2427.JPG.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/1qh09U4RJeEsFdODT2DEsLIu1RsDTXjuw=w800",
+    "full": "https://lh3.googleusercontent.com/d/1qh09U4RJeEsFdODT2DEsLIu1RsDTXjuw=w1600"
+  },
+  {
+    "id": "1IJiQsScv9TtaFX7aQoPmLT2ywK6ajkjG",
+    "name": "IMG_2429.JPG.jpeg",
+    "thumb": "https://lh3.googleusercontent.com/d/1IJiQsScv9TtaFX7aQoPmLT2ywK6ajkjG=w800",
+    "full": "https://lh3.googleusercontent.com/d/1IJiQsScv9TtaFX7aQoPmLT2ywK6ajkjG=w1600"
+  }
+];
