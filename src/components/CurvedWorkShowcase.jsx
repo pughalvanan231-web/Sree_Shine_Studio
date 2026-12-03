@@ -30,7 +30,7 @@ const PILLARS = [
 export default function CurvedWorkShowcase({ theme = "light" }) {
   const isDark = theme === "dark";
   const [activeIndex, setActiveIndex] = useState(3);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [viewMode, setViewMode] = useState("panoramic"); // "panoramic" | "spiral"
   const total = PREVIOUS_WORK_PHOTOS.length;
@@ -43,15 +43,15 @@ export default function CurvedWorkShowcase({ theme = "light" }) {
     setActiveIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
-  // Smooth auto-advance when not paused or viewing lightbox
+  // Smooth auto-scroll (accelerates smoothly while mouse hovers over the showcase)
   useEffect(() => {
-    if (isPaused || lightboxIndex !== null) return;
+    if (lightboxIndex !== null) return;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
 
-    const timer = setInterval(next, 2600);
+    const timer = setInterval(next, isHovering ? 900 : 2600);
     return () => clearInterval(timer);
-  }, [isPaused, lightboxIndex, next]);
+  }, [isHovering, lightboxIndex, next]);
 
   // Compute wrapped signed offset (-total/2 .. +total/2) for infinite circular carousel
   const getOffset = (index) => {
@@ -68,8 +68,8 @@ export default function CurvedWorkShowcase({ theme = "light" }) {
           ? "bg-[#0a0a0a] text-[#ECE5D8] border-white/10"
           : "bg-white text-[#111827] border-gray-200"
       }`}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
     >
       <div className="site-container text-center space-y-4 mb-10 sm:mb-14">
         <span className={`text-xs sm:text-sm font-bold tracking-wide block ${isDark ? "text-[#C8A25D]" : "text-[#A67C1E]"}`}>
@@ -179,11 +179,8 @@ export default function CurvedWorkShowcase({ theme = "light" }) {
                   src={photo.src}
                   alt={photo.alt}
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
-                <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/65 backdrop-blur-xs text-[10px] font-semibold text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                  {photo.id} / {total}
-                </span>
               </button>
             );
           })}

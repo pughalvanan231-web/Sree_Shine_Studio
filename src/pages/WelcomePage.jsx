@@ -3,7 +3,6 @@ import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, Compass, RotateCcw, FastForward } from "lucide-react";
 import gsap from "gsap";
 import SeoMeta from "../components/SeoMeta";
-import BrandLogo from "../components/BrandLogo";
 import LogoImage from "../assets/images/Logo.png";
 
 const INTRO_SEEN_KEY = "sunshine_intro_seen";
@@ -221,12 +220,8 @@ export default function WelcomePage() {
           }}
         />
 
-        {/* Top Minimal Bar */}
-        <header className="relative z-20 w-full max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <BrandLogo variant="compact" size="sm" asLink={false} />
-          </div>
-        </header>
+        {/* Top Spacer */}
+        <div className="relative z-20 h-4" />
 
         {/* Main Central Typographic Composition */}
         <main
