@@ -1400,5 +1400,29 @@ export const DRIVE_GALLERY_VIDEOS = [
     "title": "Wedding Teaser",
     "thumb": "https://lh3.googleusercontent.com/d/1Kcm2-tULOOA79HZitivg75hmtaAF7SVk=w800",
     "embedUrl": "https://drive.google.com/file/d/1Kcm2-tULOOA79HZitivg75hmtaAF7SVk/preview"
+  },
+  {
+    "id": "1YCpvb2Zx29-Nz7WFfTKWjm-EFUlY-G7O",
+    "title": "Gokul Seer Candid",
+    "thumb": "https://lh3.googleusercontent.com/d/1YCpvb2Zx29-Nz7WFfTKWjm-EFUlY-G7O=w800",
+    "embedUrl": "https://drive.google.com/file/d/1YCpvb2Zx29-Nz7WFfTKWjm-EFUlY-G7O/preview"
+  },
+  {
+    "id": "1alp3LNmQlGK51VYs_32xeN3ghWXAKCTr",
+    "title": "Home Seer",
+    "thumb": "https://lh3.googleusercontent.com/d/1alp3LNmQlGK51VYs_32xeN3ghWXAKCTr=w800",
+    "embedUrl": "https://drive.google.com/file/d/1alp3LNmQlGK51VYs_32xeN3ghWXAKCTr/preview"
+  },
+  {
+    "id": "19aZKoLSc4ZxXRhM617T6WnQuR3p_Wo4d",
+    "title": "Reception Highlight",
+    "thumb": "https://lh3.googleusercontent.com/d/19aZKoLSc4ZxXRhM617T6WnQuR3p_Wo4d=w800",
+    "embedUrl": "https://drive.google.com/file/d/19aZKoLSc4ZxXRhM617T6WnQuR3p_Wo4d/preview"
+  },
+  {
+    "id": "1J4s_uGpiTXZlZ-r8J6RRXK-b97riQd46",
+    "title": "Wedding Highlight",
+    "thumb": "https://lh3.googleusercontent.com/d/1J4s_uGpiTXZlZ-r8J6RRXK-b97riQd46=w800",
+    "embedUrl": "https://drive.google.com/file/d/1J4s_uGpiTXZlZ-r8J6RRXK-b97riQd46/preview"
   }
 ];
