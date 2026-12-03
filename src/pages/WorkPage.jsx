@@ -18,7 +18,6 @@ const ALBUM_DEFS = [
   { id: "reception", label: "Reception", layout: "prism-beams", customPhotos: RECEPTION_DRIVE_PHOTOS },
   { id: "pre-wedding", label: "Pre-Wedding", layout: "diagonal-inset", customPhotos: PREWEDDING_DRIVE_PHOTOS },
   { id: "engagement", label: "Engagement", layout: "radial-arc", start: 112, end: 148 },
-  { id: "ceremonies", label: "Traditional Ceremonies", layout: "ribbon-flow", start: 148, end: 185 },
   { id: "celebrations", label: "Celebrations", layout: "diamond-cluster", start: 185, end: 223 },
 ];
 
