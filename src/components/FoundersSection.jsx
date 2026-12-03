@@ -6,7 +6,7 @@ const FOUNDERS = [
   {
     id: "founder-1",
     experience: "3+ yrs",
-    name: "Founder Name",
+    name: "K.M.KANISKA",
     role: "Founder & Managing Director",
     location: "Sunshine IT Service and Event",
     rating: "4.1",
