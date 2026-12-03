@@ -55,7 +55,7 @@ export default function ServicesPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111827] hover:bg-[#C8A25D] hover:text-black text-white text-xs font-bold uppercase tracking-wider transition-colors"
               >
-                <span>Visit Parent Website · {PARENT_COMPANY.name}</span>
+                <span>Visit Website · {PARENT_COMPANY.name}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
