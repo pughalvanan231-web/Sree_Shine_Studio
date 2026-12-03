@@ -6,8 +6,8 @@ const FOUNDERS = [
   {
     id: "founder-1",
     experience: "3+ yrs",
-    name: "K.M.KANISKA",
-    role: "Founder & Managing Director",
+    name: "K.M.Kaniska",
+    role: "Founder",
     location: "Sunshine IT Service and Event",
     rating: "4.1",
     reviews: "Leadership",
@@ -16,22 +16,32 @@ const FOUNDERS = [
   {
     id: "founder-2",
     experience: "3+ yrs",
-    name: "Founder Name",
-    role: "Founder & Creative Head",
+    name: "S. Sree Varthini",
+    role: "Founder",
     location: "Sunshine IT Service and Event",
     rating: "4.1",
     reviews: "Strategy & Design",
     image: null, // Replace null with imported founder photo 2
   },
   {
-    id: "ceo-1",
+    id: "cofounder-1",
     experience: "3+ yrs",
-    name: "CEO Name",
-    role: "Chief Executive Officer (CEO)",
+    name: "P.Gokul Krishnan",
+    role: "Co-Founder",
     location: "Sunshine IT Service and Event",
     rating: "4.1",
-    reviews: "Operations & Growth",
-    image: null, // Replace null with imported CEO photo
+    reviews: "Operations & Tech",
+    image: null, // Replace null with imported co-founder photo 1
+  },
+  {
+    id: "cofounder-2",
+    experience: "3+ yrs",
+    name: "S.Ranjith Kumar",
+    role: "Co-Founder",
+    location: "Sunshine IT Service and Event",
+    rating: "4.1",
+    reviews: "Events & Growth",
+    image: null, // Replace null with imported co-founder photo 2
   },
 ];
 
@@ -50,11 +60,11 @@ export default function FoundersSection() {
 
       <div className="site-container relative z-10">
         {/* Header matching reference: small index + clean light-weight title */}
-        <div className="max-w-6xl mx-auto mb-12 sm:mb-14">
+        <div className="max-w-4xl mx-auto mb-12 sm:mb-14">
           <div className="flex items-start gap-2">
             <span className="text-xs font-bold text-[#C8A25D] mt-2">01</span>
             <h2 className="text-4xl sm:text-5xl font-light tracking-tight text-[#111827]">
-              Founders &amp; CEO
+              Founders &amp; Co-Founders
             </h2>
           </div>
           <p className="mt-2 text-xs sm:text-sm text-gray-500 pl-6">
@@ -63,7 +73,7 @@ export default function FoundersSection() {
         </div>
 
         {/* Floating White Cards with Stacked Edge & Right-Side Action Pills */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 max-w-4xl mx-auto">
           {FOUNDERS.map((founder, idx) => (
             <motion.div
               key={founder.id}
