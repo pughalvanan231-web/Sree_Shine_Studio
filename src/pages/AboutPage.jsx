@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, MapPin, CheckCircle2 } from "lucide-react";
 import SeoMeta from "../components/SeoMeta";
 import ResponsiveImage from "../components/ResponsiveImage";
-import FaqSection from "../components/FaqSection";
+import FoundersSection from "../components/FoundersSection";
 import { COMPANY_PROFILE } from "../content/company";
 import { DIVISION_META } from "../content/serviceCatalog";
 import { METRICS_PLACEHOLDERS } from "../content/divisions";
@@ -155,7 +155,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <FaqSection />
+        <FoundersSection />
 
         <section className="py-14 bg-white border-t border-gray-200 text-center">
           <div className="site-container max-w-xl space-y-4">

@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import SeoMeta from "../components/SeoMeta";
 import HeroSlider from "../components/home/HeroSlider";
 import ResponsiveImage from "../components/ResponsiveImage";
-import FaqSection from "../components/FaqSection";
+import FoundersSection from "../components/FoundersSection";
 import {
   StaggerGrid,
   StaggerCard,
@@ -282,11 +282,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. FAQ (IT & Digital Only) */}
-      <FaqSection
-        mode="it"
-        title="Answers About Our IT, Digital & Creative Services"
-      />
+      {/* 6. Founders */}
+      <FoundersSection />
 
       {/* 7. Closing Enquiry Banner */}
       <section className="py-16 bg-white border-t border-gray-200">
