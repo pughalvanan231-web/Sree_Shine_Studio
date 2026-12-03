@@ -446,7 +446,7 @@ export default function WorkPage() {
                               playsInline
                               preload="metadata"
                               autoPlay={isHovered}
-                              className="w-full h-full object-cover"
+                              className="w-full h-full object-cover -rotate-90 scale-[1.35]"
                             />
                           ) : (
                             <>
@@ -654,13 +654,15 @@ export default function WorkPage() {
             onClick={(e) => e.stopPropagation()}
           >
             {activeVideo.isLocal ? (
-              <video
-                src={activeVideo.videoUrl}
-                controls
-                autoPlay
-                playsInline
-                className="w-full h-full object-contain bg-black"
-              />
+              <div className="w-full h-full flex items-center justify-center bg-black overflow-hidden">
+                <video
+                  src={activeVideo.videoUrl}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="max-h-[75vw] max-w-[72vh] -rotate-90 object-contain bg-black"
+                />
+              </div>
             ) : (
               <iframe
                 src={activeVideo.embedUrl}
