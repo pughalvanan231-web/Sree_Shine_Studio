@@ -48,6 +48,17 @@ export default function ServicesPage() {
             <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
               Specialized technology, digital marketing, and visual merchandising divisions working together under one roof—from custom web and app engineering to brand growth.
             </p>
+            <div className="pt-2">
+              <a
+                href={PARENT_COMPANY.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111827] hover:bg-[#C8A25D] hover:text-black text-white text-xs font-bold uppercase tracking-wider transition-colors"
+              >
+                <span>Visit Parent Website · {PARENT_COMPANY.name}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
         </section>
 
@@ -139,10 +150,10 @@ export default function ServicesPage() {
                 </p>
               </div>
               <a
-                href={PARENT_COMPANY.projectsUrl}
+                href={PARENT_COMPANY.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#A67C1E] hover:text-[#111827] transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#C8A25D] text-xs font-bold uppercase tracking-wider text-[#A67C1E] hover:bg-[#C8A25D] hover:text-black transition-colors shrink-0"
               >
                 <span>Visit EngineX Solutions</span>
                 <ArrowUpRight className="w-4 h-4" />

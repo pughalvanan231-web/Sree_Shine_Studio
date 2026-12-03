@@ -122,17 +122,6 @@ export default function Footer() {
               <li>
                 <span className="text-white font-medium">Regions:</span> Coimbatore · Tiruppur · Erode
               </li>
-              <li>
-                <span className="text-white font-medium">Parent Studio:</span>{" "}
-                <a
-                  href="https://www.enginexsolutions.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#C8A25D] hover:text-white transition-colors"
-                >
-                  EngineX Solutions ↗
-                </a>
-              </li>
               <li className="text-[11px] text-gray-500 pt-1">
                 Privacy Policy  </li>
             </ul>
@@ -158,14 +147,6 @@ export default function Footer() {
           </p>
 
           <div className="flex items-center gap-4 text-gray-400">
-            <a
-              href="https://www.enginexsolutions.in/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              EngineX Solutions
-            </a>
             <a
               href="https://www.behance.net/gokuldesigner1"
               target="_blank"
