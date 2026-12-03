@@ -3,7 +3,6 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import SeoMeta from "../components/SeoMeta";
 import HeroSlider from "../components/home/HeroSlider";
 import ResponsiveImage from "../components/ResponsiveImage";
-import FoundersSection from "../components/FoundersSection";
 import {
   StaggerGrid,
   StaggerCard,
@@ -282,10 +281,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Founders */}
-      <FoundersSection />
-
-      {/* 7. Closing Enquiry Banner */}
+      {/* 6. Closing Enquiry Banner */}
       <section className="py-16 bg-white border-t border-gray-200">
         <div className="site-container text-center max-w-2xl mx-auto space-y-5">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
