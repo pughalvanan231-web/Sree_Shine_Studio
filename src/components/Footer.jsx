@@ -3,6 +3,7 @@ import { ArrowUp } from "lucide-react";
 import LogoImage from "../assets/images/it-logo.png";
 import { COMPANY_PROFILE } from "../content/company";
 import { FOOTER_COLUMNS } from "../content/navigation";
+import EmailLink from "./EmailLink";
 
 const IT_FOOTER_LINKS = [
   { name: "Web Development", path: "/it-services/web-development" },
@@ -117,12 +118,10 @@ export default function Footer() {
               </li>
               <li>
                 <span className="text-white font-medium">Email:</span>{" "}
-                <a
-                  href={`mailto:${COMPANY_PROFILE.contact.email}`}
+                <EmailLink
+                  email={COMPANY_PROFILE.contact.email}
                   className="hover:text-white transition-colors"
-                >
-                  {COMPANY_PROFILE.contact.email}
-                </a>
+                />
               </li>
               <li>
                 <span className="text-white font-medium">Regions:</span> Coimbatore · Tiruppur · Erode

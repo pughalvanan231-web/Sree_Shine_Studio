@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { STUDIO_INFO } from "../content/studio";
+import EmailLink from "./EmailLink";
 
 export default function ContactInvitation() {
   return (
@@ -27,12 +28,10 @@ export default function ContactInvitation() {
             <ArrowUpRight className="w-4 h-4" />
           </Link>
 
-          <a
-            href={`mailto:${STUDIO_INFO.contact.email}`}
+          <EmailLink
+            email={STUDIO_INFO.contact.email}
             className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#151515] hover:bg-[#1f1f1f] text-[#ECE5D8] border border-white/10 font-medium text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all duration-200"
-          >
-            <span>{STUDIO_INFO.contact.email}</span>
-          </a>
+          />
         </div>
       </div>
     </section>

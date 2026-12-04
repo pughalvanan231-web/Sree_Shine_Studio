@@ -1,5 +1,6 @@
 import { Mail, Compass, Phone } from "lucide-react";
 import { STUDIO_INFO } from "../content/studio";
+import EmailLink from "./EmailLink";
 
 export default function FlolapoContactBoxes() {
   return (
@@ -14,12 +15,10 @@ export default function FlolapoContactBoxes() {
             </div>
             <div>
               <span className="text-[11px] uppercase tracking-wider text-[#6B7280] block mb-1">Inquiries</span>
-              <a
-                href={`mailto:${STUDIO_INFO.contact.email}`}
+              <EmailLink
+                email={STUDIO_INFO.contact.email}
                 className="font-heading text-base sm:text-lg font-semibold text-[#ECE5D8] hover:text-[#C8A25D] transition-colors break-all"
-              >
-                {STUDIO_INFO.contact.email}
-              </a>
+              />
             </div>
           </div>
 

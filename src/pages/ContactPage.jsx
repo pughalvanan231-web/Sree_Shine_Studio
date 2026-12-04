@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import SeoMeta from "../components/SeoMeta";
+import EmailLink from "../components/EmailLink";
 import { COMPANY_PROFILE } from "../content/company";
 import { submitInquiry, getInquiryEndpoint, buildWhatsAppInquiryUrl } from "../utils/inquiryService";
 
@@ -320,16 +321,14 @@ export default function ContactPage({ division = "it" }) {
                   <p className={`mt-1.5 text-xs leading-relaxed ${isEvents ? "text-[#9CA3AF]" : "text-[#6B6359]"}`}>
                     Contact us by email, and we will respond shortly.
                   </p>
-                  <a
-                    href={`mailto:${COMPANY_PROFILE.contact.email}`}
+                  <EmailLink
+                    email={COMPANY_PROFILE.contact.email}
                     className={`mt-2 inline-block text-xs sm:text-sm font-semibold transition-colors break-all ${
                       isEvents
                         ? "text-[#ECE5D8] hover:text-[#C8A25D]"
                         : "text-[#141414] hover:text-[#9C7741]"
                     }`}
-                  >
-                    {COMPANY_PROFILE.contact.email}
-                  </a>
+                  />
                 </div>
 
                 <div>
