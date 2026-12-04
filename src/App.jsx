@@ -6,6 +6,7 @@ import EventsLayout from "./layouts/EventsLayout";
 
 const WelcomePage = lazy(() => import("./pages/WelcomePage"));
 const EventsExperiencePage = lazy(() => import("./pages/EventsExperiencePage"));
+const EventsAboutPage = lazy(() => import("./pages/EventsAboutPage"));
 const HomePage = lazy(() => import("./pages/HomePage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const ServicesPage = lazy(() => import("./pages/ServicesPage"));
@@ -41,6 +42,7 @@ export default function App() {
           {/* WORLD 1: Event Management (Isolated Dark Editorial Flolapo Experience) */}
           <Route element={<EventsLayout />}>
             <Route path="events" element={<EventsExperiencePage />} />
+            <Route path="events/about" element={<EventsAboutPage />} />
             <Route path="corporate-events" element={<DivisionPage divisionSlug="corporate-events" theme="dark" />} />
             <Route path="corporate-events/:serviceSlug" element={<ServiceTemplatePage divisionSlug="corporate-events" theme="dark" />} />
             <Route path="catering-hospitality" element={<DivisionPage divisionSlug="catering-hospitality" theme="dark" />} />

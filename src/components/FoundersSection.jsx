@@ -44,7 +44,15 @@ const FOUNDERS = [
   },
 ];
 
-export default function FoundersSection() {
+export default function FoundersSection({ variant = "it" }) {
+  const isEvents = variant === "events";
+  const subtitle = isEvents
+    ? "The leadership team behind Sunshine Event Management."
+    : "The leadership team behind Sunshine IT Services and Event Management.";
+  const companyLabel = isEvents
+    ? "Sunshine Event Management"
+    : "Sunshine IT Service and Event";
+
   return (
     <section className="relative py-20 sm:py-28 bg-[#F6F8FB] text-[#111827] border-t border-gray-200/70 overflow-hidden">
       {/* Subtle decorative background circles */}
@@ -67,7 +75,7 @@ export default function FoundersSection() {
             </h2>
           </div>
           <p className="mt-2 text-xs sm:text-sm text-gray-500 pl-6">
-            The leadership team behind Sunshine IT Services and Event Management.
+            {subtitle}
           </p>
         </div>
 
@@ -118,7 +126,7 @@ export default function FoundersSection() {
                 {/* Location / Company Footer */}
                 <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-center gap-2 text-xs text-gray-500">
                   <Building2 className="w-3.5 h-3.5 text-[#A67C1E]" />
-                  <span>{founder.location}</span>
+                  <span>{companyLabel}</span>
                 </div>
               </div>
             </motion.div>

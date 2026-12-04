@@ -4,6 +4,7 @@ import FlolapoShowcaseGallery from "../components/FlolapoShowcaseGallery";
 import FlolapoManifesto from "../components/FlolapoManifesto";
 import CustomerReviews from "../components/CustomerReviews";
 import FlolapoMovingGallery from "../components/FlolapoMovingGallery";
+import FoundersSection from "../components/FoundersSection";
 import FlolapoContactBoxes from "../components/FlolapoContactBoxes";
 
 /**
@@ -23,6 +24,7 @@ export default function EventsExperiencePage() {
       <FlolapoManifesto />
       <CustomerReviews />
       <FlolapoMovingGallery />
+      <FoundersSection variant="events" />
       <FlolapoContactBoxes />
     </div>
   );

@@ -5,6 +5,7 @@ import LogoImage from "../../assets/images/Logo.png";
 
 const EVENT_NAV_LINKS = [
   { name: "Home", path: "/events" },
+  { name: "About", path: "/events/about" },
   { name: "Services", path: "/corporate-events" },
   { name: "Gallery", path: "/work" },
   { name: "Contact", path: "/events/contact" },
