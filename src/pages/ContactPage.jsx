@@ -21,7 +21,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import SeoMeta from "../components/SeoMeta";
 import { COMPANY_PROFILE } from "../content/company";
-import { submitInquiry, buildWhatsAppInquiryUrl } from "../utils/inquiryService";
+import { submitInquiry, getInquiryEndpoint, buildWhatsAppInquiryUrl } from "../utils/inquiryService";
 
 import WeddingCoverImg from "../assets/images/wedding-cover.jpg";
 import ReceptionCoverImg from "../assets/images/reception-cover.jpg";
@@ -130,6 +130,7 @@ export default function ContactPage({ division = "it" }) {
   const serviceDropdownRef = useRef(null);
   const [status, setStatus] = useState("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [lastWhatsappUrl, setLastWhatsappUrl] = useState("");
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -201,18 +202,20 @@ export default function ContactPage({ division = "it" }) {
       return;
     }
 
-    setStatus("submitting");
-    setErrorMsg("");
-
-    const result = await submitInquiry({
+    const payload = {
       name: formData.name.trim(),
       email: formData.email.trim(),
       phone: formData.phone.trim(),
       service: formData.service,
       message: formData.message.trim(),
-    });
+      division: isEvents ? "Events" : "IT & Digital",
+    };
 
-    if (result.ok) {
+    const waUrl = buildWhatsAppInquiryUrl(COMPANY_PROFILE.contact.phone, payload);
+    setErrorMsg("");
+
+    if (!getInquiryEndpoint()) {
+      setLastWhatsappUrl(waUrl);
       setStatus("success");
       setFormData({
         name: "",
@@ -222,9 +225,38 @@ export default function ContactPage({ division = "it" }) {
         message: "",
         agree: false,
       });
+      if (waUrl) {
+        const popup = window.open(waUrl, "_blank", "noopener,noreferrer");
+        if (!popup) {
+          window.location.assign(waUrl);
+        }
+      }
+      return;
+    }
+
+    setStatus("submitting");
+    const result = await submitInquiry(payload);
+
+    if (result.ok || result.unconfigured) {
+      setLastWhatsappUrl(waUrl);
+      setStatus("success");
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        service: initialService,
+        message: "",
+        agree: false,
+      });
+      if (waUrl) {
+        const popup = window.open(waUrl, "_blank", "noopener,noreferrer");
+        if (!popup) {
+          window.location.assign(waUrl);
+        }
+      }
     } else {
       setStatus("error");
-      setErrorMsg(result.message || "Could not send right now. Please try WhatsApp or email.");
+      setErrorMsg(result.error || "Could not send right now. Please try WhatsApp or email.");
     }
   };
 
@@ -400,19 +432,31 @@ export default function ContactPage({ division = "it" }) {
                       Message Sent!
                     </h3>
                     <p className={`text-sm max-w-sm mx-auto ${isEvents ? "text-[#9CA3AF]" : "text-[#5E574D]"}`}>
-                      Thank you for reaching out. Our team will get back to you shortly.
+                      Thank you for reaching out. Your message is ready in WhatsApp so you can send it directly to our team.
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => setStatus("idle")}
-                      className={`mt-2 px-6 py-2.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                        isEvents
-                          ? "bg-[#C8A25D] text-black hover:bg-[#DFB873]"
-                          : "bg-[#0B0B0B] text-white hover:bg-[#262626]"
-                      }`}
-                    >
-                      Send another message
-                    </button>
+                    <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                      {lastWhatsappUrl && (
+                        <a
+                          href={lastWhatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-6 py-2.5 rounded-full text-xs font-semibold bg-[#25D366] text-black hover:bg-[#22c35e] transition-colors"
+                        >
+                          Open WhatsApp
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setStatus("idle")}
+                        className={`px-6 py-2.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                          isEvents
+                            ? "bg-[#C8A25D] text-black hover:bg-[#DFB873]"
+                            : "bg-[#0B0B0B] text-white hover:bg-[#262626]"
+                        }`}
+                      >
+                        Send another message
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
@@ -708,12 +752,13 @@ export default function ContactPage({ division = "it" }) {
                         </span>
                         {status === "error" && (
                           <a
-                            href={buildWhatsAppInquiryUrl({
+                            href={buildWhatsAppInquiryUrl(COMPANY_PROFILE.contact.phone, {
                               name: formData.name.trim(),
                               email: formData.email,
                               phone: formData.phone,
                               service: formData.service,
                               message: formData.message,
+                              division: isEvents ? "Events" : "IT & Digital",
                             })}
                             target="_blank"
                             rel="noopener noreferrer"

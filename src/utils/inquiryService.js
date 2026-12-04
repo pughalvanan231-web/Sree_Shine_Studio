@@ -58,8 +58,12 @@ export function buildWhatsAppInquiryUrl(phone, payload) {
   const cleanDigits = (phone || "").replace(/\D/g, "");
   if (!cleanDigits) return "";
   const lines = [
-    "Hello Sunshine Corporate Team,",
+    payload.division === "Events"
+      ? "Hello Sunshine Event Management Team,"
+      : "Hello Sunshine Corporate Team,",
     `Name: ${payload.name || "-"}`,
+    payload.email ? `Email: ${payload.email}` : null,
+    payload.phone ? `Phone: ${payload.phone}` : null,
     payload.company ? `Company: ${payload.company}` : null,
     `Service: ${payload.service || "-"}`,
     payload.budget ? `Budget: ${payload.budget}` : null,
