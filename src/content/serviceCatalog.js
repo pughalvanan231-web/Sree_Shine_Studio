@@ -292,7 +292,7 @@ export const SERVICE_CATALOG = [
     ],
     deliverables: [
       "Decoration",
-      "Flowers & Malai",
+      "Flowers & Wedding Garlands ",
       "Home Lights & Panthal",
       "Catering",
       "Buffet stall",
