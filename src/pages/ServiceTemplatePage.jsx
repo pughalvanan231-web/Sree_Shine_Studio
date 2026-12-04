@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, Play, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, Play, Volume2, VolumeX, X } from "lucide-react";
 import SeoMeta from "../components/SeoMeta";
 import ResponsiveImage from "../components/ResponsiveImage";
 import {
@@ -21,6 +21,8 @@ export default function ServiceTemplatePage({ divisionSlug, theme = "light" }) {
 
   const [openFaq, setOpenFaq] = useState(0);
   const [activeVideo, setActiveVideo] = useState(null);
+  const [isLocalMuted, setIsLocalMuted] = useState(true);
+  const localVideoRef = useRef(null);
   const [formState, setFormState] = useState({
     name: "",
     company: "",
@@ -274,18 +276,43 @@ export default function ServiceTemplatePage({ divisionSlug, theme = "light" }) {
                           key={vid.id}
                           className="rounded-xl overflow-hidden border border-gray-200 bg-black shadow-xs"
                         >
-                          <div className="aspect-video w-full bg-black">
+                          <div className="relative aspect-video w-full bg-black">
                             <video
+                              ref={localVideoRef}
                               src={vid.localVideoUrl}
                               autoPlay
                               loop
-                              muted
+                              muted={isLocalMuted}
                               playsInline
                               preload="auto"
                               disablePictureInPicture
                               disableRemotePlayback
                               className="w-full h-full object-contain pointer-events-none"
                             />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const nextMuted = !isLocalMuted;
+                                setIsLocalMuted(nextMuted);
+                                if (localVideoRef.current) {
+                                  localVideoRef.current.muted = nextMuted;
+                                }
+                              }}
+                              aria-label={isLocalMuted ? "Unmute video" : "Mute video"}
+                              className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 hover:bg-[#C8A25D] text-white hover:text-black border border-white/20 text-xs font-semibold backdrop-blur-sm transition-colors cursor-pointer"
+                            >
+                              {isLocalMuted ? (
+                                <>
+                                  <VolumeX className="w-3.5 h-3.5" />
+                                  <span>Sound Off</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Volume2 className="w-3.5 h-3.5" />
+                                  <span>Sound On</span>
+                                </>
+                              )}
+                            </button>
                           </div>
                           <div className="px-4 py-3 bg-white border-t border-gray-200">
                             <p className="text-xs sm:text-sm font-semibold text-[#111827] truncate">
