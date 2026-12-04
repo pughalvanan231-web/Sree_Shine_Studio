@@ -1,5 +1,6 @@
 import { User, Building2 } from "lucide-react";
 import { motion } from "framer-motion";
+import FounderKaniskaImg from "../assets/images/founder-kaniska.jpg";
 
 const FOUNDERS = [
   {
@@ -10,7 +11,7 @@ const FOUNDERS = [
     location: "Sunshine IT Service and Event",
     rating: "4.1",
     reviews: "Leadership",
-    image: null, // Replace null with imported founder photo 1
+    image: FounderKaniskaImg,
   },
   {
     id: "founder-2",
