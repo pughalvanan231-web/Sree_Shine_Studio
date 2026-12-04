@@ -27,7 +27,7 @@ export const STUDIO_INFO = {
   },
   socials: [
     { name: "Instagram", url: "https://www.instagram.com/sunshine_events_a2z?avpt=MXdiZ3RoajVraDEyOQ==", handle: "@sunshine_events_a2z" },
-    { name: "LinkedIn", url: "https://www.linkedin.com/in/sree-shine-studio-276570438?utm_source=share_via&utm_content=profile&utm_medium=member_ios", handle: "sun-shine-studio" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/sunshine-it-services-and-events-276570438/", handle: "sun-shine-studio" },
     { name: "Behance", url: "https://www.behance.net/gokuldesigner1", handle: "gokuldesigner1" }
   ],
   creativePhilosophy: {

@@ -156,7 +156,7 @@ export default function Footer() {
               Behance
             </a>
             <a
-              href="https://www.linkedin.com/in/sree-shine-studio-276570438?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+              href="https://www.linkedin.com/in/sunshine-it-services-and-events-276570438/"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white transition-colors"
