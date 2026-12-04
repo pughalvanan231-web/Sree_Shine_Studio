@@ -30,113 +30,40 @@ export default function WelcomePage() {
   const timelineRef = useRef(null);
 
   const playEntranceAnimation = useCallback(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReducedMotion) {
-      if (peacockRef.current) gsap.set(peacockRef.current, { opacity: 1, y: 0 });
-      if (headlineRef.current) gsap.set(headlineRef.current, { opacity: 1, y: 0 });
-      if (lineRef.current) gsap.set(lineRef.current, { scaleX: 1, opacity: 1 });
-      if (subtitleRef.current) gsap.set(subtitleRef.current, { opacity: 1, y: 0 });
-      if (actionsRef.current) gsap.set(actionsRef.current, { opacity: 1, y: 0 });
-      if (replayBtnRef.current) gsap.set(replayBtnRef.current, { opacity: 1 });
-      return;
-    }
-
     if (timelineRef.current) {
       timelineRef.current.kill();
     }
 
-    // Set initial states
-    gsap.set(peacockRef.current, { opacity: 0, y: -16, scale: 0.94 });
-    gsap.set(headlineRef.current, { opacity: 0, y: 20 });
-    gsap.set(lineRef.current, { scaleX: 0, opacity: 0 });
-    gsap.set(subtitleRef.current, { opacity: 0, y: 12 });
-    gsap.set(actionsRef.current, { opacity: 0, y: 14 });
-    gsap.set(replayBtnRef.current, { opacity: 0 });
-
-    const tl = gsap.timeline();
-    timelineRef.current = tl;
-
-    // 0.0s – 0.7s: Brand Emblem Subtle Entrance
-    tl.to(
+    const targets = [
       peacockRef.current,
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.7,
-        ease: "power2.out",
-      },
-      0.0
-    );
-
-    // 0.2s – 0.9s: Main Headline Reveal
-    tl.to(
       headlineRef.current,
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-        ease: "power3.out",
-      },
-      0.2
-    );
-
-    // 0.65s – 1.2s: Fine gold accent line draws
-    tl.to(
       lineRef.current,
-      {
-        scaleX: 1,
-        opacity: 1,
-        duration: 0.6,
-        ease: "power2.inOut",
-      },
-      0.65
-    );
-
-    // 0.85s – 1.4s: Supporting sentence reveals
-    tl.to(
       subtitleRef.current,
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.55,
-        ease: "power2.out",
-      },
-      0.85
-    );
-
-    // 1.05s – 1.6s: Entry actions settle into place
-    tl.to(
       actionsRef.current,
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.55,
-        ease: "power2.out",
-      },
-      1.05
-    );
+    ].filter(Boolean);
 
-    // 1.5s+: Subtle replay button fade
-    tl.to(
-      replayBtnRef.current,
-      {
-        opacity: 0.7,
-        duration: 0.4,
-      },
-      1.5
-    );
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      gsap.set(targets, { opacity: 1, y: 0, scale: 1, scaleX: 1 });
+      if (replayBtnRef.current) gsap.set(replayBtnRef.current, { opacity: 0.7 });
+      return;
+    }
+
+    // Immediate entrance with zero stagger delay so the screen appears right after intro
+    gsap.set(peacockRef.current, { opacity: 1, y: 0, scale: 1 });
+    gsap.set(headlineRef.current, { opacity: 1, y: 0 });
+    gsap.set(lineRef.current, { scaleX: 1, opacity: 1 });
+    gsap.set(subtitleRef.current, { opacity: 1, y: 0 });
+    gsap.set(actionsRef.current, { opacity: 1, y: 0 });
+    if (replayBtnRef.current) gsap.set(replayBtnRef.current, { opacity: 0.7 });
   }, []);
 
   const handleVideoEnd = useCallback(() => {
     if (typeof window !== "undefined") {
       window.sessionStorage.setItem(INTRO_SEEN_KEY, "1");
     }
-    setIsVideoFading(true);
-    setTimeout(() => {
-      setIsVideoPlaying(false);
-    }, 500); // smooth fade transition
+    setIsVideoFading(false);
+    setIsVideoPlaying(false);
   }, []);
 
   // Ensure video plays automatically upon mounting or replaying

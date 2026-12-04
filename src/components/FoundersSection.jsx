@@ -1,5 +1,4 @@
-import { Link } from "react-router-dom";
-import { User, Star, MessageSquare, Heart, Building2 } from "lucide-react";
+import { User, Building2 } from "lucide-react";
 import { motion } from "framer-motion";
 
 const FOUNDERS = [
@@ -81,7 +80,7 @@ export default function FoundersSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.1 }}
-              className="relative pr-5"
+              className="relative"
             >
               {/* Subtle stacked card layers underneath */}
               <div className="absolute inset-x-4 -bottom-2.5 h-6 rounded-2xl bg-white/75 border border-gray-200/60 shadow-sm" />
@@ -93,14 +92,6 @@ export default function FoundersSection() {
                 <div className="absolute top-5 left-5 w-11 h-11 rounded-full bg-[#F8FAFC] border border-gray-100 flex items-center justify-center shadow-xs">
                   <span className="text-[11px] font-bold text-[#111827]">
                     {founder.experience}
-                  </span>
-                </div>
-
-                {/* Top-Right Online/Active Dot */}
-                <div className="absolute top-5 right-5 flex flex-col items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <span className="text-[9px] font-semibold uppercase tracking-widest text-gray-400 [writing-mode:vertical-rl]">
-                    Active
                   </span>
                 </div>
 
@@ -131,44 +122,11 @@ export default function FoundersSection() {
                   {founder.role}
                 </p>
 
-                {/* Rating Row */}
-                <div className="flex items-center justify-center gap-2 mt-4">
-                  <div className="flex items-center gap-0.5">
-                    {[...Array(4)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className="w-3.5 h-3.5 fill-[#F5B335] text-[#F5B335]"
-                      />
-                    ))}
-                    <Star className="w-3.5 h-3.5 text-[#F5B335]/40" />
-                  </div>
-                  <span className="text-[11px] font-semibold text-[#A67C1E]">
-                    {founder.rating} · {founder.reviews}
-                  </span>
-                </div>
-
                 {/* Location / Company Footer */}
                 <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-center gap-2 text-xs text-gray-500">
                   <Building2 className="w-3.5 h-3.5 text-[#A67C1E]" />
                   <span>{founder.location}</span>
                 </div>
-              </div>
-
-              {/* Right-Side Floating Circular Action Pills */}
-              <div className="absolute right-0 bottom-10 flex flex-col gap-2.5 z-20">
-                <Link
-                  to="/contact"
-                  aria-label={`Message ${founder.name}`}
-                  className="w-10 h-10 rounded-full bg-white border border-gray-100 shadow-md hover:shadow-lg flex items-center justify-center text-[#C8A25D] hover:scale-105 transition-transform"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                </Link>
-                <span
-                  aria-hidden="true"
-                  className="w-10 h-10 rounded-full bg-white border border-gray-100 shadow-md flex items-center justify-center text-rose-500"
-                >
-                  <Heart className="w-4 h-4" />
-                </span>
               </div>
             </motion.div>
           ))}

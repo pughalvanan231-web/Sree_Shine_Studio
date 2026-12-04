@@ -38,7 +38,7 @@ function AlbumEditorialCollage({ album }) {
         <div className="absolute right-5 bottom-4 w-[42%] h-[42%] rounded-2xl overflow-hidden -rotate-6 border-2 border-white/20 shadow-lg group-hover:-rotate-12 group-hover:scale-105 transition-all duration-500">
           <img src={p2} alt="" loading="lazy" className="w-full h-full object-cover" />
         </div>
-        <div className="absolute left-3 top-1/2 -translate-y-1/2 w-[58%] aspect-square rounded-full overflow-hidden border-[3px] border-[#C8A25D]/80 shadow-2xl z-10 group-hover:scale-105 transition-transform duration-500">
+        <div className="absolute left-3 top-1/2 -translate-y-1/2 w-[56%] h-[82%] rounded-2xl overflow-hidden border-[3px] border-[#C8A25D]/80 shadow-2xl z-10 group-hover:scale-105 transition-transform duration-500">
           <img src={p0} alt={album.label} loading="lazy" className="w-full h-full object-cover" />
         </div>
       </div>

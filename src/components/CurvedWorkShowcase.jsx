@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import SpiralFunnel from "./SpiralFunnel";
 import { DRIVE_GALLERY_PHOTOS } from "../content/driveGallery";
@@ -30,9 +30,10 @@ const PILLARS = [
 export default function CurvedWorkShowcase({ theme = "light" }) {
   const isDark = theme === "dark";
   const [activeIndex, setActiveIndex] = useState(3);
-  const [isHovering, setIsHovering] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [viewMode, setViewMode] = useState("panoramic"); // "panoramic" | "spiral"
+  const sectionRef = useRef(null);
+  const touchStartXRef = useRef(null);
   const total = PREVIOUS_WORK_PHOTOS.length;
 
   const next = useCallback(() => {
@@ -43,15 +44,34 @@ export default function CurvedWorkShowcase({ theme = "light" }) {
     setActiveIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
-  // Move only on mouse hover over the showcase (no automatic scrolling)
+  // Scroll-driven animation only (no hover timer, no automatic scrolling)
   useEffect(() => {
-    if (!isHovering || lightboxIndex !== null) return;
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
+    if (viewMode !== "panoramic" || lightboxIndex !== null) return;
+    let rafId = null;
 
-    const timer = setInterval(next, 900);
-    return () => clearInterval(timer);
-  }, [isHovering, lightboxIndex, next]);
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        const el = sectionRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const totalSpan = vh + rect.height;
+        if (totalSpan <= 0) return;
+        const rawProgress = (vh - rect.top) / totalSpan;
+        const clamped = Math.max(0, Math.min(1, rawProgress));
+        const nextIdx = Math.floor(clamped * (total - 1));
+        setActiveIndex((curr) => (curr === nextIdx ? curr : nextIdx));
+      });
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [viewMode, lightboxIndex, total]);
 
   // Compute wrapped signed offset (-total/2 .. +total/2) for infinite circular carousel
   const getOffset = (index) => {
@@ -63,6 +83,7 @@ export default function CurvedWorkShowcase({ theme = "light" }) {
 
   return (
     <section
+      ref={sectionRef}
       className={`py-16 sm:py-24 border-t overflow-hidden ${
         isDark
           ? "bg-[#0a0a0a] text-[#ECE5D8] border-white/10"
@@ -134,9 +155,20 @@ export default function CurvedWorkShowcase({ theme = "light" }) {
         />
       ) : (
         <div
-          className="relative w-full h-[300px] sm:h-[380px] md:h-[420px] flex items-center justify-center select-none"
-          onMouseEnter={() => setIsHovering(true)}
-          onMouseLeave={() => setIsHovering(false)}
+          className="relative w-full h-[300px] sm:h-[380px] md:h-[420px] flex items-center justify-center select-none touch-pan-y"
+          onTouchStart={(e) => {
+            touchStartXRef.current = e.touches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(e) => {
+            if (touchStartXRef.current === null) return;
+            const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+            const delta = touchStartXRef.current - endX;
+            touchStartXRef.current = null;
+            if (Math.abs(delta) > 30) {
+              if (delta > 0) next();
+              else prev();
+            }
+          }}
           onWheel={(e) => {
             if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 10) {
               if (e.deltaX > 0) next();
@@ -159,7 +191,6 @@ export default function CurvedWorkShowcase({ theme = "light" }) {
             const translateX = offset * 175;
             const rotateY = -offset * 14;
             const scale = 0.78 + absOffset * 0.085;
-            const translateZ = absOffset * 34 - 90;
             const opacity = absOffset === 4 ? 0.45 : 1;
             const zIndex = 10 + absOffset;
 
@@ -177,7 +208,9 @@ export default function CurvedWorkShowcase({ theme = "light" }) {
                 onDoubleClick={() => setLightboxIndex(index)}
                 className="group absolute w-[160px] sm:w-[200px] md:w-[225px] h-[230px] sm:h-[290px] md:h-[330px] rounded-2xl overflow-hidden bg-gray-100 shadow-xl border border-black/10 transition-all duration-500 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A25D]"
                 style={{
-                  transform: `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
+                  transform: `translateX(${translateX}px) rotateY(${rotateY}deg) scale(${scale})`,
+                  backfaceVisibility: "hidden",
+                  WebkitBackfaceVisibility: "hidden",
                   opacity,
                   zIndex,
                 }}
@@ -186,7 +219,8 @@ export default function CurvedWorkShowcase({ theme = "light" }) {
                 <img
                   src={photo.src}
                   alt={photo.alt}
-                  loading="lazy"
+                  loading="eager"
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
               </button>
