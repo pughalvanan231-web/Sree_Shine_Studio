@@ -117,7 +117,12 @@ export default function Footer() {
               </li>
               <li>
                 <span className="text-white font-medium">Email:</span>{" "}
-                {COMPANY_PROFILE.contact.email}
+                <a
+                  href={`mailto:${COMPANY_PROFILE.contact.email}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {COMPANY_PROFILE.contact.email}
+                </a>
               </li>
               <li>
                 <span className="text-white font-medium">Regions:</span> Coimbatore · Tiruppur · Erode
