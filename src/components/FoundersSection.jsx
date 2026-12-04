@@ -1,6 +1,7 @@
 import { User, Building2 } from "lucide-react";
 import { motion } from "framer-motion";
 import FounderKaniskaImg from "../assets/images/founder-kaniska.jpg";
+import CofounderRanjithImg from "../assets/images/cofounder-ranjith.jpg";
 
 const FOUNDERS = [
   {
@@ -41,7 +42,12 @@ const FOUNDERS = [
     location: "Sunshine IT Service and Event",
     rating: "4.1",
     reviews: "Events & Growth",
-    image: null, // Replace null with imported co-founder photo 2
+    image: CofounderRanjithImg,
+    imageStyle: {
+      objectPosition: "49% 10%",
+      transform: "scale(1.65)",
+      transformOrigin: "49% 12%",
+    },
   },
 ];
 
@@ -138,6 +144,7 @@ export default function FoundersSection({ variant = "it" }) {
                       src={founder.image}
                       alt={founder.name}
                       className="w-full h-full object-cover object-top"
+                      style={founder.imageStyle}
                       loading="lazy"
                     />
                   ) : (
