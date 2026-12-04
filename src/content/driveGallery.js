@@ -1693,3 +1693,207 @@ export const WEDDING_DRIVE_PHOTOS = [
     "full": "https://lh3.googleusercontent.com/d/11VL2_B7ihWqm8U-stGGdsbzDFiH0iIG1=w1600"
   }
 ];
+
+export const DIGITAL_MARKETING_DRIVE_VIDEOS = [
+  {
+    "id": "1dg5XxkE0-osRizJexbbhhD2QMgIzwKzC",
+    "name": "Aana Saloon project",
+    "thumb": "https://drive.google.com/thumbnail?id=1dg5XxkE0-osRizJexbbhhD2QMgIzwKzC&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1dg5XxkE0-osRizJexbbhhD2QMgIzwKzC/preview"
+  },
+  {
+    "id": "16NF0KeZv8et3iORgIE3vwWNhC8dzFP3C",
+    "name": "Ai skillup",
+    "thumb": "https://drive.google.com/thumbnail?id=16NF0KeZv8et3iORgIE3vwWNhC8dzFP3C&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/16NF0KeZv8et3iORgIE3vwWNhC8dzFP3C/preview"
+  },
+  {
+    "id": "1Z4I7i13aeDysTj-MlQNT79DnCmJ89Twq",
+    "name": "Angel One 2.mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1Z4I7i13aeDysTj-MlQNT79DnCmJ89Twq&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1Z4I7i13aeDysTj-MlQNT79DnCmJ89Twq/preview"
+  },
+  {
+    "id": "1ZpoOZEQCtQjlfbSlC5Xsl4quLSQnmfW9",
+    "name": "Angel one Rework.mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1ZpoOZEQCtQjlfbSlC5Xsl4quLSQnmfW9&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1ZpoOZEQCtQjlfbSlC5Xsl4quLSQnmfW9/preview"
+  },
+  {
+    "id": "1xU-RgKQ_KXgipiTENexW4gQsZyPzQDTH",
+    "name": "AURA Project 1 (2).mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1xU-RgKQ_KXgipiTENexW4gQsZyPzQDTH&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1xU-RgKQ_KXgipiTENexW4gQsZyPzQDTH/preview"
+  },
+  {
+    "id": "1WNhfK7bB_SHnIxPQP1r6SGboflN4v1Vy",
+    "name": "Final out Fire Work .mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1WNhfK7bB_SHnIxPQP1r6SGboflN4v1Vy&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1WNhfK7bB_SHnIxPQP1r6SGboflN4v1Vy/preview"
+  },
+  {
+    "id": "1mD7lxOPurNbsdH-9TFxsl6CCbEhVwccj",
+    "name": "Final out Karuppatti.mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1mD7lxOPurNbsdH-9TFxsl6CCbEhVwccj&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1mD7lxOPurNbsdH-9TFxsl6CCbEhVwccj/preview"
+  },
+  {
+    "id": "17qTmTR3-rS1j2PLPgGxVhDTTEu-5kSw6",
+    "name": "Furniture Opening",
+    "thumb": "https://drive.google.com/thumbnail?id=17qTmTR3-rS1j2PLPgGxVhDTTEu-5kSw6&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/17qTmTR3-rS1j2PLPgGxVhDTTEu-5kSw6/preview"
+  },
+  {
+    "id": "1if8-_cNoUORdY0pCgoP4apsRcPf08u7t",
+    "name": "Guruvayur Lottery.mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1if8-_cNoUORdY0pCgoP4apsRcPf08u7t&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1if8-_cNoUORdY0pCgoP4apsRcPf08u7t/preview"
+  },
+  {
+    "id": "1_rps5ZTHeRBs4nhbHavb1XaZP_hgsaZy",
+    "name": "Home Ceremony",
+    "thumb": "https://drive.google.com/thumbnail?id=1_rps5ZTHeRBs4nhbHavb1XaZP_hgsaZy&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1_rps5ZTHeRBs4nhbHavb1XaZP_hgsaZy/preview"
+  },
+  {
+    "id": "10bYFkqyw-IkyL6onWfx1oPXkRYINREb8",
+    "name": "Kabbadi edit",
+    "thumb": "https://drive.google.com/thumbnail?id=10bYFkqyw-IkyL6onWfx1oPXkRYINREb8&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/10bYFkqyw-IkyL6onWfx1oPXkRYINREb8/preview"
+  },
+  {
+    "id": "1GyNbld0SzU-xZsmzmjuTsJRategry8tI",
+    "name": "lv_0_20260903231120.mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1GyNbld0SzU-xZsmzmjuTsJRategry8tI&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1GyNbld0SzU-xZsmzmjuTsJRategry8tI/preview"
+  },
+  {
+    "id": "1VVa-MNdAQL4YEitHtonS7MIgnbWWIJhp",
+    "name": "lv_0_20260905121712.mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1VVa-MNdAQL4YEitHtonS7MIgnbWWIJhp&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1VVa-MNdAQL4YEitHtonS7MIgnbWWIJhp/preview"
+  },
+  {
+    "id": "1U_9fyMZ6u4yVOSOSqTGfOodUFc57r6IU",
+    "name": "Madan Gowri",
+    "thumb": "https://drive.google.com/thumbnail?id=1U_9fyMZ6u4yVOSOSqTGfOodUFc57r6IU&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1U_9fyMZ6u4yVOSOSqTGfOodUFc57r6IU/preview"
+  },
+  {
+    "id": "1Ooc-EUPPFXGLFRNRQNJnL5eI_8h2urQA",
+    "name": "Meta Ad Project.mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1Ooc-EUPPFXGLFRNRQNJnL5eI_8h2urQA&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1Ooc-EUPPFXGLFRNRQNJnL5eI_8h2urQA/preview"
+  },
+  {
+    "id": "1dTcu4vW22LGirJs7UKleCIHRbLh-9R4A",
+    "name": "Mother photo BTS",
+    "thumb": "https://drive.google.com/thumbnail?id=1dTcu4vW22LGirJs7UKleCIHRbLh-9R4A&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1dTcu4vW22LGirJs7UKleCIHRbLh-9R4A/preview"
+  },
+  {
+    "id": "1UTwYA1FQsBCstWZLDJoLnh4sNmrDXxjr",
+    "name": "Mother Photo BTS 2",
+    "thumb": "https://drive.google.com/thumbnail?id=1UTwYA1FQsBCstWZLDJoLnh4sNmrDXxjr&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1UTwYA1FQsBCstWZLDJoLnh4sNmrDXxjr/preview"
+  },
+  {
+    "id": "1tS7_mr4RI3d6d_2zAm5D-P_7yh3BtRwB",
+    "name": "Product Ad",
+    "thumb": "https://drive.google.com/thumbnail?id=1tS7_mr4RI3d6d_2zAm5D-P_7yh3BtRwB&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1tS7_mr4RI3d6d_2zAm5D-P_7yh3BtRwB/preview"
+  },
+  {
+    "id": "1KinHYXXrjkJcvfG0SCcelF8XYEpkURJc",
+    "name": "Real Flowers VW Project .mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1KinHYXXrjkJcvfG0SCcelF8XYEpkURJc&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1KinHYXXrjkJcvfG0SCcelF8XYEpkURJc/preview"
+  },
+  {
+    "id": "1CVCeGKQFzuTeByuzSM-0lslfNmZazzTm",
+    "name": "sasi BTS",
+    "thumb": "https://drive.google.com/thumbnail?id=1CVCeGKQFzuTeByuzSM-0lslfNmZazzTm&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1CVCeGKQFzuTeByuzSM-0lslfNmZazzTm/preview"
+  },
+  {
+    "id": "1nFJEHm9XkZNZu0dR03RJo_CEEj4_WODC",
+    "name": "soda spring project",
+    "thumb": "https://drive.google.com/thumbnail?id=1nFJEHm9XkZNZu0dR03RJo_CEEj4_WODC&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1nFJEHm9XkZNZu0dR03RJo_CEEj4_WODC/preview"
+  },
+  {
+    "id": "1y0deGPbUyPDxEbK-EXuEznXEvxcO26-e",
+    "name": "TVK Project .mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1y0deGPbUyPDxEbK-EXuEznXEvxcO26-e&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1y0deGPbUyPDxEbK-EXuEznXEvxcO26-e/preview"
+  },
+  {
+    "id": "18srN_x0pJETHTtI0WyoMwFSfz64PLJwk",
+    "name": "Vaibhav decor 1",
+    "thumb": "https://drive.google.com/thumbnail?id=18srN_x0pJETHTtI0WyoMwFSfz64PLJwk&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/18srN_x0pJETHTtI0WyoMwFSfz64PLJwk/preview"
+  },
+  {
+    "id": "1qtSWZtWWs7Cz2sjSK5b2atuhNDGytWHF",
+    "name": "Vaibhav decor 2",
+    "thumb": "https://drive.google.com/thumbnail?id=1qtSWZtWWs7Cz2sjSK5b2atuhNDGytWHF&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1qtSWZtWWs7Cz2sjSK5b2atuhNDGytWHF/preview"
+  },
+  {
+    "id": "1FBLEg-zNJ68gywLGnv2kIPAXFknT8EUh",
+    "name": "Vijaya Catering",
+    "thumb": "https://drive.google.com/thumbnail?id=1FBLEg-zNJ68gywLGnv2kIPAXFknT8EUh&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1FBLEg-zNJ68gywLGnv2kIPAXFknT8EUh/preview"
+  }
+];
+
+export const VIDEO_EDITING_DRIVE_VIDEOS = [
+  {
+    "id": "1BeLsMK3PcAu2mOPg5gUDODZx3UhgC9Gu",
+    "name": "0222(1).mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1BeLsMK3PcAu2mOPg5gUDODZx3UhgC9Gu&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1BeLsMK3PcAu2mOPg5gUDODZx3UhgC9Gu/preview"
+  },
+  {
+    "id": "1GomVuveq7xkHDQe9aE7moaQ21xZ4tCvh",
+    "name": "1120 (1)_scale_2x_prob-3.mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1GomVuveq7xkHDQe9aE7moaQ21xZ4tCvh&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1GomVuveq7xkHDQe9aE7moaQ21xZ4tCvh/preview"
+  },
+  {
+    "id": "1uBfTBkpPaWN04P52ADXgk9EyAG-oGmp7",
+    "name": "1st video.mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1uBfTBkpPaWN04P52ADXgk9EyAG-oGmp7&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1uBfTBkpPaWN04P52ADXgk9EyAG-oGmp7/preview"
+  },
+  {
+    "id": "1rPFajuZOH4rifZ3ciBUBh1Iz0Nj3NBZP",
+    "name": "5_6125374382077384675.mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1rPFajuZOH4rifZ3ciBUBh1Iz0Nj3NBZP&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1rPFajuZOH4rifZ3ciBUBh1Iz0Nj3NBZP/preview"
+  },
+  {
+    "id": "1u4pV3Dh7X8BNK4jPpQjE1z4l7Ngr5QDx",
+    "name": "Comp 1.mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1u4pV3Dh7X8BNK4jPpQjE1z4l7Ngr5QDx&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1u4pV3Dh7X8BNK4jPpQjE1z4l7Ngr5QDx/preview"
+  },
+  {
+    "id": "1ng9cdMAvBwTv4oIMM465VEXoYDboU-Wr",
+    "name": "Disclaimer-The images used in this video are generated using Artificial Intelligence (AI).These .mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1ng9cdMAvBwTv4oIMM465VEXoYDboU-Wr&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1ng9cdMAvBwTv4oIMM465VEXoYDboU-Wr/preview"
+  },
+  {
+    "id": "1E9OTYnZv_33HDmrLmbTlhbRtr_uNyrhD",
+    "name": "f bake_120719.mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1E9OTYnZv_33HDmrLmbTlhbRtr_uNyrhD&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1E9OTYnZv_33HDmrLmbTlhbRtr_uNyrhD/preview"
+  },
+  {
+    "id": "1NUA6VTMzbuZIA74Fy4PyaBBWcicVDHcE",
+    "name": "own video 9_020200.mp4",
+    "thumb": "https://drive.google.com/thumbnail?id=1NUA6VTMzbuZIA74Fy4PyaBBWcicVDHcE&sz=w800",
+    "embedUrl": "https://drive.google.com/file/d/1NUA6VTMzbuZIA74Fy4PyaBBWcicVDHcE/preview"
+  }
+];

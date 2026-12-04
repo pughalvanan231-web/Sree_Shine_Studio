@@ -9,6 +9,10 @@
  */
 
 import { MEDIA_MANIFEST } from "./mediaManifest.js";
+import {
+  DIGITAL_MARKETING_DRIVE_VIDEOS,
+  VIDEO_EDITING_DRIVE_VIDEOS,
+} from "./driveGallery.js";
 
 export const DIVISION_META = {
   "corporate-events": {
@@ -608,6 +612,13 @@ export const SERVICE_CATALOG = [
       MEDIA_MANIFEST.itDigital.codeEngineering,
       MEDIA_MANIFEST.itDigital.uiUxDesign,
     ],
+    showcaseVideos: [
+      {
+        id: "web-dev-recording",
+        name: "Website Showcase Recording",
+        localVideoUrl: "/videos/Screen%20Recording%202026-12-04%20112205.mp4",
+      },
+    ],
     deliverables: [
       "Custom responsive corporate website built on modern React / web stacks",
       "SEO-ready semantic HTML, metadata, and Open Graph structure",
@@ -800,6 +811,7 @@ export const SERVICE_CATALOG = [
       MEDIA_MANIFEST.itDigital.socialMedia,
       MEDIA_MANIFEST.itDigital.brochureDesign,
     ],
+    showcaseVideos: DIGITAL_MARKETING_DRIVE_VIDEOS,
     deliverables: [
       "Channel strategy across Search, Social, and Paid Media",
       "Pre-event & post-event digital campaign execution",
@@ -1134,6 +1146,7 @@ export const SERVICE_CATALOG = [
       MEDIA_MANIFEST.itDigital.socialMedia,
       MEDIA_MANIFEST.itDigital.productPhotography,
     ],
+    showcaseVideos: VIDEO_EDITING_DRIVE_VIDEOS,
     deliverables: [
       "Promotional brand & product showcase videos",
       "Short-form social media reels & vertical video edits",

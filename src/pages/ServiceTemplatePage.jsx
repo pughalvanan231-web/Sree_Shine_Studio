@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, Play, X } from "lucide-react";
 import SeoMeta from "../components/SeoMeta";
 import ResponsiveImage from "../components/ResponsiveImage";
 import {
@@ -20,6 +20,7 @@ export default function ServiceTemplatePage({ divisionSlug, theme = "light" }) {
   const service = getServiceBySlug(divisionSlug, serviceSlug);
 
   const [openFaq, setOpenFaq] = useState(0);
+  const [activeVideo, setActiveVideo] = useState(null);
   const [formState, setFormState] = useState({
     name: "",
     company: "",
@@ -247,8 +248,116 @@ export default function ServiceTemplatePage({ divisionSlug, theme = "light" }) {
                   </div>
                 ))}
               </div>
+
+              {service.showcaseVideos && service.showcaseVideos.length > 0 && (
+                <div className="mt-10 space-y-5">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-lg sm:text-xl font-bold text-[#111827]">
+                      Work Reels &amp; Video Showcase
+                    </h3>
+                    <span className="text-xs font-semibold text-[#A67C1E]">
+                      {service.showcaseVideos.length}{" "}
+                      {service.showcaseVideos.length === 1 ? "video" : "videos"}
+                    </span>
+                  </div>
+
+                  <div
+                    className={`grid gap-5 ${
+                      service.showcaseVideos.length === 1
+                        ? "grid-cols-1 max-w-3xl"
+                        : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+                    }`}
+                  >
+                    {service.showcaseVideos.map((vid) =>
+                      vid.localVideoUrl ? (
+                        <div
+                          key={vid.id}
+                          className="rounded-xl overflow-hidden border border-gray-200 bg-black shadow-xs"
+                        >
+                          <div className="aspect-video w-full bg-black">
+                            <video
+                              src={vid.localVideoUrl}
+                              controls
+                              playsInline
+                              preload="metadata"
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
+                          <div className="px-4 py-3 bg-white border-t border-gray-200">
+                            <p className="text-xs sm:text-sm font-semibold text-[#111827] truncate">
+                              {vid.name}
+                            </p>
+                          </div>
+                        </div>
+                      ) : (
+                        <button
+                          key={vid.id}
+                          type="button"
+                          onClick={() => setActiveVideo(vid)}
+                          className="group text-left rounded-xl overflow-hidden border border-gray-200 bg-white hover:border-[#C8A25D] shadow-xs transition-all cursor-pointer"
+                        >
+                          <div className="relative aspect-video bg-gray-900 overflow-hidden">
+                            <img
+                              src={vid.thumb}
+                              alt={vid.name}
+                              loading="lazy"
+                              referrerPolicy="no-referrer"
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                            <div className="absolute inset-0 bg-black/30 group-hover:bg-black/45 transition-colors flex items-center justify-center">
+                              <span className="w-12 h-12 rounded-full bg-[#C8A25D] text-black flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                <Play className="w-5 h-5 fill-current ml-0.5" />
+                              </span>
+                            </div>
+                          </div>
+                          <div className="px-4 py-3 border-t border-gray-100">
+                            <p className="text-xs sm:text-sm font-semibold text-[#111827] group-hover:text-[#A67C1E] truncate">
+                              {vid.name}
+                            </p>
+                          </div>
+                        </button>
+                      )
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           </section>
+        )}
+
+        {activeVideo && (
+          <div
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={() => setActiveVideo(null)}
+          >
+            <div
+              className="relative w-full max-w-4xl rounded-2xl overflow-hidden bg-[#111827] border border-white/15 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
+                <p className="text-sm font-semibold text-white truncate pr-4">
+                  {activeVideo.name}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setActiveVideo(null)}
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#C8A25D] text-white hover:text-black flex items-center justify-center transition-colors cursor-pointer"
+                  aria-label="Close video player"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="aspect-video w-full bg-black">
+                <iframe
+                  src={activeVideo.embedUrl}
+                  title={activeVideo.name}
+                  className="w-full h-full border-0"
+                  allow="autoplay; fullscreen"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          </div>
         )}
 
         {/* FAQs & Inquiry */}
