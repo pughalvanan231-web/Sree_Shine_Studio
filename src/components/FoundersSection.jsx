@@ -1,6 +1,7 @@
 import { User, Building2 } from "lucide-react";
 import { motion } from "framer-motion";
 import FounderKaniskaImg from "../assets/images/founder-kaniska.jpg";
+import FounderSreeVarthiniImg from "../assets/images/founder-sree-varthini.jpg";
 import CofounderRanjithImg from "../assets/images/cofounder-ranjith.jpg";
 
 const FOUNDERS = [
@@ -22,7 +23,7 @@ const FOUNDERS = [
     location: "Sunshine IT Service and Event",
     rating: "4.1",
     reviews: "Strategy & Design",
-    image: null, // Replace null with imported founder photo 2
+    image: FounderSreeVarthiniImg,
   },
   {
     id: "cofounder-1",
