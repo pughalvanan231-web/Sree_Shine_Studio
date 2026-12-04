@@ -277,10 +277,14 @@ export default function ServiceTemplatePage({ divisionSlug, theme = "light" }) {
                           <div className="aspect-video w-full bg-black">
                             <video
                               src={vid.localVideoUrl}
-                              controls
+                              autoPlay
+                              loop
+                              muted
                               playsInline
-                              preload="metadata"
-                              className="w-full h-full object-contain"
+                              preload="auto"
+                              disablePictureInPicture
+                              disableRemotePlayback
+                              className="w-full h-full object-contain pointer-events-none"
                             />
                           </div>
                           <div className="px-4 py-3 bg-white border-t border-gray-200">
