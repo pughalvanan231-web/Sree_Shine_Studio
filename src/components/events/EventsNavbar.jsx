@@ -48,6 +48,7 @@ export default function EventsNavbar() {
               <NavLink
                 key={link.path}
                 to={link.path}
+                end={link.path === "/events"}
                 className={({ isActive }) =>
                   `text-xs lg:text-sm font-medium tracking-wider uppercase transition-colors ${
                     isActive ? "text-[#C8A25D] font-semibold" : "text-[#ECE5D8] hover:text-[#C8A25D]"

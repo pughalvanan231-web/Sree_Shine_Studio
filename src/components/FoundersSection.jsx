@@ -2,6 +2,7 @@ import { User, Building2 } from "lucide-react";
 import { motion } from "framer-motion";
 import FounderKaniskaImg from "../assets/images/founder-kaniska.jpg";
 import FounderSreeVarthiniImg from "../assets/images/founder-sree-varthini.jpg";
+import CofounderGokulImg from "../assets/images/cofounder-gokul.jpg";
 import CofounderRanjithImg from "../assets/images/cofounder-ranjith.jpg";
 
 const FOUNDERS = [
@@ -33,7 +34,7 @@ const FOUNDERS = [
     location: "Sunshine IT Service and Event",
     rating: "4.1",
     reviews: "Operations & Tech",
-    image: null, // Replace null with imported co-founder photo 1
+    image: CofounderGokulImg,
   },
   {
     id: "cofounder-2",
@@ -54,6 +55,9 @@ const FOUNDERS = [
 
 export default function FoundersSection({ variant = "it" }) {
   const isEvents = variant === "events";
+  const orderedLeaders = isEvents
+    ? [FOUNDERS[1], FOUNDERS[0], FOUNDERS[2], FOUNDERS[3]]
+    : FOUNDERS;
   const subtitle = isEvents
     ? "The leadership team behind Sunshine Event Management."
     : "The leadership team behind Sunshine IT Services and Event Management.";
@@ -103,7 +107,7 @@ export default function FoundersSection({ variant = "it" }) {
 
         {/* Floating White Cards with Stacked Edge & Right-Side Action Pills */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 max-w-4xl mx-auto">
-          {FOUNDERS.map((founder, idx) => (
+          {orderedLeaders.map((founder, idx) => (
             <motion.div
               key={founder.id}
               initial={{ opacity: 0, y: 20 }}
