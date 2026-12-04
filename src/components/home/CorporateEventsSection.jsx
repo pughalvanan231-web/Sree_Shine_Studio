@@ -34,7 +34,7 @@ const EVENT_CARDS = [
     description:
       "Energizing one-day picnics, curated resort stays, travel logistics, and facilitator-led team-building games.",
     image: MEDIA_MANIFEST.corporateEvents.teamBuilding,
-    href: "/corporate-events/team-building-corporate-outings",
+    href: "/corporate-events/a-z-events",
   },
   {
     code: "05",
@@ -42,7 +42,7 @@ const EVENT_CARDS = [
     description:
       "In-office thematic decorations, cultural programs, and interactive employee activities for Diwali, Pongal, Christmas, and Women's Day.",
     image: MEDIA_MANIFEST.corporateEvents.festive,
-    href: "/corporate-events/office-festive-celebrations",
+    href: "/corporate-events/catering-hospitality-services",
     spanTwo: true,
   },
 ];
