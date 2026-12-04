@@ -88,13 +88,6 @@ export default function FoundersSection() {
 
               {/* Main White Card */}
               <div className="relative rounded-2xl bg-white border border-gray-100 shadow-[0_18px_45px_rgba(15,23,42,0.06)] px-7 pt-7 pb-8 text-center">
-                {/* Top-Left Experience Badge */}
-                <div className="absolute top-5 left-5 w-11 h-11 rounded-full bg-[#F8FAFC] border border-gray-100 flex items-center justify-center shadow-xs">
-                  <span className="text-[11px] font-bold text-[#111827]">
-                    {founder.experience}
-                  </span>
-                </div>
-
                 {/* Circular Portrait Placeholder */}
                 <div className="relative w-28 h-28 mx-auto mt-2 mb-5 rounded-full bg-gradient-to-b from-[#F3F4F6] to-[#E5E7EB] border-4 border-white shadow-[0_8px_24px_rgba(15,23,42,0.08)] overflow-hidden flex items-center justify-center">
                   {founder.image ? (
