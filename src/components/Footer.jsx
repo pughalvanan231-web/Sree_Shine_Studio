@@ -124,7 +124,7 @@ export default function Footer() {
                 />
               </li>
               <li>
-                <span className="text-white font-medium">Regions:</span> Coimbatore · Tiruppur · Erode
+                <span className="text-white font-medium">Regions:</span> Coimbatore · Tiruppur · Erode · All Over India
               </li>
               <li className="text-[11px] text-gray-500 pt-1">
                 Privacy Policy  </li>

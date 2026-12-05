@@ -17,7 +17,7 @@ export const STUDIO_INFO = {
     googleMapsUrl: "https://maps.google.com/?q=Door+No+102+Chinasamy+naidu+road+new+Siddhapudhur+near+Aaiyapan+kovil+temple+Coimbatore+641044",
   },
   contact: {
-    email: "info@sunshineit.co",
+    email: "info@sunshineit.in",
     phone: "+919360274030",
     formattedPhone: "+91 93602 74030",
     secondaryPhone: "+919524780695",

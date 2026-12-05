@@ -257,7 +257,7 @@ export const METRICS_PLACEHOLDERS = [
   { label: "Corporate Events Executed", value: "25+" },
   { label: "Web, App & Design Projects", value: "15+" },
   { label: "HR & Talent Placements", value: "50+" },
-  { label: "Service Coverage", value: "Coimbatore · Tiruppur · Erode" },
+  { label: "Service Coverage", value: "Tamil Nadu & All Over India" },
 ];
 
 export const CORPORATE_FAQS = [

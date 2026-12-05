@@ -121,7 +121,7 @@ export default function AboutPage() {
                 Service Regions &amp; Benchmarks
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827]">
-                Serving Coimbatore, Tiruppur, Erode &amp; Tamil Nadu
+                Serving Coimbatore, Tiruppur, Erode, Tamil Nadu &amp; All Over India
               </h2>
               <div className="space-y-2.5">
                 {COMPANY_PROFILE.regionalStrength.hubs.map((hub) => (
